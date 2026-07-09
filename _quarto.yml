@@ -59,7 +59,7 @@ website:
     right: 
       - text: CV
         href: cv/
-      - text: PDF
+      - text: CV (PDF)
         href: files/shor-cv.pdf
       - icon: github
         href: https://github.com/bshor
