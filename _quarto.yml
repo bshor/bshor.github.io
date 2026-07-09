@@ -1,8 +1,15 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+    - "posts/**/*.qmd"
+    - "!*.md"
+    - "!agent-notes/*.md"
   resources: 
     - "files/papers"
+    - "files/shor-cv.pdf"
+    - "cv/"
 
 # Meta
 description-meta: "Boris Shor, political scientist at the University of Houston studying legislative polarization, health policy, and state politics."
@@ -51,7 +58,9 @@ website:
 
     right: 
       - text: CV
-        href: files/shor_cv.pdf
+        href: cv/
+      - text: PDF
+        href: files/shor-cv.pdf
       - icon: github
         href: https://github.com/bshor
         target: _blank
@@ -125,4 +134,3 @@ format:
     email-obfuscation: javascript
     link-external-filter: '^(?:http:|https:)\/\/bshor\.github\.io\/custom'
     include-in-header: "files/includes/_academic.qmd"
-

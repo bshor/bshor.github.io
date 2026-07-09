@@ -50,6 +50,12 @@ about:
     - text: "{{< ai ssrn >}} SSRN"
       href: https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=858121
       target: _blank
+    - icon: file-person
+      text: CV
+      href: cv/
+    - icon: file-pdf
+      text: PDF
+      href: files/shor-cv.pdf
 
 #    - text: "{{< ai researchgate >}} Research Gate"
 #      href: https://www.researchgate.net
