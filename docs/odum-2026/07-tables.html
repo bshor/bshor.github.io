@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Tables – Introduction to Effective Information Visualization</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./08-visualizing-models.html" rel="next">
+<link href="./06-lines-bars-and-annotation.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ec8eff129d6f50c8392963982e963180.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-lines-bars-and-annotation.html">Day 2: Charts, Tables, Models, Maps, and Communicating</a></li><li class="breadcrumb-item"><a href="./07-tables.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tables</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Introduction to Effective Information Visualization</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Effective Information Visualization</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 1: Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-workflow-and-quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">A Unified Visualization Workflow</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-import-and-tidyverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Tidyverse: Importing and Tidying Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-core-ggplot2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Core ggplot2</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-separating-and-comparing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Separating and Comparing Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 2: Charts, Tables, Models, Maps, and Communicating</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-lines-bars-and-annotation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lines, Bars, and Annotation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-tables.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-visualizing-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Visualizing Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Mapping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-from-question-to-final-figure.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">From Question to Final Figure</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-communicating-dashboards-and-slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Communicating: Interactivity, Dashboards, and Slides</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-quick-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Quick Function Reference</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals"><span class="header-section-number">7.1</span> Learning Goals</a></li>
+  <li><a href="#tables-are-visualization-too" id="toc-tables-are-visualization-too" class="nav-link" data-scroll-target="#tables-are-visualization-too"><span class="header-section-number">7.2</span> Tables Are Visualization Too</a></li>
+  <li><a href="#load-packages" id="toc-load-packages" class="nav-link" data-scroll-target="#load-packages"><span class="header-section-number">7.3</span> Load Packages</a></li>
+  <li><a href="#a-first-frequency-table" id="toc-a-first-frequency-table" class="nav-link" data-scroll-target="#a-first-frequency-table"><span class="header-section-number">7.4</span> A First Frequency Table</a></li>
+  <li><a href="#cleaner-crosstabs-with-janitor" id="toc-cleaner-crosstabs-with-janitor" class="nav-link" data-scroll-target="#cleaner-crosstabs-with-janitor"><span class="header-section-number">7.5</span> Cleaner Crosstabs With <code>janitor</code></a></li>
+  <li><a href="#from-summarize-to-a-display-table" id="toc-from-summarize-to-a-display-table" class="nav-link" data-scroll-target="#from-summarize-to-a-display-table"><span class="header-section-number">7.6</span> From <code>summarize()</code> To A Display Table</a></li>
+  <li><a href="#reshaping-for-display" id="toc-reshaping-for-display" class="nav-link" data-scroll-target="#reshaping-for-display"><span class="header-section-number">7.7</span> Reshaping For Display</a></li>
+  <li><a href="#formatting-numbers" id="toc-formatting-numbers" class="nav-link" data-scroll-target="#formatting-numbers"><span class="header-section-number">7.8</span> Formatting Numbers</a></li>
+  <li><a href="#skimming-a-dataset-with-modelsummary" id="toc-skimming-a-dataset-with-modelsummary" class="nav-link" data-scroll-target="#skimming-a-dataset-with-modelsummary"><span class="header-section-number">7.9</span> Skimming A Dataset With <code>modelsummary</code></a></li>
+  <li><a href="#exporting-tables" id="toc-exporting-tables" class="nav-link" data-scroll-target="#exporting-tables"><span class="header-section-number">7.10</span> Exporting Tables</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">7.11</span> Exercises</a></li>
+  <li><a href="#if-time-remains-categorical-skims-styling-and-highlighting" id="toc-if-time-remains-categorical-skims-styling-and-highlighting" class="nav-link" data-scroll-target="#if-time-remains-categorical-skims-styling-and-highlighting"><span class="header-section-number">7.12</span> If Time Remains: Categorical Skims, Styling, And Highlighting</a>
+  <ul class="collapse">
+  <li><a href="#skimming-categorical-variables" id="toc-skimming-categorical-variables" class="nav-link" data-scroll-target="#skimming-categorical-variables"><span class="header-section-number">7.12.1</span> Skimming Categorical Variables</a></li>
+  <li><a href="#styling-and-highlighting" id="toc-styling-and-highlighting" class="nav-link" data-scroll-target="#styling-and-highlighting"><span class="header-section-number">7.12.2</span> Styling And Highlighting</a></li>
+  </ul></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">7.13</span> What Comes Next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./06-lines-bars-and-annotation.html">Day 2: Charts, Tables, Models, Maps, and Communicating</a></li><li class="breadcrumb-item"><a href="./07-tables.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tables</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tables</span></h1>
+<p class="subtitle lead">Counts, crosstabs, and publication-ready summaries</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="learning-goals" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="learning-goals"><span class="header-section-number">7.1</span> Learning Goals</h2>
+<p>By the end of this chapter, the main goals are:</p>
+<ul>
+<li>treat tables as part of the visualization workflow, not a separate task</li>
+<li>make quick frequency tables and crosstabs</li>
+<li>turn a <code>summarize()</code> result into a formatted display table</li>
+<li>format numbers so a table reads cleanly</li>
+<li>know where publication and export options live</li>
+</ul>
+</section>
+<section id="tables-are-visualization-too" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="tables-are-visualization-too"><span class="header-section-number">7.2</span> Tables Are Visualization Too</h2>
+<p>Tables are part of a visualization workflow. A plot is often the fastest way to show a pattern, but a table is often the clearest way to show exact values, counts, and compact descriptions of a dataset.</p>
+<p><strong>Table or plot?</strong> Use a plot when the reader needs to see a shape — a trend, a distribution, a cluster. Use a table when the reader needs to look up a specific number or read a ranked list. Most reports need both.</p>
+<p>The design work is the same either way: pick the comparison that matters, order the rows so it is easy to make, cut digits and columns that add noise, and caption the thing so a reader knows what they are looking at.</p>
+</section>
+<section id="load-packages" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="load-packages"><span class="header-section-number">7.3</span> Load Packages</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)     <span class="co"># Data import, transformation, and plotting</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)        <span class="co"># Number formatting: comma(), dollar(), percent()</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(janitor)       <span class="co"># tabyl() crosstabs</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)     <span class="co"># tt() publication-style tables</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(modelsummary)  <span class="co"># datasummary_skim() and datasummary_crosstab()</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>gapminder <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Data/gapminder/gapminder.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A quick orientation to the tools:</p>
+<ul>
+<li><strong>Base R <code>table()</code></strong> — quick Console frequency counts; no dependencies.</li>
+<li><strong><code>janitor::tabyl()</code></strong> — counts, percentages, and crosstabs in tidy pipelines.</li>
+<li><strong><code>tinytable::tt()</code></strong> — compact publication-style display; works in HTML, PDF, and Word.</li>
+<li><strong><code>modelsummary</code></strong> — descriptive summary tables (and the regression tables from the next chapter).</li>
+</ul>
+</section>
+<section id="a-first-frequency-table" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="a-first-frequency-table"><span class="header-section-number">7.4</span> A First Frequency Table</h2>
+<p>Base R has a built-in function called <code>table()</code>. It counts how often each value appears.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(mtcars<span class="sc">$</span>cyl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ 4  6  8 
+11  7 14 </code></pre>
+</div>
+</div>
+<p>A two-way table counts combinations of two variables.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(mtcars<span class="sc">$</span>cyl, mtcars<span class="sc">$</span>gear)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   
+     3  4  5
+  4  1  8  2
+  6  2  4  1
+  8 12  0  2</code></pre>
+</div>
+</div>
+<p>Base R tables are dependable and fast for Console exploration. For tables that will appear in a report, other packages give cleaner formatting and easier percentages.</p>
+</section>
+<section id="cleaner-crosstabs-with-janitor" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="cleaner-crosstabs-with-janitor"><span class="header-section-number">7.5</span> Cleaner Crosstabs With <code>janitor</code></h2>
+<p>The <code>tabyl()</code> function behaves like a modern <code>table()</code>: it counts values, keeps the output as a data frame, and works in tidyverse pipelines.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>gapminder <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2007</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tabyl</span>(continent)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["continent"],"name":[1],"type":["chr"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]},{"label":["percent"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"Africa","2":"52","3":"0.36619718"},{"1":"Americas","2":"25","3":"0.17605634"},{"1":"Asia","2":"33","3":"0.23239437"},{"1":"Europe","2":"30","3":"0.21126761"},{"1":"Oceania","2":"2","3":"0.01408451"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>A two-variable <code>tabyl()</code> gives a crosstab. Here we classify countries by whether life expectancy in 2007 was at least 70 years, then count by continent.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>gapminder_2007 <span class="ot">&lt;-</span> gapminder <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2007</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">life_expectancy_group =</span> <span class="fu">if_else</span>(lifeExp <span class="sc">&gt;=</span> <span class="dv">70</span>, <span class="st">"70 years or more"</span>, <span class="st">"Under 70 years"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>gapminder_2007 <span class="sc">|&gt;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tabyl</span>(continent, life_expectancy_group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["continent"],"name":[1],"type":["chr"],"align":["left"]},{"label":["70 years or more"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["Under 70 years"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"Africa","2":"7","3":"45"},{"1":"Americas","2":"22","3":"3"},{"1":"Asia","2":"22","3":"11"},{"1":"Europe","2":"30","3":"0"},{"1":"Oceania","2":"2","3":"0"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The <code>adorn_*()</code> functions add totals, percentages, and count labels.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gapminder_2007 <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tabyl</span>(continent, life_expectancy_group) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adorn_totals</span>(<span class="fu">c</span>(<span class="st">"row"</span>, <span class="st">"col"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adorn_percentages</span>(<span class="st">"row"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adorn_pct_formatting</span>(<span class="at">digits =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">adorn_ns</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":[""],"name":["_rn_"],"type":[""],"align":["left"]},{"label":["continent"],"name":[1],"type":["chr"],"align":["left"]},{"label":["70 years or more"],"name":[2],"type":["chr"],"align":["left"]},{"label":["Under 70 years"],"name":[3],"type":["chr"],"align":["left"]},{"label":["Total"],"name":[4],"type":["chr"],"align":["left"]}],"data":[{"1":"Africa","2":"13.5%  (7)","3":"86.5% (45)","4":"100.0%  (52)","_rn_":"1"},{"1":"Americas","2":"88.0% (22)","3":"12.0%  (3)","4":"100.0%  (25)","_rn_":"2"},{"1":"Asia","2":"66.7% (22)","3":"33.3% (11)","4":"100.0%  (33)","_rn_":"3"},{"1":"Europe","2":"100.0% (30)","3":"0.0%  (0)","4":"100.0%  (30)","_rn_":"4"},{"1":"Oceania","2":"100.0%  (2)","3":"0.0%  (0)","4":"100.0%   (2)","_rn_":"5"},{"1":"Total","2":"58.5% (83)","3":"41.5% (59)","4":"100.0% (142)","_rn_":"6"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Use row percentages when the row categories are the comparison groups. Here the question is: within each continent, what share of countries had life expectancy of at least 70 years? Column percentages (<code>adorn_percentages("col")</code>) answer the reverse question.</p>
+</section>
+<section id="from-summarize-to-a-display-table" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="from-summarize-to-a-display-table"><span class="header-section-number">7.6</span> From <code>summarize()</code> To A Display Table</h2>
+<p>A common workflow is to compute a summary with <code>group_by()</code> and <code>summarize()</code>, then format the result as a display table. The two steps are separate: the first produces a data frame, the second formats it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>continent_summary <span class="ot">&lt;-</span> gapminder <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2007</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(continent) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">countries   =</span> <span class="fu">n</span>(),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_life =</span> <span class="fu">median</span>(lifeExp),</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_gdp  =</span> <span class="fu">median</span>(gdpPercap)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>continent_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["continent"],"name":[1],"type":["chr"],"align":["left"]},{"label":["countries"],"name":[2],"type":["int"],"align":["right"]},{"label":["median_life"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["median_gdp"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"Africa","2":"52","3":"52.9265","4":"1452.267"},{"1":"Americas","2":"25","3":"72.8990","4":"8948.103"},{"1":"Asia","2":"33","3":"72.3960","4":"4471.062"},{"1":"Europe","2":"30","3":"78.6085","4":"28054.066"},{"1":"Oceania","2":"2","3":"80.7195","4":"29810.188"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Pass the result to <code>tt()</code> from <code>tinytable</code> for a formatted table. Renaming the columns first is the most reliable way to control display names.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>continent_summary <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Continent"</span>              <span class="ot">=</span> continent,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Countries"</span>              <span class="ot">=</span> countries,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Median life expectancy"</span> <span class="ot">=</span> median_life,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Median GDP per capita"</span>  <span class="ot">=</span> median_gdp</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Summary statistics by continent, 2007"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits  =</span> <span class="dv">3</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_ww2rm95agaaipy6jn812 = TinyTable.createTableFunctions("tinytable_ww2rm95agaaipy6jn812");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_uhmi7gwp6gjl9h095pur',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_cz451rvk50ija1m73wt6',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_ww2rm95agaaipy6jn812.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_ww2rm95agaaipy6jn812 td.tinytable_css_uhmi7gwp6gjl9h095pur, #tinytable_ww2rm95agaaipy6jn812 th.tinytable_css_uhmi7gwp6gjl9h095pur {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ww2rm95agaaipy6jn812 td.tinytable_css_cz451rvk50ija1m73wt6, #tinytable_ww2rm95agaaipy6jn812 th.tinytable_css_cz451rvk50ija1m73wt6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_ww2rm95agaaipy6jn812" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <caption>Summary statistics by continent, 2007</caption>
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Continent</th>
+                <th scope="col" data-row="0" data-col="2">Countries</th>
+                <th scope="col" data-row="0" data-col="3">Median life expectancy</th>
+                <th scope="col" data-row="0" data-col="4">Median GDP per capita</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Africa</td>
+                  <td data-row="1" data-col="2">52</td>
+                  <td data-row="1" data-col="3">52.9</td>
+                  <td data-row="1" data-col="4">1452</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">Americas</td>
+                  <td data-row="2" data-col="2">25</td>
+                  <td data-row="2" data-col="3">72.9</td>
+                  <td data-row="2" data-col="4">8948</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Asia</td>
+                  <td data-row="3" data-col="2">33</td>
+                  <td data-row="3" data-col="3">72.4</td>
+                  <td data-row="3" data-col="4">4471</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">Europe</td>
+                  <td data-row="4" data-col="2">30</td>
+                  <td data-row="4" data-col="3">78.6</td>
+                  <td data-row="4" data-col="4">28054</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Oceania</td>
+                  <td data-row="5" data-col="2">2</td>
+                  <td data-row="5" data-col="3">80.7</td>
+                  <td data-row="5" data-col="4">29810</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+</section>
+<section id="reshaping-for-display" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="reshaping-for-display"><span class="header-section-number">7.7</span> Reshaping For Display</h2>
+<p>Long-format data is right for computation and <code>ggplot()</code>, but often wrong for reading. A summary grouped by two variables has one row per combination — long and repetitive as a table.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>life_by_year <span class="ot">&lt;-</span> gapminder <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1957</span>, <span class="dv">1977</span>, <span class="dv">1997</span>, <span class="dv">2007</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(continent, year) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">median_life =</span> <span class="fu">median</span>(lifeExp), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>life_by_year</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["continent"],"name":[1],"type":["chr"],"align":["left"]},{"label":["year"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["median_life"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"Africa","2":"1957","3":"40.5925"},{"1":"Africa","2":"1977","3":"49.2725"},{"1":"Africa","2":"1997","3":"52.7590"},{"1":"Africa","2":"2007","3":"52.9265"},{"1":"Americas","2":"1957","3":"56.0740"},{"1":"Americas","2":"1977","3":"66.3530"},{"1":"Americas","2":"1997","3":"72.1460"},{"1":"Americas","2":"2007","3":"72.8990"},{"1":"Asia","2":"1957","3":"48.2840"},{"1":"Asia","2":"1977","3":"60.7650"},{"1":"Asia","2":"1997","3":"70.2650"},{"1":"Asia","2":"2007","3":"72.3960"},{"1":"Europe","2":"1957","3":"67.6500"},{"1":"Europe","2":"1977","3":"72.3350"},{"1":"Europe","2":"1997","3":"76.1160"},{"1":"Europe","2":"2007","3":"78.6085"},{"1":"Oceania","2":"1957","3":"70.2950"},{"1":"Oceania","2":"1977","3":"72.8550"},{"1":"Oceania","2":"1997","3":"78.1900"},{"1":"Oceania","2":"2007","3":"80.7195"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Pivot <code>year</code> into columns so each continent’s trajectory sits on one row.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>life_by_year <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> median_life) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">"Continent"</span> <span class="ot">=</span> continent) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Median life expectancy by continent, selected years"</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits  =</span> <span class="dv">3</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_yvjbh9blcsid4a10zmsm = TinyTable.createTableFunctions("tinytable_yvjbh9blcsid4a10zmsm");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_9pf4ceshdjtohhfvp6x6',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_e85diercnkekzle4fi4m',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_yvjbh9blcsid4a10zmsm.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_yvjbh9blcsid4a10zmsm td.tinytable_css_9pf4ceshdjtohhfvp6x6, #tinytable_yvjbh9blcsid4a10zmsm th.tinytable_css_9pf4ceshdjtohhfvp6x6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_yvjbh9blcsid4a10zmsm td.tinytable_css_e85diercnkekzle4fi4m, #tinytable_yvjbh9blcsid4a10zmsm th.tinytable_css_e85diercnkekzle4fi4m {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_yvjbh9blcsid4a10zmsm" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <caption>Median life expectancy by continent, selected years</caption>
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Continent</th>
+                <th scope="col" data-row="0" data-col="2">1957</th>
+                <th scope="col" data-row="0" data-col="3">1977</th>
+                <th scope="col" data-row="0" data-col="4">1997</th>
+                <th scope="col" data-row="0" data-col="5">2007</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Africa</td>
+                  <td data-row="1" data-col="2">40.6</td>
+                  <td data-row="1" data-col="3">49.3</td>
+                  <td data-row="1" data-col="4">52.8</td>
+                  <td data-row="1" data-col="5">52.9</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">Americas</td>
+                  <td data-row="2" data-col="2">56.1</td>
+                  <td data-row="2" data-col="3">66.4</td>
+                  <td data-row="2" data-col="4">72.1</td>
+                  <td data-row="2" data-col="5">72.9</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Asia</td>
+                  <td data-row="3" data-col="2">48.3</td>
+                  <td data-row="3" data-col="3">60.8</td>
+                  <td data-row="3" data-col="4">70.3</td>
+                  <td data-row="3" data-col="5">72.4</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">Europe</td>
+                  <td data-row="4" data-col="2">67.7</td>
+                  <td data-row="4" data-col="3">72.3</td>
+                  <td data-row="4" data-col="4">76.1</td>
+                  <td data-row="4" data-col="5">78.6</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Oceania</td>
+                  <td data-row="5" data-col="2">70.3</td>
+                  <td data-row="5" data-col="3">72.9</td>
+                  <td data-row="5" data-col="4">78.2</td>
+                  <td data-row="5" data-col="5">80.7</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>This is the same <code>pivot_wider()</code> from the tidyverse chapter, doing presentation work instead of analysis work.</p>
+</section>
+<section id="formatting-numbers" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="formatting-numbers"><span class="header-section-number">7.8</span> Formatting Numbers</h2>
+<p>Raw R numbers — <code>1234.5678</code>, <code>1.23e+09</code> — are rarely the right form for a published table. The <code>scales</code> helpers used for axis labels work just as well inside <code>mutate()</code> before the display step.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>continent_summary <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_life =</span> <span class="fu">number</span>(median_life, <span class="at">accuracy =</span> <span class="fl">0.1</span>),</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_gdp  =</span> <span class="fu">dollar</span>(median_gdp, <span class="at">accuracy =</span> <span class="dv">1</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Continent"</span>              <span class="ot">=</span> continent,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Countries"</span>              <span class="ot">=</span> countries,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Median life expectancy"</span> <span class="ot">=</span> median_life,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Median GDP per capita"</span>  <span class="ot">=</span> median_gdp</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">caption =</span> <span class="st">"Summary statistics by continent, 2007"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">format_tt</span>(<span class="at">escape =</span> <span class="cn">TRUE</span>)  <span class="co"># protects the "$" signs when the book builds to PDF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_spjysxq5r7wd6ymrzsh0 = TinyTable.createTableFunctions("tinytable_spjysxq5r7wd6ymrzsh0");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_zoc89uso9medsmbo1wji',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_os627be2yw9kz4owh676',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_spjysxq5r7wd6ymrzsh0.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_spjysxq5r7wd6ymrzsh0 td.tinytable_css_zoc89uso9medsmbo1wji, #tinytable_spjysxq5r7wd6ymrzsh0 th.tinytable_css_zoc89uso9medsmbo1wji {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_spjysxq5r7wd6ymrzsh0 td.tinytable_css_os627be2yw9kz4owh676, #tinytable_spjysxq5r7wd6ymrzsh0 th.tinytable_css_os627be2yw9kz4owh676 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_spjysxq5r7wd6ymrzsh0" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <caption>Summary statistics by continent, 2007</caption>
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Continent</th>
+                <th scope="col" data-row="0" data-col="2">Countries</th>
+                <th scope="col" data-row="0" data-col="3">Median life expectancy</th>
+                <th scope="col" data-row="0" data-col="4">Median GDP per capita</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Africa</td>
+                  <td data-row="1" data-col="2">52</td>
+                  <td data-row="1" data-col="3">52.9</td>
+                  <td data-row="1" data-col="4">$1,452</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">Americas</td>
+                  <td data-row="2" data-col="2">25</td>
+                  <td data-row="2" data-col="3">72.9</td>
+                  <td data-row="2" data-col="4">$8,948</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Asia</td>
+                  <td data-row="3" data-col="2">33</td>
+                  <td data-row="3" data-col="3">72.4</td>
+                  <td data-row="3" data-col="4">$4,471</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">Europe</td>
+                  <td data-row="4" data-col="2">30</td>
+                  <td data-row="4" data-col="3">78.6</td>
+                  <td data-row="4" data-col="4">$28,054</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Oceania</td>
+                  <td data-row="5" data-col="2">2</td>
+                  <td data-row="5" data-col="3">80.7</td>
+                  <td data-row="5" data-col="4">$29,810</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>The same four formatters keep reappearing: <code>dollar()</code>, <code>percent()</code>, <code>comma()</code>, and <code>number(accuracy = ...)</code>.</p>
+</section>
+<section id="skimming-a-dataset-with-modelsummary" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="skimming-a-dataset-with-modelsummary"><span class="header-section-number">7.9</span> Skimming A Dataset With <code>modelsummary</code></h2>
+<p><code>datasummary_skim()</code> produces a compact descriptive-statistics table — a formatted cousin of the <code>skim()</code> used on day one.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>gapminder_2007 <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(lifeExp, gdpPercap, pop) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">datasummary_skim</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_55i81rj9ns73pmnifqkz = TinyTable.createTableFunctions("tinytable_55i81rj9ns73pmnifqkz");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 }, { i: '3', j: 3 }, { i: '3', j: 4 }, { i: '3', j: 5 }, { i: '3', j: 6 }, { i: '3', j: 7 }, { i: '3', j: 8 }, { i: '3', j: 9 } ], css_id: 'tinytable_css_4bgaew1c65oujte4zr8n',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '1', j: 6 }, { i: '2', j: 6 }, { i: '1', j: 7 }, { i: '2', j: 7 }, { i: '1', j: 8 }, { i: '2', j: 8 }, { i: '1', j: 9 }, { i: '2', j: 9 } ], css_id: 'tinytable_css_cvtfmgam1zhkj68r5a6k',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 } ], css_id: 'tinytable_css_fp401q5gzx0ygxcf6hhp',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_55i81rj9ns73pmnifqkz.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_55i81rj9ns73pmnifqkz td.tinytable_css_4bgaew1c65oujte4zr8n, #tinytable_55i81rj9ns73pmnifqkz th.tinytable_css_4bgaew1c65oujte4zr8n {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_55i81rj9ns73pmnifqkz td.tinytable_css_cvtfmgam1zhkj68r5a6k, #tinytable_55i81rj9ns73pmnifqkz th.tinytable_css_cvtfmgam1zhkj68r5a6k { text-align: left }
+    #tinytable_55i81rj9ns73pmnifqkz td.tinytable_css_fp401q5gzx0ygxcf6hhp, #tinytable_55i81rj9ns73pmnifqkz th.tinytable_css_fp401q5gzx0ygxcf6hhp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_55i81rj9ns73pmnifqkz" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">Unique</th>
+                <th scope="col" data-row="0" data-col="3">Missing Pct.</th>
+                <th scope="col" data-row="0" data-col="4">Mean</th>
+                <th scope="col" data-row="0" data-col="5">SD</th>
+                <th scope="col" data-row="0" data-col="6">Min</th>
+                <th scope="col" data-row="0" data-col="7">Median</th>
+                <th scope="col" data-row="0" data-col="8">Max</th>
+                <th scope="col" data-row="0" data-col="9">Histogram</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">lifeExp</td>
+                  <td data-row="1" data-col="2">142</td>
+                  <td data-row="1" data-col="3">0</td>
+                  <td data-row="1" data-col="4">67.0</td>
+                  <td data-row="1" data-col="5">12.1</td>
+                  <td data-row="1" data-col="6">39.6</td>
+                  <td data-row="1" data-col="7">71.9</td>
+                  <td data-row="1" data-col="8">82.6</td>
+                  <td data-row="1" data-col="9"><img src="data:image/png;base64, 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2iVYh0qmF6wWwdolWIdKphesFsHaJViHSqYXrBbB2iVYh0qmF6wWwdolWIdKphesFsHaJViHSqYXrBbB2iVYh0qmF6wWwdolWIdKphesFsHaJViHSqYXrBbB2iVYh0qmF6wWwdolWIdKphes//x57juEP7m7al7gx6UE66V8ePHA/D/B4lKC9VI+uHhg/p9gcSnBEqw6weJSgiVYdYLFpQRLsOoEi0sJlmDVCRaXEizBqhMsLiVYglUnWFxKsASrTrC4lGAJVt1bj0/18/2Z/DXnUIIlWLfmW8HaJViCdWsEa5hgCdatEaxhgiVYt0awhgmWYN0awRomWIJ1awRrmGAJ1q0RrGGCJVi3RrCGXUuw/jj3ncXvta8bL0+whl1LsN5uD8kMwRp2LcF6tz0kMwRrWBIFweIaCNYwweLWCNYwweLWCNYwweLWCNYwweLWCNYwweLWCNYwweLWCNYwweLWvHnqC5nfb3/d6yJYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmCFYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmCFYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmCFYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmCFYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmCFYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmCFYwAzBAmYIFjBDsIAZggXMECxghmABMwQLmPHKgvXF41O91h4SGA7WCZ8duDH3ggWsECxghmABMwQLmCFYwAzBAmYIFjBDsIAZryxY3z0/1UfnHvfo2anHPX566nGffnXqcU+enHrcl5+eetzTj0897tmjq/7hfffKggXQJFjADMECZggWMEOwgBmCBcwQLGCGYAEzBAuYIVjADMECZggWMEOwgBmCBdyv+BcgZiEaS5x/EwAAAABJRU5ErkJggg==" style="height: 1em;"></td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">gdpPercap</td>
+                  <td data-row="2" data-col="2">142</td>
+                  <td data-row="2" data-col="3">0</td>
+                  <td data-row="2" data-col="4">11680.1</td>
+                  <td data-row="2" data-col="5">12859.9</td>
+                  <td data-row="2" data-col="6">277.6</td>
+                  <td data-row="2" data-col="7">6124.4</td>
+                  <td data-row="2" data-col="8">49357.2</td>
+                  <td data-row="2" data-col="9"><img src="data:image/png;base64, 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" style="height: 1em;"></td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">pop</td>
+                  <td data-row="3" data-col="2">142</td>
+                  <td data-row="3" data-col="3">0</td>
+                  <td data-row="3" data-col="4">44021219.6</td>
+                  <td data-row="3" data-col="5">147621397.9</td>
+                  <td data-row="3" data-col="6">199579.0</td>
+                  <td data-row="3" data-col="7">10517531.0</td>
+                  <td data-row="3" data-col="8">1318683096.0</td>
+                  <td data-row="3" data-col="9"><img src="data:image/png;base64, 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" style="height: 1em;"></td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>Categorical variables get their own version, <code>datasummary_skim(type = "categorical")</code>, shown in the If Time Remains section below.</p>
+<p><code>datasummary_crosstab()</code> builds a formatted crosstab from a formula: rows on the left of the <code>~</code>, columns on the right.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">datasummary_crosstab</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  continent <span class="sc">~</span> life_expectancy_group,</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gapminder_2007</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_yugg38lz1ky13mtotjyt = TinyTable.createTableFunctions("tinytable_yugg38lz1ky13mtotjyt");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '12', j: 3 }, { i: '12', j: 4 }, { i: '12', j: 5 } ], css_id: 'tinytable_css_fa5ste6h374xetb4n6s9',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '10', j: 5 }, { i: '11', j: 5 } ], css_id: 'tinytable_css_x1w86vvirzun9jrfhgz6',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_jifvqm6ksufzys9tu8pj',}, 
+          { positions: [ { i: '12', j: 1 }, { i: '12', j: 2 } ], css_id: 'tinytable_css_17u8axdhcman3sxb78f6',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 } ], css_id: 'tinytable_css_n5sx9fbfytyibzz12uoj',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_zuopkc2esxjbo4onynpk',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_yugg38lz1ky13mtotjyt.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_yugg38lz1ky13mtotjyt td.tinytable_css_fa5ste6h374xetb4n6s9, #tinytable_yugg38lz1ky13mtotjyt th.tinytable_css_fa5ste6h374xetb4n6s9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_yugg38lz1ky13mtotjyt td.tinytable_css_x1w86vvirzun9jrfhgz6, #tinytable_yugg38lz1ky13mtotjyt th.tinytable_css_x1w86vvirzun9jrfhgz6 { text-align: right }
+    #tinytable_yugg38lz1ky13mtotjyt td.tinytable_css_jifvqm6ksufzys9tu8pj, #tinytable_yugg38lz1ky13mtotjyt th.tinytable_css_jifvqm6ksufzys9tu8pj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_yugg38lz1ky13mtotjyt td.tinytable_css_17u8axdhcman3sxb78f6, #tinytable_yugg38lz1ky13mtotjyt th.tinytable_css_17u8axdhcman3sxb78f6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_yugg38lz1ky13mtotjyt td.tinytable_css_n5sx9fbfytyibzz12uoj, #tinytable_yugg38lz1ky13mtotjyt th.tinytable_css_n5sx9fbfytyibzz12uoj { text-align: left }
+    #tinytable_yugg38lz1ky13mtotjyt td.tinytable_css_zuopkc2esxjbo4onynpk, #tinytable_yugg38lz1ky13mtotjyt th.tinytable_css_zuopkc2esxjbo4onynpk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_yugg38lz1ky13mtotjyt" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">continent</th>
+                <th scope="col" data-row="0" data-col="2"> </th>
+                <th scope="col" data-row="0" data-col="3">70 years or more</th>
+                <th scope="col" data-row="0" data-col="4">Under 70 years</th>
+                <th scope="col" data-row="0" data-col="5">All</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Africa</td>
+                  <td data-row="1" data-col="2">N</td>
+                  <td data-row="1" data-col="3">7</td>
+                  <td data-row="1" data-col="4">45</td>
+                  <td data-row="1" data-col="5">52</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">% row</td>
+                  <td data-row="2" data-col="3">13.5</td>
+                  <td data-row="2" data-col="4">86.5</td>
+                  <td data-row="2" data-col="5">100.0</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Americas</td>
+                  <td data-row="3" data-col="2">N</td>
+                  <td data-row="3" data-col="3">22</td>
+                  <td data-row="3" data-col="4">3</td>
+                  <td data-row="3" data-col="5">25</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">% row</td>
+                  <td data-row="4" data-col="3">88.0</td>
+                  <td data-row="4" data-col="4">12.0</td>
+                  <td data-row="4" data-col="5">100.0</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Asia</td>
+                  <td data-row="5" data-col="2">N</td>
+                  <td data-row="5" data-col="3">22</td>
+                  <td data-row="5" data-col="4">11</td>
+                  <td data-row="5" data-col="5">33</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2">% row</td>
+                  <td data-row="6" data-col="3">66.7</td>
+                  <td data-row="6" data-col="4">33.3</td>
+                  <td data-row="6" data-col="5">100.0</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Europe</td>
+                  <td data-row="7" data-col="2">N</td>
+                  <td data-row="7" data-col="3">30</td>
+                  <td data-row="7" data-col="4">0</td>
+                  <td data-row="7" data-col="5">30</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2">% row</td>
+                  <td data-row="8" data-col="3">100.0</td>
+                  <td data-row="8" data-col="4">0.0</td>
+                  <td data-row="8" data-col="5">100.0</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Oceania</td>
+                  <td data-row="9" data-col="2">N</td>
+                  <td data-row="9" data-col="3">2</td>
+                  <td data-row="9" data-col="4">0</td>
+                  <td data-row="9" data-col="5">2</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1"></td>
+                  <td data-row="10" data-col="2">% row</td>
+                  <td data-row="10" data-col="3">100.0</td>
+                  <td data-row="10" data-col="4">0.0</td>
+                  <td data-row="10" data-col="5">100.0</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">All</td>
+                  <td data-row="11" data-col="2">N</td>
+                  <td data-row="11" data-col="3">83</td>
+                  <td data-row="11" data-col="4">59</td>
+                  <td data-row="11" data-col="5">142</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1"></td>
+                  <td data-row="12" data-col="2">% row</td>
+                  <td data-row="12" data-col="3">58.5</td>
+                  <td data-row="12" data-col="4">41.5</td>
+                  <td data-row="12" data-col="5">100.0</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>The next chapter uses <code>modelsummary</code> again for regression tables, so what you learn here carries over.</p>
+</section>
+<section id="exporting-tables" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="exporting-tables"><span class="header-section-number">7.10</span> Exporting Tables</h2>
+<p>When a table belongs in another document, save it deliberately. <code>save_tt()</code> writes a <code>tinytable</code> to HTML, Word, or an image. The chunk below is not run during rendering because it writes files.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"Tables"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>summary_table <span class="ot">&lt;-</span> continent_summary <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">caption =</span> <span class="st">"Summary statistics by continent, 2007"</span>, <span class="at">digits =</span> <span class="dv">3</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>summary_table <span class="sc">|&gt;</span> <span class="fu">save_tt</span>(<span class="st">"Tables/continent_summary.html"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>summary_table <span class="sc">|&gt;</span> <span class="fu">save_tt</span>(<span class="st">"Tables/continent_summary.docx"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>summary_table <span class="sc">|&gt;</span> <span class="fu">save_tt</span>(<span class="st">"Tables/continent_summary.png"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Keep exported tables in an output folder such as <code>Tables/</code>, not in <code>Data/</code>, which should hold source data only.</p>
+</section>
+<section id="exercises" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.11</span> Exercises</h2>
+<ol type="1">
+<li>Create a new variable that classifies 2007 countries as above or below the median GDP per capita.</li>
+<li>Make a <code>tabyl()</code> of <code>continent</code> by your new GDP group, with row percentages and counts.</li>
+<li>Turn a <code>group_by()</code> + <code>summarize()</code> result of your choice into a <code>tt()</code> table with a caption and sensible digits.</li>
+</ol>
+</section>
+<section id="if-time-remains-categorical-skims-styling-and-highlighting" class="level2" data-number="7.12">
+<h2 data-number="7.12" class="anchored" data-anchor-id="if-time-remains-categorical-skims-styling-and-highlighting"><span class="header-section-number">7.12</span> If Time Remains: Categorical Skims, Styling, And Highlighting</h2>
+<section id="skimming-categorical-variables" class="level3" data-number="7.12.1">
+<h3 data-number="7.12.1" class="anchored" data-anchor-id="skimming-categorical-variables"><span class="header-section-number">7.12.1</span> Skimming Categorical Variables</h3>
+<p>The categorical counterpart to <code>datasummary_skim()</code> counts levels and reports each one’s share, which is the fastest way to see how a grouping variable is distributed before using it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>gapminder_2007 <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(continent, life_expectancy_group) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">datasummary_skim</span>(<span class="at">type =</span> <span class="st">"categorical"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_mmc48orzyiue1c3rtxlb = TinyTable.createTableFunctions("tinytable_mmc48orzyiue1c3rtxlb");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '7', j: 3 }, { i: '7', j: 4 } ], css_id: 'tinytable_css_pkc9uas5k9dj0wo06ygx',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_mg64ntbbjxe51g8bys1l',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_tmy6pni06kkb0wkbmntq',}, 
+          { positions: [ { i: '7', j: 1 }, { i: '7', j: 2 } ], css_id: 'tinytable_css_hm8xl62ra0xotqw9642p',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_098azk4v1rkf447fv64m',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_qi12yvf2n7exvaaxwyuz',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_mmc48orzyiue1c3rtxlb.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_mmc48orzyiue1c3rtxlb td.tinytable_css_pkc9uas5k9dj0wo06ygx, #tinytable_mmc48orzyiue1c3rtxlb th.tinytable_css_pkc9uas5k9dj0wo06ygx {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_mmc48orzyiue1c3rtxlb td.tinytable_css_mg64ntbbjxe51g8bys1l, #tinytable_mmc48orzyiue1c3rtxlb th.tinytable_css_mg64ntbbjxe51g8bys1l { text-align: right }
+    #tinytable_mmc48orzyiue1c3rtxlb td.tinytable_css_tmy6pni06kkb0wkbmntq, #tinytable_mmc48orzyiue1c3rtxlb th.tinytable_css_tmy6pni06kkb0wkbmntq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_mmc48orzyiue1c3rtxlb td.tinytable_css_hm8xl62ra0xotqw9642p, #tinytable_mmc48orzyiue1c3rtxlb th.tinytable_css_hm8xl62ra0xotqw9642p {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_mmc48orzyiue1c3rtxlb td.tinytable_css_098azk4v1rkf447fv64m, #tinytable_mmc48orzyiue1c3rtxlb th.tinytable_css_098azk4v1rkf447fv64m { text-align: left }
+    #tinytable_mmc48orzyiue1c3rtxlb td.tinytable_css_qi12yvf2n7exvaaxwyuz, #tinytable_mmc48orzyiue1c3rtxlb th.tinytable_css_qi12yvf2n7exvaaxwyuz {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_mmc48orzyiue1c3rtxlb" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">  </th>
+                <th scope="col" data-row="0" data-col="3">N</th>
+                <th scope="col" data-row="0" data-col="4">%</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">continent</td>
+                  <td data-row="1" data-col="2">Africa</td>
+                  <td data-row="1" data-col="3">52</td>
+                  <td data-row="1" data-col="4">36.6</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">Americas</td>
+                  <td data-row="2" data-col="3">25</td>
+                  <td data-row="2" data-col="4">17.6</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1"></td>
+                  <td data-row="3" data-col="2">Asia</td>
+                  <td data-row="3" data-col="3">33</td>
+                  <td data-row="3" data-col="4">23.2</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">Europe</td>
+                  <td data-row="4" data-col="3">30</td>
+                  <td data-row="4" data-col="4">21.1</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1"></td>
+                  <td data-row="5" data-col="2">Oceania</td>
+                  <td data-row="5" data-col="3">2</td>
+                  <td data-row="5" data-col="4">1.4</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">life_expectancy_group</td>
+                  <td data-row="6" data-col="2">70 years or more</td>
+                  <td data-row="6" data-col="3">83</td>
+                  <td data-row="6" data-col="4">58.5</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1"></td>
+                  <td data-row="7" data-col="2">Under 70 years</td>
+                  <td data-row="7" data-col="3">59</td>
+                  <td data-row="7" data-col="4">41.5</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+</section>
+<section id="styling-and-highlighting" class="level3" data-number="7.12.2">
+<h3 data-number="7.12.2" class="anchored" data-anchor-id="styling-and-highlighting"><span class="header-section-number">7.12.2</span> Styling And Highlighting</h3>
+<p><code>style_tt()</code> styles rows, columns, or single cells. Combined with <code>which.max()</code> and <code>which.min()</code>, it can highlight extremes directly from the data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>wide_life <span class="ot">&lt;-</span> life_by_year <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> median_life) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="st">"Continent"</span> <span class="ot">=</span> continent)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>highest_2007 <span class="ot">&lt;-</span> <span class="fu">which.max</span>(wide_life[[<span class="st">"2007"</span>]])</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>lowest_2007  <span class="ot">&lt;-</span> <span class="fu">which.min</span>(wide_life[[<span class="st">"2007"</span>]])</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tt</span>(</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  wide_life,</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits  =</span> <span class="dv">3</span>,</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Highest and lowest continent in 2007 highlighted"</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">i =</span> <span class="dv">0</span>, <span class="at">background =</span> <span class="st">"steelblue"</span>, <span class="at">color =</span> <span class="st">"white"</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">i =</span> highest_2007, <span class="at">background =</span> <span class="st">"lightgreen"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">i =</span> lowest_2007, <span class="at">background =</span> <span class="st">"pink"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_wen0g9qyhsd6wyy8pfyl = TinyTable.createTableFunctions("tinytable_wen0g9qyhsd6wyy8pfyl");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_gzusmt1r03hm343kzwjp',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 }, { i: '1', j: 3 }, { i: '1', j: 4 }, { i: '1', j: 5 } ], css_id: 'tinytable_css_3f14z8gul8nzou6mqeoy',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_r49xrkwsd4ktr26ies6z',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_wen0g9qyhsd6wyy8pfyl.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_wen0g9qyhsd6wyy8pfyl td.tinytable_css_gzusmt1r03hm343kzwjp, #tinytable_wen0g9qyhsd6wyy8pfyl th.tinytable_css_gzusmt1r03hm343kzwjp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #90EE90 }
+    #tinytable_wen0g9qyhsd6wyy8pfyl td.tinytable_css_3f14z8gul8nzou6mqeoy, #tinytable_wen0g9qyhsd6wyy8pfyl th.tinytable_css_3f14z8gul8nzou6mqeoy { background-color: #FFC0CB }
+    #tinytable_wen0g9qyhsd6wyy8pfyl td.tinytable_css_r49xrkwsd4ktr26ies6z, #tinytable_wen0g9qyhsd6wyy8pfyl th.tinytable_css_r49xrkwsd4ktr26ies6z {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; color: white; background-color: #4682B4 }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_wen0g9qyhsd6wyy8pfyl" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <caption>Highest and lowest continent in 2007 highlighted</caption>
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">Continent</th>
+                <th scope="col" data-row="0" data-col="2">1957</th>
+                <th scope="col" data-row="0" data-col="3">1977</th>
+                <th scope="col" data-row="0" data-col="4">1997</th>
+                <th scope="col" data-row="0" data-col="5">2007</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Africa</td>
+                  <td data-row="1" data-col="2">40.6</td>
+                  <td data-row="1" data-col="3">49.3</td>
+                  <td data-row="1" data-col="4">52.8</td>
+                  <td data-row="1" data-col="5">52.9</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">Americas</td>
+                  <td data-row="2" data-col="2">56.1</td>
+                  <td data-row="2" data-col="3">66.4</td>
+                  <td data-row="2" data-col="4">72.1</td>
+                  <td data-row="2" data-col="5">72.9</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Asia</td>
+                  <td data-row="3" data-col="2">48.3</td>
+                  <td data-row="3" data-col="3">60.8</td>
+                  <td data-row="3" data-col="4">70.3</td>
+                  <td data-row="3" data-col="5">72.4</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">Europe</td>
+                  <td data-row="4" data-col="2">67.7</td>
+                  <td data-row="4" data-col="3">72.3</td>
+                  <td data-row="4" data-col="4">76.1</td>
+                  <td data-row="4" data-col="5">78.6</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Oceania</td>
+                  <td data-row="5" data-col="2">70.3</td>
+                  <td data-row="5" data-col="3">72.9</td>
+                  <td data-row="5" data-col="4">78.2</td>
+                  <td data-row="5" data-col="5">80.7</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>Highlighting works when one or two values need attention. Past three or four, the colors start competing and the reader stops noticing any of them.</p>
+</section>
+</section>
+<section id="what-comes-next" class="level2" data-number="7.13">
+<h2 data-number="7.13" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">7.13</span> What Comes Next</h2>
+<p>The next chapter turns from describing data to describing models: regression tables with <code>modelsummary</code> and, more importantly, coefficient and prediction plots.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./06-lines-bars-and-annotation.html" class="pagination-link" aria-label="Lines, Bars, and Annotation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lines, Bars, and Annotation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./08-visualizing-models.html" class="pagination-link" aria-label="Visualizing Models">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Visualizing Models</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
