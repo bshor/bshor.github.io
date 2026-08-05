@@ -2,22 +2,25 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Boris Shor">
-<meta name="dcterms.date" content="2026-08-03">
+<meta name="dcterms.date" content="2026-08-05">
 
-<title>Introduction to Effective Information Visualization</title>
+<title>Intermediate Effective Information Visualization</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -35,17 +38,17 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./01-workflow-and-quarto.html" rel="next">
+<link href="./01-foundations.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ec8eff129d6f50c8392963982e963180.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c3de09f10dd778e0b4268b7d9c3359d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -77,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -86,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Introduction to Effective Information Visualization</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Intermediate Effective Information Visualization</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -101,7 +104,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Introduction to Effective Information Visualization</a> 
+      <a href="./">Intermediate Effective Information Visualization</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -114,13 +117,55 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Introduction to Effective Information Visualization</span></a>
+ <span class="menu-text">Intermediate Effective Information Visualization</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-scales-color-and-themes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Scales, Color, and Custom Themes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-annotation-and-emphasis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Annotation and Emphasis</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-small-multiples.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Small Multiples</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-visualizing-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Visualizing Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-publishing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Publishing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-interactivity-and-dashboards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Interactivity and Dashboards</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Day 1: Foundations</span></a>
+ <span class="menu-text">Appendices</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -128,96 +173,8 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./01-workflow-and-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">A Unified Visualization Workflow</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./02-data-import-and-tidyverse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Tidyverse: Importing and Tidying Data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./03-core-ggplot2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Core ggplot2</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./04-separating-and-comparing-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Separating and Comparing Data</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./05-distributions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Distributions</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Day 2: Charts, Tables, Models, Maps, and Communicating</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./06-lines-bars-and-annotation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lines, Bars, and Annotation</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./07-tables.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Tables</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./08-visualizing-models.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Visualizing Models</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./09-mapping.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Mapping</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./10-from-question-to-final-figure.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">From Question to Final Figure</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./11-communicating-dashboards-and-slides.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Communicating: Interactivity, Dashboards, and Slides</span></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./appendix-quick-reference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Quick Function Reference</span></span></a>
+  <a href="./annex-ai-assisted-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Annex: AI-Assisted Visualization</span></span></a>
   </div>
 </li>
       </ul>
@@ -227,14 +184,29 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#intermediate-effective-information-visualization" id="toc-intermediate-effective-information-visualization" class="nav-link active" data-scroll-target="#intermediate-effective-information-visualization">Intermediate Effective Information Visualization</a>
+  <ul class="collapse">
+  <li><a href="#what-this-course-assumes" id="toc-what-this-course-assumes" class="nav-link" data-scroll-target="#what-this-course-assumes">What this course assumes</a></li>
+  <li><a href="#the-days-arc" id="toc-the-days-arc" class="nav-link" data-scroll-target="#the-days-arc">The day’s arc</a></li>
+  <li><a href="#schedule" id="toc-schedule" class="nav-link" data-scroll-target="#schedule">Schedule</a></li>
+  <li><a href="#before-class" id="toc-before-class" class="nav-link" data-scroll-target="#before-class">Before class</a></li>
+  <li><a href="#navigation" id="toc-navigation" class="nav-link" data-scroll-target="#navigation">Navigation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Introduction to Effective Information Visualization</h1>
-<p class="subtitle lead">Data Matters 2026 · A two-day course in R</p>
+<h1 class="title">Intermediate Effective Information Visualization</h1>
+<p class="subtitle lead">Data Matters 2026 · A one-day course in R</p>
 </div>
 
 
@@ -251,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 3, 2026</p>
+      <p class="date">August 5, 2026</p>
     </div>
   </div>
   
@@ -263,146 +235,98 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="introduction-to-effective-information-visualization" class="level1 unnumbered unlisted">
-<h1 class="unnumbered unlisted">Introduction to Effective Information Visualization</h1>
-<style>
-#title-block-header {
-  display: none;
-}
-</style>
-<div class="lead">
-<p>Data Matters 2026 · UNC Odum Institute</p>
-</div>
-<p>Welcome to <strong>Introduction to Effective Information Visualization</strong>, a two-day course in the Odum Institute’s Data Matters short-course series. This book is the core text. It is meant to be used live during class, revisited afterward, and adapted into your own later work.</p>
-<p>A good figure answers questions a raw table answers slowly, if at all: what is rising or falling, which groups differ, where a distribution is concentrated, whether two variables move together. Making one is part of the analysis, not decoration added at the end. Much of the work is deciding what should stand out, what belongs in the background, and what to leave out.</p>
-<p>The course uses <strong>R</strong>. Within R, the <strong>tidyverse</strong> handles importing, reshaping, and summarizing data, and <strong><code>ggplot2</code></strong> — part of the tidyverse — turns the prepared data into figures, one layer at a time.</p>
-<p>We will not stop at a few example figures. The aim is to connect the whole sequence — import, tidy, plot, revise, export — and carry it through to publication-ready figures, model summaries, and maps.</p>
-<section id="how-the-two-days-are-organized" class="level2">
-<h2 class="anchored" data-anchor-id="how-the-two-days-are-organized">How the two days are organized</h2>
-<p>The book is organized by theme rather than by the clock, and split into two parts that correspond to the two days.</p>
-<p><strong>Day 1 — Foundations</strong> builds the workflow, the core of <code>ggplot2</code>, and the tools for describing data:</p>
+<section id="intermediate-effective-information-visualization" class="level1 unnumbered">
+<h1 class="unnumbered">Intermediate Effective Information Visualization</h1>
+<p><strong>Data Matters 2026 · UNC Odum Institute</strong></p>
+<p>Welcome to <strong>Intermediate Effective Information Visualization</strong>, a one-day course in the Odum Institute’s Data Matters short-course series. This book is the core text: it is meant to be used live during class, revisited afterward, and adapted into your own work.</p>
+<p>This course assumes you can already make a plot. It focuses on controlling scales, building themes, adding annotations, composing multi-panel figures, visualizing statistical models, publishing to the web, and adding interactivity. The optional annex covers AI coding tools.</p>
+<p>The day moves fast. Every topic is anchored in runnable code, and the chapters contain more material than one day strictly requires — sections marked as extras, and the AI annex at the end, are reached if time allows and read later if not. Everything is designed to work as a reference after the course ends.</p>
+<section id="what-this-course-assumes" class="level2">
+<h2 class="anchored" data-anchor-id="what-this-course-assumes">What this course assumes</h2>
+<p>You should have basic or moderate familiarity with R and some experience with <code>ggplot2</code> or the tidyverse — enough to read a pipeline like <code>data |&gt; filter(...) |&gt; ggplot(aes(...)) + geom_point()</code> without alarm. Chapter 1 compresses those fundamentals into a fast warm-up so everyone starts from the same baseline, but it is a refresher, not an introduction.</p>
+<p>Some participants will have taken the two-day <em>Introduction to Effective Information Visualization</em> course earlier this week. That is helpful but not required — this day stands alone, and where topics reappear (models, interactivity), this course goes substantially further.</p>
+</section>
+<section id="the-days-arc" class="level2">
+<h2 class="anchored" data-anchor-id="the-days-arc">The day’s arc</h2>
 <ol type="1">
-<li>Workflow and Quarto</li>
-<li>Importing and tidying data</li>
-<li>Core <code>ggplot2</code></li>
-<li>Separating and comparing data with color and facets</li>
-<li>Distributions</li>
+<li>Foundations — a compressed refresher to set the baseline</li>
+<li>Scales, color, and custom themes</li>
+<li>Annotation and emphasis</li>
+<li>Small multiples with faceting and <code>patchwork</code></li>
+<li>Visualizing models — tables, coefficient plots, predictions, interactions, multilevel models</li>
+<li>Publishing — PDF, Word, self-contained HTML, and hosted web pages from one source</li>
+<li>Interactivity and dashboards — hover, linked highlighting, animation, and dashboard packaging</li>
 </ol>
-<p><strong>Day 2 — Charts, tables, models, maps, and communicating</strong> widens the range of chart types and carries a figure through to a finished product:</p>
-<ol start="6" type="1">
-<li>Lines, bars, and annotation</li>
-<li>Tables</li>
-<li>Visualizing statistical models</li>
-<li>Mapping</li>
-<li>From question to final figure</li>
-<li>Communicating: interactivity, dashboards, and slides</li>
-</ol>
-<p>An appendix collects quick-reference material on string cleaning, labeling, and other small functions that support the main workflow.</p>
+<p>An annex on <strong>AI-assisted visualization</strong> — chatbots, in-editor tools, and coding agents, used critically — closes the book; we reach it in class if time allows.</p>
 </section>
 <section id="schedule" class="level2">
 <h2 class="anchored" data-anchor-id="schedule">Schedule</h2>
-<p>Each instructional day runs <strong>9:30 AM – 3:30 PM Eastern</strong>, with short breaks and a longer midday break to manage screen fatigue.</p>
+<p>The instructional day runs <strong>9:30 AM – 3:30 PM Eastern</strong>, with short breaks and a longer midday break to manage screen fatigue.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
 <col style="width: 30%">
-<col style="width: 23%">
-<col style="width: 23%">
+<col style="width: 40%">
+<col style="width: 30%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Block</th>
 <th style="text-align: right;">Eastern Time</th>
-<th>Day 1</th>
-<th>Day 2</th>
+<th>Focus</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Work Session 1</td>
 <td style="text-align: right;">9:30 AM – 10:50 AM</td>
-<td>Workflow, Quarto, import, and tidying</td>
-<td>Lines, bars, annotation, and tables</td>
+<td>Foundations; scales, color, and themes</td>
 </tr>
 <tr class="even">
 <td>Morning Break</td>
 <td style="text-align: right;">10:50 AM – 11:05 AM</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Work Session 2</td>
 <td style="text-align: right;">11:05 AM – 12:30 PM</td>
-<td>Core <code>ggplot2</code></td>
-<td>Visualizing models and mapping</td>
+<td>Annotation and emphasis; small multiples</td>
 </tr>
 <tr class="even">
 <td>Lunch Break</td>
 <td style="text-align: right;">12:30 PM – 1:30 PM</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Work Session 3</td>
 <td style="text-align: right;">1:30 PM – 2:40 PM</td>
-<td>Separating groups and distributions</td>
-<td>From question to final figure</td>
+<td>Visualizing models</td>
 </tr>
 <tr class="even">
 <td>Afternoon Break</td>
 <td style="text-align: right;">2:40 PM – 2:50 PM</td>
 <td></td>
-<td></td>
 </tr>
 <tr class="odd">
 <td>Work Session 4</td>
 <td style="text-align: right;">2:50 PM – 3:30 PM</td>
-<td>Practice, review, and additional examples</td>
-<td>Interactivity, dashboards, slides, and closing discussion</td>
+<td>Publishing; interactivity; AI annex if time allows</td>
 </tr>
 </tbody>
 </table>
-<p>The Day 2 sequence is intentionally fast and demonstration-heavy. It covers all six chapters, while the longer case study in Chapter 10 ties the individual techniques back into one complete workflow.</p>
-</section>
-<section id="how-to-use-this-book" class="level2">
-<h2 class="anchored" data-anchor-id="how-to-use-this-book">How to use this book</h2>
-<p>Each chapter is meant to function as an interactive textbook.</p>
-<ul>
-<li>Read the narrative first.</li>
-<li>Run the code chunks in order.</li>
-<li>Pause at the exercises before looking ahead.</li>
-<li>Keep notes directly in copied <code>.qmd</code> files or in a separate script.</li>
-</ul>
-<p>The narrative is more detailed than the live presentation will be, so that it still works months later when you are adapting a pattern to a new dataset.</p>
-</section>
-<section id="end-of-course-outcomes" class="level2">
-<h2 class="anchored" data-anchor-id="end-of-course-outcomes">End-of-course outcomes</h2>
-<p>By the end of the two days, you should be able to:</p>
-<ul>
-<li>import a dataset into R and inspect it</li>
-<li>reshape and summarize data with the tidyverse</li>
-<li>build clear static plots with <code>ggplot2</code></li>
-<li>compare groups with color, facets, line charts, bar charts, and distributions</li>
-<li>improve a plot with labels, scales, ordering, and themes</li>
-<li>build readable summary and crosstab tables</li>
-<li>visualize statistical model results with coefficient and prediction plots</li>
-<li>make a basic choropleth map</li>
-<li>move from raw data to one finished, exported figure</li>
-<li>turn a static figure into an interactive one and package results as a dashboard, slide deck, or published page</li>
-</ul>
+<p>The mapping from chapters to blocks is approximate — the book is organized by topic, not by the clock.</p>
 </section>
 <section id="before-class" class="level2">
 <h2 class="anchored" data-anchor-id="before-class">Before class</h2>
-<p>This course is taught over Zoom and uses <strong>Posit Cloud</strong>, a browser-based version of RStudio. In Posit Cloud, the workshop packages are already installed — you only need a laptop and a browser, with no local installation required.</p>
-<p>If you later move the project to your own machine, the setup can be automated with:</p>
+<p>This course is taught over Zoom and uses <strong>Posit Cloud</strong>, a browser-based version of RStudio. In Posit Cloud the workshop packages are already installed — you only need a laptop and a browser.</p>
+<p>If you later move the project to your own machine:</p>
 <ul>
-<li><code>install_packages.R</code> to install the required packages</li>
-<li><code>check_setup.R</code> to confirm the local setup is ready to render and run the examples</li>
+<li><code>install_packages.R</code> installs the required packages</li>
+<li><code>check_setup.R</code> confirms the local setup can run the examples</li>
 </ul>
 </section>
 <section id="navigation" class="level2">
 <h2 class="anchored" data-anchor-id="navigation">Navigation</h2>
-<p>The next chapter begins Day 1.</p>
+<p>The next chapter provides a short review of the required R and <code>ggplot2</code> skills.</p>
 
 
 </section>
@@ -813,8 +737,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./01-workflow-and-quarto.html" class="pagination-link" aria-label="A Unified Visualization Workflow">
-        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">A Unified Visualization Workflow</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./01-foundations.html" class="pagination-link" aria-label="Foundations">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
