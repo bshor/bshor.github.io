@@ -2,19 +2,6 @@
 title: "Teaching"
 ---
 
-## Outside Teaching
-
-### Odum Institute Data Matters 2026 - Intermediate Effective Information Visualization
-::: {.grid}
-::: {.g-col-12 .g-col-md-12}
-[Course book (HTML)](odum-2026/)
-
-[Course book (PDF)](odum-2026/Intermediate-Effective-Information-Visualization.pdf)
-:::
-:::
-
----
-
 # University of Houston
 
 ## Undergraduate Courses
