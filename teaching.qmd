@@ -13,6 +13,8 @@ This full five-day advanced course by Boris Shor includes 17 chapters, two appen
 
 [Download course book (PDF)](icpsr-visualization-201-2026/Social-Science-Data-and-Model-Visualization-201.pdf)
 
+[Chapter 1 slides: Workflows and Outputs (HTML)](icpsr-visualization-201-2026/slides/01-workflows-and-outputs.html)
+
 **Interactive figures:** The interactivity, dashboards, and mapping chapters work only in the HTML version. The PDF displays their code with the widgets omitted.
 :::
 :::
