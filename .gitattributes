@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve rendered course exports byte-for-byte.
+docs/icpsr-visualization-201-2026/** -text

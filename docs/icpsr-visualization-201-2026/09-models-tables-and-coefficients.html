@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Models I: Tables and Coefficient Plots – Social Science Data and Model Visualization 201</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./10-effects-predictions-and-interactions.html" rel="next">
+<link href="./08-small-multiples-and-composition.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c3de09f10dd778e0b4268b7d9c3359d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-annotation-and-emphasis.html">Day 3: Emphasis, Composition, and Models</a></li><li class="breadcrumb-item"><a href="./09-models-tables-and-coefficients.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Models I: Tables and Coefficient Plots</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Social Science Data and Model Visualization 201</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Social Science Data and Model Visualization 201</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 1: Workflow and Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-workflows-and-outputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Workflows and Outputs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Wrangling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 2: The Grammar, Programming, and Design</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-building-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Building Plots Layer by Layer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-programming-for-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Programming for Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-scales-color-and-themes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Scales, Color, and Themes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 3: Emphasis, Composition, and Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-annotation-and-emphasis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Annotation and Emphasis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-small-multiples-and-composition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Small Multiples and Composition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-models-tables-and-coefficients.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Models I: Tables and Coefficient Plots</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 4: Effects, Multilevel Models, and Tables</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-effects-predictions-and-interactions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Models II: Predictions, Effects, and Interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-multilevel-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Models III: Multilevel Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-publication-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Publication Tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-interactivity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interactive Figures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 5: Dashboards, Maps, AI, and the Capstone</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-dashboards-and-shiny.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Dashboards and Shiny</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mapping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-ai-assisted-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-capstone-from-question-to-final-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-quick-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Quick Function Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-text-as-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Text as Data: Keyword-Assisted Topic Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals"><span class="header-section-number">9.1</span> Learning Goals</a></li>
+  <li><a href="#load-packages" id="toc-load-packages" class="nav-link" data-scroll-target="#load-packages"><span class="header-section-number">9.2</span> Load Packages</a></li>
+  <li><a href="#why-visualize-models-at-all" id="toc-why-visualize-models-at-all" class="nav-link" data-scroll-target="#why-visualize-models-at-all"><span class="header-section-number">9.3</span> Why Visualize Models at All?</a></li>
+  <li><a href="#the-data-chicago-airbnb-listings" id="toc-the-data-chicago-airbnb-listings" class="nav-link" data-scroll-target="#the-data-chicago-airbnb-listings"><span class="header-section-number">9.4</span> The Data: Chicago Airbnb Listings</a>
+  <ul class="collapse">
+  <li><a href="#formula-syntax-compressed" id="toc-formula-syntax-compressed" class="nav-link" data-scroll-target="#formula-syntax-compressed"><span class="header-section-number">9.4.1</span> Formula syntax, compressed</a></li>
+  </ul></li>
+  <li><a href="#a-first-model-price-in-dollars" id="toc-a-first-model-price-in-dollars" class="nav-link" data-scroll-target="#a-first-model-price-in-dollars"><span class="header-section-number">9.5</span> A First Model: Price in Dollars</a>
+  <ul class="collapse">
+  <li><a href="#predict-the-model-as-an-answer-machine" id="toc-predict-the-model-as-an-answer-machine" class="nav-link" data-scroll-target="#predict-the-model-as-an-answer-machine"><span class="header-section-number">9.5.1</span> <code>predict()</code>: the model as an answer machine</a></li>
+  </ul></li>
+  <li><a href="#the-log-outcome-diagnostic" id="toc-the-log-outcome-diagnostic" class="nav-link" data-scroll-target="#the-log-outcome-diagnostic"><span class="header-section-number">9.6</span> The Log-Outcome Diagnostic</a></li>
+  <li><a href="#checking-the-models-assumptions-visually" id="toc-checking-the-models-assumptions-visually" class="nav-link" data-scroll-target="#checking-the-models-assumptions-visually"><span class="header-section-number">9.7</span> Checking The Model’s Assumptions Visually</a></li>
+  <li><a href="#modelsummary-tables-for-readers" id="toc-modelsummary-tables-for-readers" class="nav-link" data-scroll-target="#modelsummary-tables-for-readers"><span class="header-section-number">9.8</span> <code>modelsummary()</code>: Tables for Readers</a></li>
+  <li><a href="#broom-models-as-data-frames" id="toc-broom-models-as-data-frames" class="nav-link" data-scroll-target="#broom-models-as-data-frames"><span class="header-section-number">9.9</span> <code>broom</code>: Models as Data Frames</a></li>
+  <li><a href="#coefficient-plots" id="toc-coefficient-plots" class="nav-link" data-scroll-target="#coefficient-plots"><span class="header-section-number">9.10</span> Coefficient Plots</a>
+  <ul class="collapse">
+  <li><a href="#the-manual-version" id="toc-the-manual-version" class="nav-link" data-scroll-target="#the-manual-version"><span class="header-section-number">9.10.1</span> The manual version</a></li>
+  </ul></li>
+  <li><a href="#comparing-nested-models" id="toc-comparing-nested-models" class="nav-link" data-scroll-target="#comparing-nested-models"><span class="header-section-number">9.11</span> Comparing Nested Models</a>
+  <ul class="collapse">
+  <li><a href="#highlighting-the-focal-row" id="toc-highlighting-the-focal-row" class="nav-link" data-scroll-target="#highlighting-the-focal-row"><span class="header-section-number">9.11.1</span> Highlighting the focal row</a></li>
+  <li><a href="#the-comparison-as-a-picture" id="toc-the-comparison-as-a-picture" class="nav-link" data-scroll-target="#the-comparison-as-a-picture"><span class="header-section-number">9.11.2</span> The comparison as a picture</a></li>
+  </ul></li>
+  <li><a href="#sjplotplot_model-the-one-call-alternative" id="toc-sjplotplot_model-the-one-call-alternative" class="nav-link" data-scroll-target="#sjplotplot_model-the-one-call-alternative"><span class="header-section-number">9.12</span> <code>sjPlot::plot_model()</code>: the One-Call Alternative</a></li>
+  <li><a href="#exporting-tables-to-manuscripts" id="toc-exporting-tables-to-manuscripts" class="nav-link" data-scroll-target="#exporting-tables-to-manuscripts"><span class="header-section-number">9.13</span> Exporting Tables to Manuscripts</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.14</span> Exercises</a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">9.15</span> What Comes Next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07-annotation-and-emphasis.html">Day 3: Emphasis, Composition, and Models</a></li><li class="breadcrumb-item"><a href="./09-models-tables-and-coefficients.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Models I: Tables and Coefficient Plots</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Models I: Tables and Coefficient Plots</span></h1>
+<p class="subtitle lead">What the model estimates, shown well</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The course so far has been about designing individual figures. This chapter turns to the course’s namesake topic: visualizing statistical models. This chapter covers what a model <em>estimates</em> — regression tables and coefficient plots. The next chapter covers what a model <em>implies</em> — predictions, effects, and interactions.</p>
+<section id="learning-goals" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="learning-goals"><span class="header-section-number">9.1</span> Learning Goals</h2>
+<p>By the end of this chapter, the main goals are:</p>
+<ul>
+<li>explain when a plot beats a regression table, and when it does not</li>
+<li>fit OLS models and generate predictions with base <code>predict()</code></li>
+<li>diagnose a skewed outcome with residual plots and fix it with a log transformation</li>
+<li>turn model output into data frames with <code>broom::tidy()</code>, <code>glance()</code>, and <code>augment()</code></li>
+<li>build publication-ready tables with <code>modelsummary()</code>: stars, renamed coefficients, omitted statistics</li>
+<li>draw coefficient plots three ways: <code>modelplot()</code>, by hand from <code>tidy()</code>, and <code>sjPlot::plot_model()</code></li>
+<li>compare nested specifications in one table and one plot</li>
+<li>export tables to Word and LaTeX</li>
+</ul>
+</section>
+<section id="load-packages" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="load-packages"><span class="header-section-number">9.2</span> Load Packages</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)       <span class="co"># data import, transformation, and plotting</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)          <span class="co"># label_dollar() and other axis formatters</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(modelsummary)    <span class="co"># regression tables and modelplot()</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)           <span class="co"># tidy(), glance(), augment()</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)       <span class="co"># styling modelsummary's default table output</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sjPlot)          <span class="co"># plot_model(), a one-call coefficient plot</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(performance)     <span class="co"># check_model() and targeted assumption checks</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="why-visualize-models-at-all" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="why-visualize-models-at-all"><span class="header-section-number">9.3</span> Why Visualize Models at All?</h2>
+<p>The default output of social science is the regression table, and the default way to read one is to hunt for stars. Gelman, Pasarica, and Dodhia (2002, “Let’s Practice What We Preach: Turning Tables into Graphs,” <em>The American Statistician</em>) argue that most tables are actually read for <em>comparisons</em> — which coefficient is bigger, which estimate is distinguishable from zero, how an estimate moves across specifications — and comparisons are exactly what graphs do better than grids of numbers. Their advice is to present model results as carefully designed plots, and to reserve tables for archival precision: the appendix, replication materials, and readers who need the third decimal place.</p>
+<p>That is the plan for the modeling chapters. This chapter builds both forms well — the table because journals still demand it, the coefficient plot because audiences read it faster.</p>
+</section>
+<section id="the-data-chicago-airbnb-listings" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="the-data-chicago-airbnb-listings"><span class="header-section-number">9.4</span> The Data: Chicago Airbnb Listings</h2>
+<p>The running example for all of the modeling chapters is 1,561 Chicago Airbnb listings from 2016: nightly price, room type, guest capacity, review count, minimum stay, and neighborhood.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>airbnb <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Data/airbnb/airbnb.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Log transformations make skewed variables easier to model.</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_price =</span> <span class="fu">log</span>(price),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_reviews =</span> <span class="fu">log</span>(reviews),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The first factor level becomes the reference category in models.</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">room_type =</span> <span class="fu">factor</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      room_type,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Entire home/apt"</span>, <span class="st">"Private room"</span>, <span class="st">"Shared room"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(airbnb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 1,561
+Columns: 15
+$ rownames      &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1…
+$ price         &lt;dbl&gt; 85, 35, 175, 75, 160, 60, 39, 65, 47, 100, 150, 38, 87, …
+$ rating        &lt;dbl&gt; 5.0, 5.0, 4.5, 5.0, 5.0, 5.0, 5.0, 5.0, 4.5, 4.5, 4.5, 5…
+$ reviews       &lt;dbl&gt; 6, 8, 7, 52, 3, 5, 8, 25, 7, 24, 8, 3, 10, 15, 3, 6, 5, …
+$ room_type     &lt;fct&gt; Private room, Private room, Entire home/apt, Private roo…
+$ accommodates  &lt;dbl&gt; 2, 1, 4, 2, 6, 1, 2, 2, 2, 6, 6, 1, 4, 3, 4, 6, 2, 4, 4,…
+$ bedrooms      &lt;dbl&gt; 1, 1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1, 2, 3, 1, 0, 1,…
+$ minimum_stay  &lt;dbl&gt; 1, 1, 2, 1, 1, 1, 3, 2, 1, NA, 5, 10, 2, 1, 2, 2, 1, NA,…
+$ neighborhood  &lt;chr&gt; "Albany Park", "Albany Park", "Albany Park", "Albany Par…
+$ district      &lt;chr&gt; "Far North", "Far North", "Far North", "Far North", "Far…
+$ walk_score    &lt;dbl&gt; 87, 87, 87, 87, 87, 87, 87, 87, 87, 87, 87, 87, 87, 87, …
+$ transit_score &lt;dbl&gt; 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, 62, …
+$ bike_score    &lt;dbl&gt; 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, …
+$ log_price     &lt;dbl&gt; 4.442651, 3.555348, 5.164786, 4.317488, 5.075174, 4.0943…
+$ log_reviews   &lt;dbl&gt; 1.791759, 2.079442, 1.945910, 3.951244, 1.098612, 1.6094…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the room-type categories before using them as a predictor.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>airbnb <span class="sc">|&gt;</span> <span class="fu">count</span>(room_type)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["room_type"],"name":[1],"type":["fct"],"align":["left"]},{"label":["n"],"name":[2],"type":["int"],"align":["right"]}],"data":[{"1":"Entire home/apt","2":"826"},{"1":"Private room","2":"685"},{"1":"Shared room","2":"50"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p><code>Entire home/apt</code> is the reference category, and shared rooms are rare (50 listings) — that sparseness will matter in the next chapter’s interaction model.</p>
+<section id="formula-syntax-compressed" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="formula-syntax-compressed"><span class="header-section-number">9.4.1</span> Formula syntax, compressed</h3>
+<p>R’s formula language is the input to every model in these chapters, so a quick reference up front. The left side is the outcome, <code>~</code> reads “is modeled as,” and the right side lists predictors.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Formula</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>y ~ x</code></td>
+<td>Simple regression of <code>y</code> on <code>x</code> (intercept included by default).</td>
+</tr>
+<tr class="even">
+<td><code>y ~ x + z</code></td>
+<td>Two predictors, both as main effects.</td>
+</tr>
+<tr class="odd">
+<td><code>y ~ x - 1</code></td>
+<td>Drop the intercept.</td>
+</tr>
+<tr class="even">
+<td><code>y ~ x * z</code></td>
+<td>Both main effects <strong>and</strong> the interaction (<code>x + z + x:z</code>).</td>
+</tr>
+<tr class="odd">
+<td><code>y ~ x:z</code></td>
+<td>Just the interaction term, no main effects. Rarely what you want.</td>
+</tr>
+<tr class="even">
+<td><code>y ~ .</code></td>
+<td>Use every other column in the data frame as a predictor.</td>
+</tr>
+<tr class="odd">
+<td><code>y ~ . - z</code></td>
+<td>Everything except <code>z</code>.</td>
+</tr>
+<tr class="even">
+<td><code>y ~ x + I(x^2)</code></td>
+<td>Quadratic in <code>x</code>. <code>I()</code> protects arithmetic from formula meaning.</td>
+</tr>
+<tr class="odd">
+<td><code>y ~ log(x)</code></td>
+<td>Transformations can be written inside the formula.</td>
+</tr>
+<tr class="even">
+<td><code>y ~ factor(group)</code></td>
+<td>Force <code>group</code> to be treated as categorical (creates dummy variables).</td>
+</tr>
+</tbody>
+</table>
+<p>A categorical predictor is automatically expanded into dummy variables, with the first factor level as the reference. That is why <code>room_type</code> will appear in output as <code>room_typePrivate room</code> and <code>room_typeShared room</code> — <code>Entire home/apt</code> is the omitted baseline.</p>
+</section>
+</section>
+<section id="a-first-model-price-in-dollars" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="a-first-model-price-in-dollars"><span class="header-section-number">9.5</span> A First Model: Price in Dollars</h2>
+<p>The natural starting point is to model price directly, in dollars, from guest capacity and room type.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>price_raw <span class="ot">&lt;-</span> <span class="fu">lm</span>(price <span class="sc">~</span> accommodates <span class="sc">+</span> room_type, <span class="at">data =</span> airbnb)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># summary() is the standard base R model report.</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(price_raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = price ~ accommodates + room_type, data = airbnb)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-246.83  -29.43   -5.04   20.04  640.27 
+
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            64.1480     4.7551  13.490   &lt;2e-16 ***
+accommodates           18.4739     0.8705  21.221   &lt;2e-16 ***
+room_typePrivate room -41.1361     4.1146  -9.998   &lt;2e-16 ***
+room_typeShared room  -85.6087     9.8368  -8.703   &lt;2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 66.75 on 1557 degrees of freedom
+Multiple R-squared:  0.4305,    Adjusted R-squared:  0.4294 
+F-statistic: 392.3 on 3 and 1557 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>Each additional guest is associated with about $18 more per night; private rooms run about $41 below entire homes at the same capacity.</p>
+<section id="predict-the-model-as-an-answer-machine" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="predict-the-model-as-an-answer-machine"><span class="header-section-number">9.5.1</span> <code>predict()</code>: the model as an answer machine</h3>
+<p>Before any plotting machinery, the base R workflow: <code>predict()</code> returns fitted values, and with <code>newdata</code> it answers “what does the model say for <em>this</em> case?” Every prediction tool in the chapters ahead is a convenience wrapper around this idea.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Without newdata, predict() returns one fitted value per observation.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(price_raw) <span class="sc">|&gt;</span> <span class="fu">head</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       1        2        3        4        5        6 
+ 59.9597  41.4858 138.0436  59.9597 174.9914  41.4858 </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the scenarios you care about as a small data frame.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>new_listings <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">accommodates =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">room_type =</span> <span class="st">"Entire home/apt"</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(price_raw, <span class="at">newdata =</span> new_listings)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       1        2        3 
+101.0958 138.0436 211.9392 </code></pre>
+</div>
+</div>
+<p><code>predict()</code> can also attach uncertainty. <code>interval = "confidence"</code> bounds the <em>average</em> listing of that type; <code>interval = "prediction"</code> bounds a <em>single new</em> listing, which is always wider because individual listings scatter around the average.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_cols</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  new_listings,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">predict</span>(price_raw, <span class="at">newdata =</span> new_listings, <span class="at">interval =</span> <span class="st">"prediction"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as_tibble</span>()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["accommodates"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["room_type"],"name":[2],"type":["chr"],"align":["left"]},{"label":["fit"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["lwr"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["upr"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"2","2":"Entire home/apt","3":"101.0958","4":"-29.997399","5":"232.1891"},{"1":"4","2":"Entire home/apt","3":"138.0436","4":"7.028987","5":"269.0582"},{"1":"8","2":"Entire home/apt","3":"211.9392","4":"80.814787","5":"343.0636"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>The prediction intervals are enormous — hundreds of dollars wide — and the lower bounds are negative. That is the model telling us something is wrong with the dollar scale.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Count impossible negative fitted prices.</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">predict</span>(price_raw) <span class="sc">&lt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 17</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(<span class="fu">predict</span>(price_raw))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  -2.986744 359.730343</code></pre>
+</div>
+</div>
+<p>Nothing in OLS knows that price has a floor at zero, so cheap, small listings get nonsense predictions.</p>
+</section>
+</section>
+<section id="the-log-outcome-diagnostic" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="the-log-outcome-diagnostic"><span class="header-section-number">9.6</span> The Log-Outcome Diagnostic</h2>
+<p>Both problems — the absurd interval widths and the negative predictions — share a root cause: price is heavily right-skewed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>airbnb <span class="sc">|&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="st">`</span><span class="at">Price ($)</span><span class="st">`</span> <span class="ot">=</span> price, <span class="st">`</span><span class="at">Log price</span><span class="st">`</span> <span class="ot">=</span> log_price) <span class="sc">|&gt;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">everything</span>(), <span class="at">names_to =</span> <span class="st">"scale"</span>, <span class="at">values_to =</span> <span class="st">"value"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">scale =</span> <span class="fu">factor</span>(scale, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Price ($)"</span>, <span class="st">"Log price"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">fill =</span> scale)) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> scale, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Price ($)"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Log price"</span> <span class="ot">=</span> <span class="st">"firebrick"</span>)) <span class="sc">+</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Logging Price Tames the Long Right Tail"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Density"</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-price-density-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>On a log outcome, coefficients read as approximate percent changes — the natural unit for prices. Refit on the log scale:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>price_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(log_price <span class="sc">~</span> accommodates <span class="sc">+</span> room_type, <span class="at">data =</span> airbnb)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The visual case for the switch is a residual comparison. <code>augment()</code> from <code>broom</code> attaches fitted values (<code>.fitted</code>) and residuals (<code>.resid</code>) to the data, which makes diagnostics ordinary ggplot work.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">augment</span>(price_raw) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Outcome: price ($)"</span>),</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">augment</span>(price_model) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Outcome: log price"</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">model =</span> <span class="fu">fct_inorder</span>(model)) <span class="sc">|&gt;</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> .fitted, <span class="at">y =</span> .resid)) <span class="sc">+</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> model, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The Case for Logging the Outcome, in One Figure"</span>,</span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Fitted values"</span>, <span class="at">y =</span> <span class="st">"Residuals"</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-residual-compare-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>On the dollar scale the residuals fan out — the spread grows with the fitted value, which is heteroskedasticity, and it means the standard errors are not trustworthy. On the log scale the cloud is roughly even. This two-panel comparison is a reusable figure for any skewed-outcome modeling choice, and it is worth showing to skeptical coauthors instead of asserting “we logged it.”</p>
+</section>
+<section id="checking-the-models-assumptions-visually" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="checking-the-models-assumptions-visually"><span class="header-section-number">9.7</span> Checking The Model’s Assumptions Visually</h2>
+<p>The residual-versus-fitted plot above is one diagnostic drawn by hand. <code>performance::check_model()</code> draws the whole standard battery in a single labelled panel — linearity, homogeneity of variance, influential points, collinearity, and normality of residuals — with a reference band on each so you can see at a glance whether the pattern is a problem. Run it on <code>price_model</code>, the log-scale specification the rest of the chapter is built on.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">check_model</span>(price_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-check-model-1.png" class="img-fluid figure-img" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>These plots are for <em>you</em>, not for the paper. They are how you decide whether to believe a coefficient plot before you ever draw one — a tidy coefficient interval means nothing if the model that produced it violates the assumptions the standard errors rest on. Read them as “is the dotted reference line roughly tracked, are there gross outliers,” not as a pass/fail test.</p>
+<p>When a panel looks off, the targeted functions give you the specific check — and, unlike the panel, they print a plain-language verdict rather than a plot. <code>check_heteroscedasticity()</code> formally tests the constant-variance assumption the residual plot was eyeballing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">check_heteroscedasticity</span>(price_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Warning: Heteroscedasticity (non-constant error variance) detected (p &lt; .001).</code></pre>
+</div>
+</div>
+<p><code>check_normality()</code> does the same for the normality of residuals:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">check_normality</span>(price_model)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Warning: Non-normality of residuals detected (p &lt; .001).</code></pre>
+</div>
+</div>
+<p>Both will often flag something at this sample size — real data rarely satisfies the assumptions exactly, and with 1,561 listings even mild departures reach significance. The judgment call is whether the departure is large enough to change your conclusions, and that judgment is easier to make from the panel than from a p-value. Run these before believing any coefficient plot; then draw the plots the paper actually needs.</p>
+</section>
+<section id="modelsummary-tables-for-readers" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="modelsummary-tables-for-readers"><span class="header-section-number">9.8</span> <code>modelsummary()</code>: Tables for Readers</h2>
+<p><code>summary()</code> is for you; <code>modelsummary()</code> is for readers. One call produces a publication-ready table with significance stars, and <code>gof_omit</code> trims the goodness-of-fit block to the statistics you actually want to report (the argument takes a regular expression matched against statistic names).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  price_model,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_jt3v2e0k0t3wsiikyidt = TinyTable.createTableFunctions("tinytable_jt3v2e0k0t3wsiikyidt");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '11', j: 2 } ], css_id: 'tinytable_css_gelsjmp4yry6tqhu4q8v',}, 
+          { positions: [ { i: '8', j: 2 } ], css_id: 'tinytable_css_hjruuw3gstofk2ozb1v7',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 } ], css_id: 'tinytable_css_kamefn5yrdomdy9hqq71',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_6xzuutn8uds2vyzo3ich',}, 
+          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_svpk27ok3sv48hyatms0',}, 
+          { positions: [ { i: '8', j: 1 } ], css_id: 'tinytable_css_xcwj4ys3d2egp00v99iq',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_wr8d2snu2t3d41hucxww',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_ckkzxmcvd25xo1ojsc3e',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_jt3v2e0k0t3wsiikyidt.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_gelsjmp4yry6tqhu4q8v, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_gelsjmp4yry6tqhu4q8v {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_hjruuw3gstofk2ozb1v7, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_hjruuw3gstofk2ozb1v7 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_kamefn5yrdomdy9hqq71, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_kamefn5yrdomdy9hqq71 { text-align: center }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_6xzuutn8uds2vyzo3ich, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_6xzuutn8uds2vyzo3ich {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_svpk27ok3sv48hyatms0, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_svpk27ok3sv48hyatms0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_xcwj4ys3d2egp00v99iq, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_xcwj4ys3d2egp00v99iq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_wr8d2snu2t3d41hucxww, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_wr8d2snu2t3d41hucxww { text-align: left }
+    #tinytable_jt3v2e0k0t3wsiikyidt td.tinytable_css_ckkzxmcvd25xo1ojsc3e, #tinytable_jt3v2e0k0t3wsiikyidt th.tinytable_css_ckkzxmcvd25xo1ojsc3e {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_jt3v2e0k0t3wsiikyidt" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="2">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">4.468***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.030)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">accommodates</td>
+                  <td data-row="3" data-col="2">0.087***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.005)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">room_typePrivate room</td>
+                  <td data-row="5" data-col="2">-0.584***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2">(0.026)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">room_typeShared room</td>
+                  <td data-row="7" data-col="2">-1.304***</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2">(0.062)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Num.Obs.</td>
+                  <td data-row="9" data-col="2">1561</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1">R2</td>
+                  <td data-row="10" data-col="2">0.557</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">R2 Adj.</td>
+                  <td data-row="11" data-col="2">0.556</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>Readable, but the coefficient labels are still code: <code>accommodates</code>, <code>room_typePrivate room</code>. Two arguments fix that, and the difference between them matters.</p>
+<p><strong><code>coef_rename</code></strong> is a named vector — raw name in, pretty label out. Anything not listed keeps its original name and stays in the table.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  price_model,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_rename =</span> <span class="fu">c</span>(</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"accommodates"</span>          <span class="ot">=</span> <span class="st">"Guest capacity"</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"room_typePrivate room"</span> <span class="ot">=</span> <span class="st">"Private room"</span>,</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"room_typeShared room"</span>  <span class="ot">=</span> <span class="st">"Shared room"</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_b8wq0t8h8fwk7mmrilqi = TinyTable.createTableFunctions("tinytable_b8wq0t8h8fwk7mmrilqi");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '11', j: 2 } ], css_id: 'tinytable_css_azdrkl0rthbmai1xe199',}, 
+          { positions: [ { i: '8', j: 2 } ], css_id: 'tinytable_css_bfpx63wjxeqzfddd2kv8',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 } ], css_id: 'tinytable_css_zbekgfrklbv6z871vs9j',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_b3o1dmasilo0vx9ojvxq',}, 
+          { positions: [ { i: '11', j: 1 } ], css_id: 'tinytable_css_b8emmx1l7qp7r2cn1bo5',}, 
+          { positions: [ { i: '8', j: 1 } ], css_id: 'tinytable_css_5sd9je0bg3dqevbatc05',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 } ], css_id: 'tinytable_css_f1piill2uptme5ubsnk3',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_5do04ysuzr5wj4he3fso',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_b8wq0t8h8fwk7mmrilqi.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_azdrkl0rthbmai1xe199, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_azdrkl0rthbmai1xe199 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_bfpx63wjxeqzfddd2kv8, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_bfpx63wjxeqzfddd2kv8 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_zbekgfrklbv6z871vs9j, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_zbekgfrklbv6z871vs9j { text-align: center }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_b3o1dmasilo0vx9ojvxq, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_b3o1dmasilo0vx9ojvxq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_b8emmx1l7qp7r2cn1bo5, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_b8emmx1l7qp7r2cn1bo5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_5sd9je0bg3dqevbatc05, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_5sd9je0bg3dqevbatc05 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_f1piill2uptme5ubsnk3, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_f1piill2uptme5ubsnk3 { text-align: left }
+    #tinytable_b8wq0t8h8fwk7mmrilqi td.tinytable_css_5do04ysuzr5wj4he3fso, #tinytable_b8wq0t8h8fwk7mmrilqi th.tinytable_css_5do04ysuzr5wj4he3fso {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_b8wq0t8h8fwk7mmrilqi" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="2">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">(Intercept)</td>
+                  <td data-row="1" data-col="2">4.468***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.030)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Guest capacity</td>
+                  <td data-row="3" data-col="2">0.087***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.005)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Private room</td>
+                  <td data-row="5" data-col="2">-0.584***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2">(0.026)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Shared room</td>
+                  <td data-row="7" data-col="2">-1.304***</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2">(0.062)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Num.Obs.</td>
+                  <td data-row="9" data-col="2">1561</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1">R2</td>
+                  <td data-row="10" data-col="2">0.557</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">R2 Adj.</td>
+                  <td data-row="11" data-col="2">0.556</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p><strong><code>coef_map</code></strong> does the same relabeling but also fixes the row order and silently <em>drops</em> anything unlisted. Rule of thumb: <code>coef_rename</code> to polish one model’s labels; <code>coef_map</code> when you need to control order or hide terms — which is nearly always true for multi-model tables. Save the map as an object, because every table and plot in the chapters ahead will reuse it; that reuse is what keeps labels consistent across outputs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>price_coef_map <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"accommodates"</span>          <span class="ot">=</span> <span class="st">"Guest capacity"</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"room_typePrivate room"</span> <span class="ot">=</span> <span class="st">"Private room"</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"room_typeShared room"</span>  <span class="ot">=</span> <span class="st">"Shared room"</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"log_reviews"</span>           <span class="ot">=</span> <span class="st">"Log(reviews)"</span>,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"minimum_stay"</span>          <span class="ot">=</span> <span class="st">"Minimum stay (nights)"</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  price_model,</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> price_coef_map,</span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_0xfl9y0q8341sqre5mrf = TinyTable.createTableFunctions("tinytable_0xfl9y0q8341sqre5mrf");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '9', j: 2 } ], css_id: 'tinytable_css_twzimjjyfaxwbehras3x',}, 
+          { positions: [ { i: '6', j: 2 } ], css_id: 'tinytable_css_vzykn3a6p8aezmz60knf',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 } ], css_id: 'tinytable_css_8bqez9773g0teh21khsr',}, 
+          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_oh27fmhaqlixsmcmgv94',}, 
+          { positions: [ { i: '9', j: 1 } ], css_id: 'tinytable_css_fo90vjd9hqpcdu7ftvl4',}, 
+          { positions: [ { i: '6', j: 1 } ], css_id: 'tinytable_css_3zq5znxrlp67ms93z11h',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 } ], css_id: 'tinytable_css_2o53altts0y9jutuotzx',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_qbt4xobc040dzwjn99da',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_0xfl9y0q8341sqre5mrf.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_twzimjjyfaxwbehras3x, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_twzimjjyfaxwbehras3x {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_vzykn3a6p8aezmz60knf, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_vzykn3a6p8aezmz60knf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_8bqez9773g0teh21khsr, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_8bqez9773g0teh21khsr { text-align: center }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_oh27fmhaqlixsmcmgv94, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_oh27fmhaqlixsmcmgv94 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_fo90vjd9hqpcdu7ftvl4, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_fo90vjd9hqpcdu7ftvl4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_3zq5znxrlp67ms93z11h, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_3zq5znxrlp67ms93z11h {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_2o53altts0y9jutuotzx, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_2o53altts0y9jutuotzx { text-align: left }
+    #tinytable_0xfl9y0q8341sqre5mrf td.tinytable_css_qbt4xobc040dzwjn99da, #tinytable_0xfl9y0q8341sqre5mrf th.tinytable_css_qbt4xobc040dzwjn99da {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_0xfl9y0q8341sqre5mrf" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">(1)</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="2">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Guest capacity</td>
+                  <td data-row="1" data-col="2">0.087***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.005)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Private room</td>
+                  <td data-row="3" data-col="2">-0.584***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.026)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Shared room</td>
+                  <td data-row="5" data-col="2">-1.304***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2">(0.062)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Num.Obs.</td>
+                  <td data-row="7" data-col="2">1561</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1">R2</td>
+                  <td data-row="8" data-col="2">0.557</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">R2 Adj.</td>
+                  <td data-row="9" data-col="2">0.556</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>Mapped terms this model lacks (<code>log_reviews</code>, <code>minimum_stay</code>) are simply skipped, so one map serves simple and rich models alike. Two gotchas: factor labels concatenate variable and level with no separator (<code>room_typePrivate room</code>), and interaction terms join with a colon (<code>accommodates:room_typePrivate room</code>).</p>
+<p>The substantive reading: each additional guest is associated with roughly 9% higher price, private rooms run about 44% below entire homes at the same capacity (<code>exp(-0.58) ≈ 0.56</code>), and shared rooms about 73% below.</p>
+</section>
+<section id="broom-models-as-data-frames" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="broom-models-as-data-frames"><span class="header-section-number">9.9</span> <code>broom</code>: Models as Data Frames</h2>
+<p>Everything <code>modelsummary()</code> displays, <code>broom</code> returns as a plain data frame you can filter, join, and plot. Three functions, three grains:</p>
+<ul>
+<li><code>tidy()</code> — one row per <strong>coefficient</strong></li>
+<li><code>glance()</code> — one row per <strong>model</strong></li>
+<li><code>augment()</code> — one row per <strong>observation</strong> (already used above for residuals)</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(price_model, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["term"],"name":[1],"type":["chr"],"align":["left"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["std.error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["p.value"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["conf.low"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf.high"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"(Intercept)","2":"4.46790515","3":"0.030018978","4":"148.83602","5":"0.000000e+00","6":"4.40902326","7":"4.52678704"},{"1":"accommodates","2":"0.08744916","3":"0.005495765","4":"15.91210","5":"6.147059e-53","6":"0.07666928","7":"0.09822904"},{"1":"room_typePrivate room","2":"-0.58421000","3":"0.025975265","4":"-22.49101","5":"3.122014e-97","6":"-0.63516019","7":"-0.53325981"},{"1":"room_typeShared room","2":"-1.30434361","3":"0.062099938","4":"-21.00394","5":"1.940133e-86","6":"-1.42615194","7":"-1.18253528"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">glance</span>(price_raw) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Price ($)"</span>),</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">glance</span>(price_model) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"Log price"</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, r.squared, adj.r.squared, sigma, nobs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["model"],"name":[1],"type":["chr"],"align":["left"]},{"label":["r.squared"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["adj.r.squared"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["sigma"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["nobs"],"name":[5],"type":["int"],"align":["right"]}],"data":[{"1":"Price ($)","2":"0.4304949","3":"0.4293976","4":"66.7497377","5":"1561"},{"1":"Log price","2":"0.5570406","3":"0.5561872","4":"0.4213912","5":"1561"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Do not compare the R² values across these two rows — the outcomes are on different scales, so the models explain variance in different quantities. The point of the chunk is the workflow: <code>glance()</code> output is a data frame, so stacking and reshaping model summaries is ordinary dplyr.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(price_model) <span class="sc">|&gt;</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(log_price, accommodates, room_type, .fitted, .resid) <span class="sc">|&gt;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["log_price"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["accommodates"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["room_type"],"name":[3],"type":["fct"],"align":["left"]},{"label":[".fitted"],"name":[4],"type":["dbl"],"align":["right"]},{"label":[".resid"],"name":[5],"type":["dbl"],"align":["right"]}],"data":[{"1":"4.442651","2":"2","3":"Private room","4":"4.058593","5":"0.3840578"},{"1":"3.555348","2":"1","3":"Private room","4":"3.971144","5":"-0.4157963"},{"1":"5.164786","2":"4","3":"Entire home/apt","4":"4.817702","5":"0.3470842"},{"1":"4.317488","2":"2","3":"Private room","4":"4.058593","5":"0.2588946"},{"1":"5.075174","2":"6","3":"Entire home/apt","4":"4.992600","5":"0.0825737"},{"1":"4.094345","2":"1","3":"Private room","4":"3.971144","5":"0.1232002"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>This model-as-data-frame idea is the engine behind every coefficient plot in the rest of the chapter.</p>
+</section>
+<section id="coefficient-plots" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="coefficient-plots"><span class="header-section-number">9.10</span> Coefficient Plots</h2>
+<p>A coefficient plot shows each estimate as a point and its uncertainty as an interval — Gelman’s argument made concrete. <code>modelplot()</code> from <code>modelsummary</code> draws one directly, reusing the same <code>coef_map</code> so plot labels match the table.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelplot</span>(price_model, <span class="at">coef_map =</span> price_coef_map) <span class="sc">+</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Room Type Dominates What Predicts Chicago Airbnb Prices"</span>,</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Estimated association with log price"</span>,</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-modelplot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Zero is the reference line: an interval crossing it means the estimate is not clearly distinguishable from no association. Here all three intervals sit far from zero. One caution: coefficient plots are only as readable as the scale the coefficients live on — for log-odds or other link-scale estimates, the next chapter’s prediction plots are usually the better public face.</p>
+<section id="the-manual-version" class="level3" data-number="9.10.1">
+<h3 data-number="9.10.1" class="anchored" data-anchor-id="the-manual-version"><span class="header-section-number">9.10.1</span> The manual version</h3>
+<p><code>modelplot()</code> is a convenience. Knowing the manual version means full control over labels, ordering, colors, and annotation when you need it — and it is nothing more than <code>tidy()</code> output piped into ggplot.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>price_coef <span class="ot">&lt;-</span> <span class="fu">tidy</span>(price_model, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Drop the intercept so the plot focuses on substantive predictors.</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">"(Intercept)"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">term =</span> <span class="fu">recode</span>(</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>      term,</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>      <span class="st">"accommodates"</span>          <span class="ot">=</span> <span class="st">"Guest capacity"</span>,</span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"room_typePrivate room"</span> <span class="ot">=</span> <span class="st">"Private room"</span>,</span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"room_typeShared room"</span>  <span class="ot">=</span> <span class="st">"Shared room"</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>price_coef</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["term"],"name":[1],"type":["chr"],"align":["left"]},{"label":["estimate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["std.error"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["statistic"],"name":[4],"type":["dbl"],"align":["right"]},{"label":["p.value"],"name":[5],"type":["dbl"],"align":["right"]},{"label":["conf.low"],"name":[6],"type":["dbl"],"align":["right"]},{"label":["conf.high"],"name":[7],"type":["dbl"],"align":["right"]}],"data":[{"1":"Guest capacity","2":"0.08744916","3":"0.005495765","4":"15.91210","5":"6.147059e-53","6":"0.07666928","7":"0.09822904"},{"1":"Private room","2":"-0.58421000","3":"0.025975265","4":"-22.49101","5":"3.122014e-97","6":"-0.63516019","7":"-0.53325981"},{"1":"Shared room","2":"-1.30434361","3":"0.062099938","4":"-21.00394","5":"1.940133e-86","6":"-1.42615194","7":"-1.18253528"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(price_coef, <span class="fu">aes</span>(<span class="at">x =</span> estimate, <span class="at">y =</span> <span class="fu">reorder</span>(term, estimate))) <span class="sc">+</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">"gray70"</span>) <span class="sc">+</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> conf.low, <span class="at">xmax =</span> conf.high), <span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.4</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Manual Coefficient Plot"</span>,</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Model output treated as ordinary data"</span>,</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Estimated association with log price"</span>,</span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-manual-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="comparing-nested-models" class="level2" data-number="9.11">
+<h2 data-number="9.11" class="anchored" data-anchor-id="comparing-nested-models"><span class="header-section-number">9.11</span> Comparing Nested Models</h2>
+<p>Research tables rarely show one model. The convincing version shows how the headline estimate moves — or does not move — as controls enter. Fit a sequence, collect it in a <em>named list</em>, and <code>modelsummary()</code> puts the models side by side, with <code>coef_map</code> hiding the 42 neighborhood dummies in the final specification.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>price_models <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Capacity only"</span>     <span class="ot">=</span> <span class="fu">lm</span>(log_price <span class="sc">~</span> accommodates, <span class="at">data =</span> airbnb),</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"+ Room type"</span>       <span class="ot">=</span> <span class="fu">lm</span>(log_price <span class="sc">~</span> accommodates <span class="sc">+</span> room_type, <span class="at">data =</span> airbnb),</span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"+ Controls"</span>        <span class="ot">=</span> <span class="fu">lm</span>(log_price <span class="sc">~</span> accommodates <span class="sc">+</span> room_type <span class="sc">+</span> log_reviews <span class="sc">+</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>                             minimum_stay, <span class="at">data =</span> airbnb),</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"+ Neighborhood FE"</span> <span class="ot">=</span> <span class="fu">lm</span>(log_price <span class="sc">~</span> accommodates <span class="sc">+</span> room_type <span class="sc">+</span> log_reviews <span class="sc">+</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>                             minimum_stay <span class="sc">+</span> <span class="fu">factor</span>(neighborhood), <span class="at">data =</span> airbnb)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  price_models,</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> price_coef_map,</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_klsoov1n3aihgvgb021j = TinyTable.createTableFunctions("tinytable_klsoov1n3aihgvgb021j");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_19ma449h9bn5gxrzf9e0',}, 
+          { positions: [ { i: '10', j: 2 }, { i: '10', j: 3 }, { i: '10', j: 4 }, { i: '10', j: 5 } ], css_id: 'tinytable_css_wq3le3y1qzhw2uvztbts',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '11', j: 5 }, { i: '12', j: 5 } ], css_id: 'tinytable_css_4kghl8j64zjx8s50w73a',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_s7qm2e2jlztjyfh0j9lf',}, 
+          { positions: [ { i: '13', j: 1 } ], css_id: 'tinytable_css_iniarlaj31zinka5izdt',}, 
+          { positions: [ { i: '10', j: 1 } ], css_id: 'tinytable_css_b6ecokeedvboicdvdgp0',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 } ], css_id: 'tinytable_css_pyueywra0d2j52fl3cce',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_smnxygj5a0xrk7mjz3zu',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_klsoov1n3aihgvgb021j.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_19ma449h9bn5gxrzf9e0, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_19ma449h9bn5gxrzf9e0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_wq3le3y1qzhw2uvztbts, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_wq3le3y1qzhw2uvztbts {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_4kghl8j64zjx8s50w73a, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_4kghl8j64zjx8s50w73a { text-align: center }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_s7qm2e2jlztjyfh0j9lf, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_s7qm2e2jlztjyfh0j9lf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_iniarlaj31zinka5izdt, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_iniarlaj31zinka5izdt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_b6ecokeedvboicdvdgp0, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_b6ecokeedvboicdvdgp0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_pyueywra0d2j52fl3cce, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_pyueywra0d2j52fl3cce { text-align: left }
+    #tinytable_klsoov1n3aihgvgb021j td.tinytable_css_smnxygj5a0xrk7mjz3zu, #tinytable_klsoov1n3aihgvgb021j th.tinytable_css_smnxygj5a0xrk7mjz3zu {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_klsoov1n3aihgvgb021j" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">Capacity only</th>
+                <th scope="col" data-row="0" data-col="3">+ Room type</th>
+                <th scope="col" data-row="0" data-col="4">+ Controls</th>
+                <th scope="col" data-row="0" data-col="5">+ Neighborhood FE</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="5">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Guest capacity</td>
+                  <td data-row="1" data-col="2">0.158***</td>
+                  <td data-row="1" data-col="3">0.087***</td>
+                  <td data-row="1" data-col="4">0.091***</td>
+                  <td data-row="1" data-col="5">0.093***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.006)</td>
+                  <td data-row="2" data-col="3">(0.005)</td>
+                  <td data-row="2" data-col="4">(0.006)</td>
+                  <td data-row="2" data-col="5">(0.005)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Private room</td>
+                  <td data-row="3" data-col="2"></td>
+                  <td data-row="3" data-col="3">-0.584***</td>
+                  <td data-row="3" data-col="4">-0.572***</td>
+                  <td data-row="3" data-col="5">-0.495***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2"></td>
+                  <td data-row="4" data-col="3">(0.026)</td>
+                  <td data-row="4" data-col="4">(0.027)</td>
+                  <td data-row="4" data-col="5">(0.025)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Shared room</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3">-1.304***</td>
+                  <td data-row="5" data-col="4">-1.273***</td>
+                  <td data-row="5" data-col="5">-1.084***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3">(0.062)</td>
+                  <td data-row="6" data-col="4">(0.064)</td>
+                  <td data-row="6" data-col="5">(0.061)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Log(reviews)</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">-0.021*</td>
+                  <td data-row="7" data-col="5">-0.014</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.010)</td>
+                  <td data-row="8" data-col="5">(0.010)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Minimum stay (nights)</td>
+                  <td data-row="9" data-col="2"></td>
+                  <td data-row="9" data-col="3"></td>
+                  <td data-row="9" data-col="4">0.000</td>
+                  <td data-row="9" data-col="5">-0.014+</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1"></td>
+                  <td data-row="10" data-col="2"></td>
+                  <td data-row="10" data-col="3"></td>
+                  <td data-row="10" data-col="4">(0.009)</td>
+                  <td data-row="10" data-col="5">(0.008)</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">Num.Obs.</td>
+                  <td data-row="11" data-col="2">1561</td>
+                  <td data-row="11" data-col="3">1561</td>
+                  <td data-row="11" data-col="4">1423</td>
+                  <td data-row="11" data-col="5">1423</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1">R2</td>
+                  <td data-row="12" data-col="2">0.335</td>
+                  <td data-row="12" data-col="3">0.557</td>
+                  <td data-row="12" data-col="4">0.558</td>
+                  <td data-row="12" data-col="5">0.657</td>
+                </tr>
+                <tr>
+                  <td data-row="13" data-col="1">R2 Adj.</td>
+                  <td data-row="13" data-col="2">0.335</td>
+                  <td data-row="13" data-col="3">0.556</td>
+                  <td data-row="13" data-col="4">0.556</td>
+                  <td data-row="13" data-col="5">0.645</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>Hiding the dummies creates a problem: a reader cannot tell which models include them. The fix is an explicit indicator row via <code>add_rows</code>, which takes a data frame whose columns line up with the named models. The cleanest way to type such a small data frame is <code>tribble()</code>, which lays it out row by row so the code mirrors the table it builds.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>state, <span class="sc">~</span>year, <span class="sc">~</span>packpc,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"MI"</span>,   <span class="dv">1985</span>,  <span class="dv">140</span>,</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"MI"</span>,   <span class="dv">1995</span>,  <span class="dv">82</span>,</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"KY"</span>,   <span class="dv">1985</span>,  <span class="dv">173</span>,</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"KY"</span>,   <span class="dv">1995</span>,  <span class="dv">149</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["state"],"name":[1],"type":["chr"],"align":["left"]},{"label":["year"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["packpc"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"MI","2":"1985","3":"140"},{"1":"MI","2":"1995","3":"82"},{"1":"KY","2":"1985","3":"173"},{"1":"KY","2":"1995","3":"149"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>fe_rows <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>term,             <span class="sc">~</span><span class="st">`</span><span class="at">Capacity only</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">+ Room type</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">+ Controls</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">+ Neighborhood FE</span><span class="st">`</span>,</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Neighborhood FE"</span>, <span class="st">"N"</span>,              <span class="st">"N"</span>,            <span class="st">"N"</span>,           <span class="st">"Y"</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Each mapped coefficient takes two rows (estimate + SE), so this</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="co"># position lands the indicator just below the last coefficient.</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="fu">attr</span>(fe_rows, <span class="st">"position"</span>) <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">length</span>(price_coef_map) <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  price_models,</span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> price_coef_map,</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span>,</span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">add_rows =</span> fe_rows</span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_9ldr31y5sojqgimosagv = TinyTable.createTableFunctions("tinytable_9ldr31y5sojqgimosagv");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '14', j: 2 }, { i: '14', j: 3 }, { i: '14', j: 4 }, { i: '14', j: 5 } ], css_id: 'tinytable_css_gzjq3usx7vofj0t8olbc',}, 
+          { positions: [ { i: '10', j: 2 }, { i: '10', j: 3 }, { i: '10', j: 4 }, { i: '10', j: 5 } ], css_id: 'tinytable_css_5yoader81tg12tf1i287',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '13', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '13', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '13', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '11', j: 5 }, { i: '12', j: 5 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_e6ur2m4e76ij4vjxaaiy',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_x7ryrtsjwzby2j6kt9lf',}, 
+          { positions: [ { i: '14', j: 1 } ], css_id: 'tinytable_css_u5ovusgrcf6xiortsuxt',}, 
+          { positions: [ { i: '10', j: 1 } ], css_id: 'tinytable_css_szrd9k5lm3zkzltaa9pq',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 }, { i: '13', j: 1 } ], css_id: 'tinytable_css_ghutcia93fx65ukslwqw',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_1k5wjibw7jzdbjuoqrlc',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_9ldr31y5sojqgimosagv.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_gzjq3usx7vofj0t8olbc, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_gzjq3usx7vofj0t8olbc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_5yoader81tg12tf1i287, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_5yoader81tg12tf1i287 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_e6ur2m4e76ij4vjxaaiy, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_e6ur2m4e76ij4vjxaaiy { text-align: center }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_x7ryrtsjwzby2j6kt9lf, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_x7ryrtsjwzby2j6kt9lf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_u5ovusgrcf6xiortsuxt, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_u5ovusgrcf6xiortsuxt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_szrd9k5lm3zkzltaa9pq, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_szrd9k5lm3zkzltaa9pq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_ghutcia93fx65ukslwqw, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_ghutcia93fx65ukslwqw { text-align: left }
+    #tinytable_9ldr31y5sojqgimosagv td.tinytable_css_1k5wjibw7jzdbjuoqrlc, #tinytable_9ldr31y5sojqgimosagv th.tinytable_css_1k5wjibw7jzdbjuoqrlc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_9ldr31y5sojqgimosagv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">Capacity only</th>
+                <th scope="col" data-row="0" data-col="3">+ Room type</th>
+                <th scope="col" data-row="0" data-col="4">+ Controls</th>
+                <th scope="col" data-row="0" data-col="5">+ Neighborhood FE</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="5">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Guest capacity</td>
+                  <td data-row="1" data-col="2">0.158***</td>
+                  <td data-row="1" data-col="3">0.087***</td>
+                  <td data-row="1" data-col="4">0.091***</td>
+                  <td data-row="1" data-col="5">0.093***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.006)</td>
+                  <td data-row="2" data-col="3">(0.005)</td>
+                  <td data-row="2" data-col="4">(0.006)</td>
+                  <td data-row="2" data-col="5">(0.005)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Private room</td>
+                  <td data-row="3" data-col="2"></td>
+                  <td data-row="3" data-col="3">-0.584***</td>
+                  <td data-row="3" data-col="4">-0.572***</td>
+                  <td data-row="3" data-col="5">-0.495***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2"></td>
+                  <td data-row="4" data-col="3">(0.026)</td>
+                  <td data-row="4" data-col="4">(0.027)</td>
+                  <td data-row="4" data-col="5">(0.025)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Shared room</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3">-1.304***</td>
+                  <td data-row="5" data-col="4">-1.273***</td>
+                  <td data-row="5" data-col="5">-1.084***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3">(0.062)</td>
+                  <td data-row="6" data-col="4">(0.064)</td>
+                  <td data-row="6" data-col="5">(0.061)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Log(reviews)</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">-0.021*</td>
+                  <td data-row="7" data-col="5">-0.014</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.010)</td>
+                  <td data-row="8" data-col="5">(0.010)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Minimum stay (nights)</td>
+                  <td data-row="9" data-col="2"></td>
+                  <td data-row="9" data-col="3"></td>
+                  <td data-row="9" data-col="4">0.000</td>
+                  <td data-row="9" data-col="5">-0.014+</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1"></td>
+                  <td data-row="10" data-col="2"></td>
+                  <td data-row="10" data-col="3"></td>
+                  <td data-row="10" data-col="4">(0.009)</td>
+                  <td data-row="10" data-col="5">(0.008)</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">Neighborhood FE</td>
+                  <td data-row="11" data-col="2">N</td>
+                  <td data-row="11" data-col="3">N</td>
+                  <td data-row="11" data-col="4">N</td>
+                  <td data-row="11" data-col="5">Y</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1">Num.Obs.</td>
+                  <td data-row="12" data-col="2">1561</td>
+                  <td data-row="12" data-col="3">1561</td>
+                  <td data-row="12" data-col="4">1423</td>
+                  <td data-row="12" data-col="5">1423</td>
+                </tr>
+                <tr>
+                  <td data-row="13" data-col="1">R2</td>
+                  <td data-row="13" data-col="2">0.335</td>
+                  <td data-row="13" data-col="3">0.557</td>
+                  <td data-row="13" data-col="4">0.558</td>
+                  <td data-row="13" data-col="5">0.657</td>
+                </tr>
+                <tr>
+                  <td data-row="14" data-col="1">R2 Adj.</td>
+                  <td data-row="14" data-col="2">0.335</td>
+                  <td data-row="14" data-col="3">0.556</td>
+                  <td data-row="14" data-col="4">0.556</td>
+                  <td data-row="14" data-col="5">0.645</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>The same pattern reports clustered standard errors, weights, or sample restrictions — any model property that should be visible without living in the coefficient list.</p>
+<section id="highlighting-the-focal-row" class="level3" data-number="9.11.1">
+<h3 data-number="9.11.1" class="anchored" data-anchor-id="highlighting-the-focal-row"><span class="header-section-number">9.11.1</span> Highlighting the focal row</h3>
+<p><code>modelsummary()</code> returns a <code>tinytable</code> by default, so <code>style_tt()</code> can pull the reader’s eye to the focal estimate. Computing the row indices from the map — rather than hard-coding <code>i = 3:4</code> — keeps the highlight attached to the right predictor if the map is ever reordered.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>focal <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">names</span>(price_coef_map) <span class="sc">==</span> <span class="st">"room_typePrivate room"</span>)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>  price_models,</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> price_coef_map,</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">style_tt</span>(<span class="at">i =</span> <span class="fu">c</span>(<span class="dv">2</span> <span class="sc">*</span> focal <span class="sc">-</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="sc">*</span> focal), <span class="at">background =</span> <span class="st">"lightyellow"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_cm1nback585iyc9j2s56 = TinyTable.createTableFunctions("tinytable_cm1nback585iyc9j2s56");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 }, { i: '13', j: 5 } ], css_id: 'tinytable_css_2yp5j46bijb03b2190qq',}, 
+          { positions: [ { i: '10', j: 2 }, { i: '10', j: 3 }, { i: '10', j: 4 }, { i: '10', j: 5 } ], css_id: 'tinytable_css_ynyplac0cml5qxqtpk6n',}, 
+          { positions: [ { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '3', j: 5 }, { i: '4', j: 5 } ], css_id: 'tinytable_css_ciou03ibcafv0hxg53wc',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '11', j: 5 }, { i: '12', j: 5 } ], css_id: 'tinytable_css_980uef9n66by1scfqy40',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_hvk9k1njincp2svz9qx9',}, 
+          { positions: [ { i: '13', j: 1 } ], css_id: 'tinytable_css_rckps9rgth6a29qhuop0',}, 
+          { positions: [ { i: '10', j: 1 } ], css_id: 'tinytable_css_csf2ueff7bdy6hnl5gvr',}, 
+          { positions: [ { i: '3', j: 1 }, { i: '4', j: 1 } ], css_id: 'tinytable_css_un4s97a6gumkq2ymz2cm',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 } ], css_id: 'tinytable_css_0itdknsxbgvvakbbnfwa',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_qol6spzszzqmveel0eja',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_cm1nback585iyc9j2s56.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_2yp5j46bijb03b2190qq, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_2yp5j46bijb03b2190qq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_ynyplac0cml5qxqtpk6n, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_ynyplac0cml5qxqtpk6n {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_ciou03ibcafv0hxg53wc, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_ciou03ibcafv0hxg53wc { text-align: center; background-color: #FFFFE0 }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_980uef9n66by1scfqy40, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_980uef9n66by1scfqy40 { text-align: center }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_hvk9k1njincp2svz9qx9, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_hvk9k1njincp2svz9qx9 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_rckps9rgth6a29qhuop0, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_rckps9rgth6a29qhuop0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_csf2ueff7bdy6hnl5gvr, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_csf2ueff7bdy6hnl5gvr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_un4s97a6gumkq2ymz2cm, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_un4s97a6gumkq2ymz2cm { text-align: left; background-color: #FFFFE0 }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_0itdknsxbgvvakbbnfwa, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_0itdknsxbgvvakbbnfwa { text-align: left }
+    #tinytable_cm1nback585iyc9j2s56 td.tinytable_css_qol6spzszzqmveel0eja, #tinytable_cm1nback585iyc9j2s56 th.tinytable_css_qol6spzszzqmveel0eja {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_cm1nback585iyc9j2s56" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">Capacity only</th>
+                <th scope="col" data-row="0" data-col="3">+ Room type</th>
+                <th scope="col" data-row="0" data-col="4">+ Controls</th>
+                <th scope="col" data-row="0" data-col="5">+ Neighborhood FE</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="5">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Guest capacity</td>
+                  <td data-row="1" data-col="2">0.158***</td>
+                  <td data-row="1" data-col="3">0.087***</td>
+                  <td data-row="1" data-col="4">0.091***</td>
+                  <td data-row="1" data-col="5">0.093***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.006)</td>
+                  <td data-row="2" data-col="3">(0.005)</td>
+                  <td data-row="2" data-col="4">(0.006)</td>
+                  <td data-row="2" data-col="5">(0.005)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Private room</td>
+                  <td data-row="3" data-col="2"></td>
+                  <td data-row="3" data-col="3">-0.584***</td>
+                  <td data-row="3" data-col="4">-0.572***</td>
+                  <td data-row="3" data-col="5">-0.495***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2"></td>
+                  <td data-row="4" data-col="3">(0.026)</td>
+                  <td data-row="4" data-col="4">(0.027)</td>
+                  <td data-row="4" data-col="5">(0.025)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">Shared room</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3">-1.304***</td>
+                  <td data-row="5" data-col="4">-1.273***</td>
+                  <td data-row="5" data-col="5">-1.084***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3">(0.062)</td>
+                  <td data-row="6" data-col="4">(0.064)</td>
+                  <td data-row="6" data-col="5">(0.061)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">Log(reviews)</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">-0.021*</td>
+                  <td data-row="7" data-col="5">-0.014</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.010)</td>
+                  <td data-row="8" data-col="5">(0.010)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Minimum stay (nights)</td>
+                  <td data-row="9" data-col="2"></td>
+                  <td data-row="9" data-col="3"></td>
+                  <td data-row="9" data-col="4">0.000</td>
+                  <td data-row="9" data-col="5">-0.014+</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1"></td>
+                  <td data-row="10" data-col="2"></td>
+                  <td data-row="10" data-col="3"></td>
+                  <td data-row="10" data-col="4">(0.009)</td>
+                  <td data-row="10" data-col="5">(0.008)</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">Num.Obs.</td>
+                  <td data-row="11" data-col="2">1561</td>
+                  <td data-row="11" data-col="3">1561</td>
+                  <td data-row="11" data-col="4">1423</td>
+                  <td data-row="11" data-col="5">1423</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1">R2</td>
+                  <td data-row="12" data-col="2">0.335</td>
+                  <td data-row="12" data-col="3">0.557</td>
+                  <td data-row="12" data-col="4">0.558</td>
+                  <td data-row="12" data-col="5">0.657</td>
+                </tr>
+                <tr>
+                  <td data-row="13" data-col="1">R2 Adj.</td>
+                  <td data-row="13" data-col="2">0.335</td>
+                  <td data-row="13" data-col="3">0.556</td>
+                  <td data-row="13" data-col="4">0.556</td>
+                  <td data-row="13" data-col="5">0.645</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+</section>
+<section id="the-comparison-as-a-picture" class="level3" data-number="9.11.2">
+<h3 data-number="9.11.2" class="anchored" data-anchor-id="the-comparison-as-a-picture"><span class="header-section-number">9.11.2</span> The comparison as a picture</h3>
+<p><code>modelplot()</code> accepts the same list, which turns “are the estimates stable across specifications?” into a single glance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelplot</span>(price_models, <span class="at">coef_map =</span> price_coef_map) <span class="sc">+</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray60"</span>) <span class="sc">+</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Capacity's Coefficient Halves Once Room Type Enters"</span>,</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Estimates across four nested specifications"</span>,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Estimated association with log price"</span>,</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-nested-modelplot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Three findings, all easier to see here than in the table. Capacity’s coefficient drops from about 0.16 to 0.09 once room type enters — the simple capacity effect was partly capturing the fact that large groups book entire homes. The listing-level controls barely move the headline estimates, but they are not quite inert: <code>log_reviews</code> lands at about −0.021 and is only marginally significant, so doubling a listing’s reviews is associated with roughly 1–2% <em>lower</em> price. That sign is the opposite of a clean popularity-pricing story; the likelier readings are that older listings accumulate more reviews without ever raising their prices, or that listings which book up regardless of price have little reason to. <code>minimum_stay</code> is essentially zero. Neighborhood fixed effects do the real work — R² jumps from about 0.56 to 0.66 once each neighborhood gets its own intercept, and the room-type gaps shrink, which says location was doing part of the room-type job. A useful lesson on its own: not every plausible predictor moves the headline estimates, and a good comparative table is what makes that visible.</p>
+</section>
+</section>
+<section id="sjplotplot_model-the-one-call-alternative" class="level2" data-number="9.12">
+<h2 data-number="9.12" class="anchored" data-anchor-id="sjplotplot_model-the-one-call-alternative"><span class="header-section-number">9.12</span> <code>sjPlot::plot_model()</code>: the One-Call Alternative</h2>
+<p><code>sjPlot</code> produces a styled coefficient plot from a single call — no <code>coef_map</code>, no layering. It sorts, colors by sign, and prints the estimates on the plot.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_model</span>(</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>  price_models[[<span class="st">"+ Controls"</span>]],</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.values  =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">value.offset =</span> <span class="fl">0.35</span>,</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">vline.color  =</span> <span class="st">"gray70"</span>,</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">title        =</span> <span class="st">"Predictors of Log Nightly Price"</span></span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-sjplot-basic-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Term labels can be supplied directly, and <code>sort.est = TRUE</code> orders by estimate size.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_model</span>(</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>  price_models[[<span class="st">"+ Controls"</span>]],</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">sort.est     =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.values  =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">value.offset =</span> <span class="fl">0.35</span>,</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">vline.color  =</span> <span class="st">"gray70"</span>,</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">axis.labels  =</span> <span class="fu">c</span>(</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">accommodates            =</span> <span class="st">"Guest capacity"</span>,</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">room_typePrivate room</span><span class="st">`</span> <span class="ot">=</span> <span class="st">"Private room"</span>,</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">room_typeShared room</span><span class="st">`</span>  <span class="ot">=</span> <span class="st">"Shared room"</span>,</span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">log_reviews             =</span> <span class="st">"Log(reviews)"</span>,</span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">minimum_stay            =</span> <span class="st">"Minimum stay (nights)"</span></span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb40-14"><a href="#cb40-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Same Model, Sorted by Estimate Size"</span></span>
+<span id="cb40-15"><a href="#cb40-15" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb40-16"><a href="#cb40-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="09-models-tables-and-coefficients_files/figure-html/ch09-sjplot-sorted-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The rule of thumb for choosing between the two: <code>plot_model()</code> is the quick look — one call, sensible defaults, ideal for exploring your own models. <code>modelplot()</code> plus a shared <code>coef_map</code> is the publication path — labels guaranteed to match your tables, multi-model comparisons, and full ggplot control. Use the first while working, the second when the figure leaves your laptop.</p>
+</section>
+<section id="exporting-tables-to-manuscripts" class="level2" data-number="9.13">
+<h2 data-number="9.13" class="anchored" data-anchor-id="exporting-tables-to-manuscripts"><span class="header-section-number">9.13</span> Exporting Tables to Manuscripts</h2>
+<p>A table trapped in an HTML render is no use to a manuscript. <code>modelsummary()</code> writes directly to the format your writing workflow needs — the file extension on <code>output</code> picks the format. For Word coauthors:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"Output"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  price_models,</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"Output/price-models.docx"</span>,</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> price_coef_map,</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span>,</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">add_rows =</span> fe_rows</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The file opens in Word as an editable table. For a LaTeX manuscript, the same call with a <code>.tex</code> extension writes a fragment ready for <code>\input{}</code>:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  price_models,</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">output   =</span> <span class="st">"Output/price-models.tex"</span>,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> price_coef_map,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"AIC|BIC|Log.Lik|F|RMSE"</span>,</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">add_rows =</span> fe_rows</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then <code>\input{Output/price-models.tex}</code> in the paper: re-run the models, re-render, and the table updates with no copy-paste step. Wrap it in a <code>table</code> environment in the manuscript so caption and numbering live with the paper, not the export.</p>
+</section>
+<section id="exercises" class="level2" data-number="9.14">
+<h2 data-number="9.14" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.14</span> Exercises</h2>
+<ol type="1">
+<li>Fit <code>log_price ~ accommodates + bedrooms + room_type</code> and use base <code>predict()</code> with a <code>newdata</code> data frame to get the predicted log price for a two-bedroom entire home that sleeps four. Convert it back to dollars with <code>exp()</code>.</li>
+<li>Extend <code>price_coef_map</code> to include <code>bedrooms</code>, and produce a five-model nested table that adds bedrooms as its own step. Does capacity survive controlling for bedrooms?</li>
+<li>Rebuild the manual coefficient plot for the <code>+ Controls</code> model, but color the points by whether the confidence interval excludes zero.</li>
+<li>Use <code>style_tt()</code> to highlight the <em>column</em> (hint: <code>j</code>) of the neighborhood-FE model instead of a coefficient row.</li>
+</ol>
+</section>
+<section id="what-comes-next" class="level2" data-number="9.15">
+<h2 data-number="9.15" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">9.15</span> What Comes Next</h2>
+<p>This chapter showed what models estimate; the next shows what they imply. Coefficients answer “what is the slope?” — but audiences usually want “what would the price <em>be</em>?” The <code>marginaleffects</code> package translates fitted models into predictions, effects, and interaction stories on the scale readers actually think in.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./08-small-multiples-and-composition.html" class="pagination-link" aria-label="Small Multiples and Composition">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Small Multiples and Composition</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./10-effects-predictions-and-interactions.html" class="pagination-link" aria-label="Models II: Predictions, Effects, and Interactions">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Models II: Predictions, Effects, and Interactions</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

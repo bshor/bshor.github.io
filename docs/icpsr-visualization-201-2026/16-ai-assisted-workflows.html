@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; AI-Assisted Workflows – Social Science Data and Model Visualization 201</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./17-capstone-from-question-to-final-products.html" rel="next">
+<link href="./15-mapping.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c3de09f10dd778e0b4268b7d9c3359d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-dashboards-and-shiny.html">Day 5: Dashboards, Maps, AI, and the Capstone</a></li><li class="breadcrumb-item"><a href="./16-ai-assisted-workflows.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Social Science Data and Model Visualization 201</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Social Science Data and Model Visualization 201</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 1: Workflow and Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-workflows-and-outputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Workflows and Outputs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Wrangling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 2: The Grammar, Programming, and Design</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-building-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Building Plots Layer by Layer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-programming-for-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Programming for Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-scales-color-and-themes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Scales, Color, and Themes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 3: Emphasis, Composition, and Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-annotation-and-emphasis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Annotation and Emphasis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-small-multiples-and-composition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Small Multiples and Composition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-models-tables-and-coefficients.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Models I: Tables and Coefficient Plots</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 4: Effects, Multilevel Models, and Tables</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-effects-predictions-and-interactions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Models II: Predictions, Effects, and Interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-multilevel-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Models III: Multilevel Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-publication-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Publication Tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-interactivity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interactive Figures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 5: Dashboards, Maps, AI, and the Capstone</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-dashboards-and-shiny.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Dashboards and Shiny</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mapping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-ai-assisted-workflows.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-capstone-from-question-to-final-products.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-quick-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Quick Function Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-text-as-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Text as Data: Keyword-Assisted Topic Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals"><span class="header-section-number">16.1</span> Learning Goals</a></li>
+  <li><a href="#load-packages" id="toc-load-packages" class="nav-link" data-scroll-target="#load-packages"><span class="header-section-number">16.2</span> Load Packages</a></li>
+  <li><a href="#where-ai-helps-and-where-it-fails" id="toc-where-ai-helps-and-where-it-fails" class="nav-link" data-scroll-target="#where-ai-helps-and-where-it-fails"><span class="header-section-number">16.3</span> Where AI Helps and Where It Fails</a></li>
+  <li><a href="#prompting-goal-context-constraints-output" id="toc-prompting-goal-context-constraints-output" class="nav-link" data-scroll-target="#prompting-goal-context-constraints-output"><span class="header-section-number">16.4</span> Prompting: Goal, Context, Constraints, Output</a></li>
+  <li><a href="#three-interfaces" id="toc-three-interfaces" class="nav-link" data-scroll-target="#three-interfaces"><span class="header-section-number">16.5</span> Three Interfaces</a>
+  <ul class="collapse">
+  <li><a href="#web-chat" id="toc-web-chat" class="nav-link" data-scroll-target="#web-chat"><span class="header-section-number">16.5.1</span> Web Chat</a></li>
+  <li><a href="#ide-integration-github-copilot-on-posit-cloud" id="toc-ide-integration-github-copilot-on-posit-cloud" class="nav-link" data-scroll-target="#ide-integration-github-copilot-on-posit-cloud"><span class="header-section-number">16.5.2</span> IDE Integration: GitHub Copilot on Posit Cloud</a></li>
+  <li><a href="#in-editor-with-your-data-gander" id="toc-in-editor-with-your-data-gander" class="nav-link" data-scroll-target="#in-editor-with-your-data-gander"><span class="header-section-number">16.5.3</span> In-Editor with Your Data: <code>gander</code></a></li>
+  <li><a href="#programmatic-ellmer" id="toc-programmatic-ellmer" class="nav-link" data-scroll-target="#programmatic-ellmer"><span class="header-section-number">16.5.4</span> Programmatic: <code>ellmer</code></a></li>
+  <li><a href="#choosing-a-model-and-paying-for-it" id="toc-choosing-a-model-and-paying-for-it" class="nav-link" data-scroll-target="#choosing-a-model-and-paying-for-it"><span class="header-section-number">16.5.5</span> Choosing A Model And Paying For It</a></li>
+  </ul></li>
+  <li><a href="#agentic-tools-claude-code-and-peers" id="toc-agentic-tools-claude-code-and-peers" class="nav-link" data-scroll-target="#agentic-tools-claude-code-and-peers"><span class="header-section-number">16.6</span> Agentic Tools: Claude Code and Peers</a>
+  <ul class="collapse">
+  <li><a href="#the-safer-loop" id="toc-the-safer-loop" class="nav-link" data-scroll-target="#the-safer-loop"><span class="header-section-number">16.6.1</span> The Safer Loop</a></li>
+  <li><a href="#git-as-the-safety-net" id="toc-git-as-the-safety-net" class="nav-link" data-scroll-target="#git-as-the-safety-net"><span class="header-section-number">16.6.2</span> Git as the Safety Net</a></li>
+  </ul></li>
+  <li><a href="#ai-as-figure-critic" id="toc-ai-as-figure-critic" class="nav-link" data-scroll-target="#ai-as-figure-critic"><span class="header-section-number">16.7</span> AI as Figure Critic</a></li>
+  <li><a href="#privacy-and-provenance-ground-rules" id="toc-privacy-and-provenance-ground-rules" class="nav-link" data-scroll-target="#privacy-and-provenance-ground-rules"><span class="header-section-number">16.8</span> Privacy and Provenance Ground Rules</a></li>
+  <li><a href="#live-demo-plan-claude-code-on-this-book" id="toc-live-demo-plan-claude-code-on-this-book" class="nav-link" data-scroll-target="#live-demo-plan-claude-code-on-this-book"><span class="header-section-number">16.9</span> Live Demo Plan: Claude Code on This Book</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.10</span> Exercises</a></li>
+  <li><a href="#if-time-remains-local-models" id="toc-if-time-remains-local-models" class="nav-link" data-scroll-target="#if-time-remains-local-models"><span class="header-section-number">16.11</span> If Time Remains: Local Models</a></li>
+  <li><a href="#if-time-remains-comparing-prompts-programmatically" id="toc-if-time-remains-comparing-prompts-programmatically" class="nav-link" data-scroll-target="#if-time-remains-comparing-prompts-programmatically"><span class="header-section-number">16.12</span> If Time Remains: Comparing Prompts Programmatically</a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">16.13</span> What Comes Next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-dashboards-and-shiny.html">Day 5: Dashboards, Maps, AI, and the Capstone</a></li><li class="breadcrumb-item"><a href="./16-ai-assisted-workflows.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></h1>
+<p class="subtitle lead">Chatbots, in-editor tools, and coding agents — used critically</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Large language models can help with coding, plotting, debugging, and revision. They also make confident mistakes. The theme of this chapter: use them as help, not authority — you remain responsible for the analysis.</p>
+<p>The economics changed recently, but the epistemics did not: generation is cheap now, so <strong>verification is the scarce skill</strong>. Every pattern in this chapter is a verification pattern.</p>
+<p>Many chunks here are marked <code>#| eval: false</code> because they need API keys or external tools. In class, they run as live demos; at home, they run once you configure a provider.</p>
+<section id="learning-goals" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="learning-goals"><span class="header-section-number">16.1</span> Learning Goals</h2>
+<p>By the end of this chapter, the main goals are:</p>
+<ul>
+<li>Know where AI assistance helps in visualization work and where it fails.</li>
+<li>Write prompts with a goal, context, constraints, and an output format.</li>
+<li>Use the three interfaces: web chat, in-editor tools (GitHub Copilot, <code>gander</code>), and programmatic calls (<code>ellmer</code>).</li>
+<li>Give agentic tools (Claude Code and peers) explicit boundaries, and verify their work yourself.</li>
+<li>Use AI as a figure critic with a rubric instead of “is this good?”</li>
+<li>State the privacy and provenance ground rules for research work.</li>
+</ul>
+</section>
+<section id="load-packages" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="load-packages"><span class="header-section-number">16.2</span> Load Packages</h2>
+<p>The setup chunk loads the packages and one dataset — the cigarette panel from Chapter 2 — that the running examples use.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)   <span class="co"># data manipulation and plotting</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)      <span class="co"># axis label formatters</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ellmer)      <span class="co"># programmatic access to LLMs from R</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Cigarette panel: 48 states, 1985-1995</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>cigarettes <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Data/cigarettes/cigarette.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>rownames)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A quick look, because every AI request in this chapter depends on us knowing what the data actually contains — a model that has never seen this file does not.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(cigarettes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 528
+Columns: 9
+$ state  &lt;chr&gt; "AL", "AR", "AZ", "CA", "CO", "CT", "DE", "FL", "GA", "IA", "ID…
+$ year   &lt;dbl&gt; 1985, 1985, 1985, 1985, 1985, 1985, 1985, 1985, 1985, 1985, 198…
+$ cpi    &lt;dbl&gt; 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, …
+$ pop    &lt;dbl&gt; 3973000, 2327000, 3184000, 26444000, 3209000, 3201000, 618000, …
+$ packpc &lt;dbl&gt; 116.4863, 128.5346, 104.5226, 100.3630, 112.9635, 109.2784, 143…
+$ income &lt;dbl&gt; 46014968, 26210736, 43956936, 447102816, 49466672, 60063368, 99…
+$ tax    &lt;dbl&gt; 32.50000, 37.00000, 31.00000, 26.00000, 31.00000, 42.00000, 30.…
+$ avgprs &lt;dbl&gt; 102.18167, 101.47500, 108.57875, 107.83734, 94.26666, 128.02499…
+$ taxs   &lt;dbl&gt; 33.34834, 37.00000, 36.17042, 32.10400, 31.00000, 51.48333, 30.…</code></pre>
+</div>
+</div>
+</section>
+<section id="where-ai-helps-and-where-it-fails" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="where-ai-helps-and-where-it-fails"><span class="header-section-number">16.3</span> Where AI Helps and Where It Fails</h2>
+<p>AI assistance works best when <strong>you can check the answer</strong>. For visualization, that covers a lot:</p>
+<ul>
+<li>explaining unfamiliar R code, error messages, and pipelines</li>
+<li>converting a rough plot into a polished one (“apply my theme, fix the labels”)</li>
+<li>proposing alternative chart types for a stated comparison</li>
+<li>writing the fiddly parts from a precise description: scale formatting, <code>theme()</code> blocks, regex, annotation coordinates</li>
+<li>reviewing a figure or table against a checklist</li>
+<li>drafting Quarto prose around output you have verified</li>
+</ul>
+<p>It is <em>least</em> reliable exactly where checking is hardest: substantive judgments about what a figure should claim, facts about your data it has not seen, and current package APIs — a model may confidently use functions that changed or never existed. Treat every returned line as a draft to run, not an answer to trust.</p>
+</section>
+<section id="prompting-goal-context-constraints-output" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="prompting-goal-context-constraints-output"><span class="header-section-number">16.4</span> Prompting: Goal, Context, Constraints, Output</h2>
+<p>The difference between a weak and a strong request is specificity in four places — what you want, what the model needs to know, what it must not do, and what shape the answer takes.</p>
+<p>Weak:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Make this plot better.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Strong:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>This ggplot compares cigarette packs per capita across US states, 1985-1995.</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Audience: policy staff, not statisticians.</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Improve readability: direct labels instead of a legend, an assertive title,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>and a gray/steelblue/black palette. Keep the data, the chart type, and my</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>theme_minimal() base. Return complete revised code and a one-line rationale</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>per change.</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>&lt;paste code&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Weak:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Fix my code.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Strong:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>This chunk should read Data/cigarettes/cigarette.csv and draw a line chart</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>of packpc by year for 5 states. It errors as below.</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Identify the likely cause and propose the SMALLEST change that fixes it.</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>Do not introduce new packages.</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>&lt;paste exact error&gt;</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>&lt;paste chunk&gt;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The constraint lines — “smallest change,” “no new packages,” “keep my theme” — are what separate an assistant from a runaway rewriter. Get in the habit of writing them even when they feel redundant.</p>
+</section>
+<section id="three-interfaces" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="three-interfaces"><span class="header-section-number">16.5</span> Three Interfaces</h2>
+<p>AI help reaches your R session through three channels, in increasing order of integration: a browser chat, a tool inside the editor, and function calls inside your code.</p>
+<section id="web-chat" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="web-chat"><span class="header-section-number">16.5.1</span> Web Chat</h3>
+<p>Paste-in, paste-out. Fine for self-contained questions — explain this error, suggest a palette, critique this exported PNG. The limitation is context: the model cannot see your project, so it guesses at variable names and file paths. If you paste a question about <code>cigarettes</code> without saying what its columns are, expect code written for columns you do not have.</p>
+</section>
+<section id="ide-integration-github-copilot-on-posit-cloud" class="level3" data-number="16.5.2">
+<h3 data-number="16.5.2" class="anchored" data-anchor-id="ide-integration-github-copilot-on-posit-cloud"><span class="header-section-number">16.5.2</span> IDE Integration: GitHub Copilot on Posit Cloud</h3>
+<p>GitHub Copilot suggests completions inline while you type. RStudio — including on Posit Cloud, which we use in this course — supports it directly: <strong>Tools → Global Options → Copilot</strong>, check <em>Enable GitHub Copilot</em>, and sign in with a GitHub account that has a Copilot subscription (free for verified students and academics through GitHub Education). Once enabled, ghost-text suggestions appear as you type; press Tab to accept, Esc to dismiss.</p>
+<p>Two habits make inline suggestions useful instead of dangerous. First, write a comment stating what the next block should do — Copilot completes from nearby context, so a precise comment is a precise prompt. Second, <strong>read every suggestion before accepting it, then run it in small pieces</strong>. The failure mode is not garbled code; it is plausible code that is subtly wrong.</p>
+<p>Here is the classic case. Suppose the comment says “plot the average real price of cigarettes over time” and the completion looks reasonable:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Plausible suggestion -- runs without error, and is wrong:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># it plots the excise TAX, not the price, and forgets the CPI adjustment</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>cigarettes <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg =</span> <span class="fu">mean</span>(tax)) <span class="sc">|&gt;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> avg)) <span class="sc">+</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Average price of cigarettes"</span>, <span class="at">y =</span> <span class="st">"Cents per pack"</span>) <span class="sc">+</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="16-ai-assisted-workflows_files/figure-html/ch16-copilot-plausible-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Nothing errored. The chart draws. A reader who trusts the title has now confused a 30-cent tax with a dollar-plus price. The verified version uses the right column and deflates by CPI:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>cigarettes <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">avg_real_price =</span> <span class="fu">mean</span>(avgprs <span class="sc">/</span> cpi)) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> avg_real_price)) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Real cigarette prices rose steadily from 1985 to 1995"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Average real price (1983 cents per pack)"</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="16-ai-assisted-workflows_files/figure-html/ch16-copilot-verified-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The risks of inline suggestion, in general form: it may use the wrong variable, silently introduce a package you did not plan on, or pick a more complicated approach than needed. None of these announce themselves — only running and checking catches them.</p>
+</section>
+<section id="in-editor-with-your-data-gander" class="level3" data-number="16.5.3">
+<h3 data-number="16.5.3" class="anchored" data-anchor-id="in-editor-with-your-data-gander"><span class="header-section-number">16.5.3</span> In-Editor with Your Data: <code>gander</code></h3>
+<p>The <code>gander</code> package (Simon Couch, Posit) brings a model into RStudio and Positron with one upgrade over Copilot: it can see your <strong>data</strong>. When your request references a data frame, <code>gander</code> ships the column names, types, and a few rows along with the prompt, so the generated code uses real variable names instead of guessed ones.</p>
+<p>Configuration goes through <code>ellmer</code>, so <code>gander</code> can talk to any provider <code>ellmer</code> supports:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># One-time configuration; requires an API key for the chosen provider</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">.gander_chat =</span> ellmer<span class="sc">::</span><span class="fu">chat_anthropic</span>(<span class="at">model =</span> <span class="st">"claude-opus-4-8"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Any ellmer provider works; pick the one you have credentials for</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">.gander_chat =</span> ellmer<span class="sc">::</span><span class="fu">chat_openai</span>(<span class="at">model =</span> <span class="st">"gpt-4.1-mini"</span>))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">.gander_chat =</span> ellmer<span class="sc">::</span><span class="fu">chat_google_gemini</span>(<span class="at">model =</span> <span class="st">"gemini-2.5-flash"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Use: select code or put the cursor near an object, hit the <code>gander</code> keyboard shortcut, and type a focused request:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Plot packpc against avgprs, color by year, log x axis, my usual theme.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Explain this pipeline one step at a time.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The generated code streams into the editor <strong>pre-selected</strong> — you read it, edit it, or delete it before anything runs. That reviewed-before-run default is the right habit for every tool in this chapter; <code>gander</code> just builds it into the interface.</p>
+<p>Because <code>gander</code> sends a snapshot of the object, the same privacy rule applies as for any cloud service: no confidential or restricted data unless your provider agreement and IRB/data-use rules allow it.</p>
+</section>
+<section id="programmatic-ellmer" class="level3" data-number="16.5.4">
+<h3 data-number="16.5.4" class="anchored" data-anchor-id="programmatic-ellmer"><span class="header-section-number">16.5.4</span> Programmatic: <code>ellmer</code></h3>
+<p><code>ellmer</code> calls models from R code — useful when AI is a <em>step in the pipeline</em> rather than a conversation: classifying open-text survey responses, drafting figure alt-text, generating candidate labels. The basic unit is a chat object:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>chat <span class="ot">&lt;-</span> <span class="fu">chat_anthropic</span>(<span class="at">model =</span> <span class="st">"claude-opus-4-8"</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>chat<span class="sc">$</span><span class="fu">chat</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"In one sentence, explain why direct labels can be easier to read than legends."</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>chat<span class="sc">$</span><span class="fu">chat</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Explain this R pipeline one step at a time, in plain English:</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="st">  cigarettes |&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="st">    group_by(year) |&gt;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="st">    summarize(avg_real_price = mean(avgprs / cpi))"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>A visualization-specific use: generating candidate assertive titles (Chapter 7’s principle — the title states the finding) and picking the best one yourself:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>chat<span class="sc">$</span><span class="fu">chat</span>(</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Suggest three assertive, one-line titles for a figure showing that</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="st">   US states which raised cigarette taxes between 1985 and 1995 saw</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="st">   faster declines in packs per capita. Audience: a policy report."</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="structured-output-for-figure-alt-text" class="level4" data-number="16.5.4.1">
+<h4 data-number="16.5.4.1" class="anchored" data-anchor-id="structured-output-for-figure-alt-text"><span class="header-section-number">16.5.4.1</span> Structured Output for Figure Alt-Text</h4>
+<p>Free-form chat returns prose; pipelines need data. <code>ellmer::type_object()</code> defines a typed schema, and <code>chat_structured()</code> returns a validated R object matching it. Defining the schema requires no API call, so this part runs anywhere:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>alt_schema <span class="ot">&lt;-</span> <span class="fu">type_object</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">alt_text     =</span> <span class="fu">type_string</span>(<span class="st">"One or two sentences of alt text for a screen reader"</span>),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">chart_type   =</span> <span class="fu">type_string</span>(<span class="st">"The chart type, e.g. 'line chart'"</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">main_finding =</span> <span class="fu">type_string</span>(<span class="st">"The single most important finding a sighted reader takes away"</span>)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>alt_schema</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;ellmer::TypeObject&gt;
+ @ description          : NULL
+ @ required             : logi TRUE
+ @ properties           :List of 3
+ .. $ alt_text    : &lt;ellmer::TypeBasic&gt;
+ ..  ..@ description: chr "One or two sentences of alt text for a screen reader"
+ ..  ..@ required   : logi TRUE
+ ..  ..@ type       : chr "string"
+ .. $ chart_type  : &lt;ellmer::TypeBasic&gt;
+ ..  ..@ description: chr "The chart type, e.g. 'line chart'"
+ ..  ..@ required   : logi TRUE
+ ..  ..@ type       : chr "string"
+ .. $ main_finding: &lt;ellmer::TypeBasic&gt;
+ ..  ..@ description: chr "The single most important finding a sighted reader takes away"
+ ..  ..@ required   : logi TRUE
+ ..  ..@ type       : chr "string"
+ @ additional_properties: logi FALSE</code></pre>
+</div>
+</div>
+<p>The call that fills it needs a key. Send the figure itself (next section) or a precise description:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>alt <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">chat_structured</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Write alt text for this figure: a line chart of average real cigarette</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="st">   prices across 48 US states, 1985-1995, rising steadily from about 95</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="st">   to about 120 (1983 cents per pack)."</span>,</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> alt_schema</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>alt<span class="sc">$</span>alt_text</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The result slots into a chunk option, closing the loop:</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   #| fig-alt: !expr alt$alt_text</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Or paste the reviewed text in directly -- review it first either way.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sending-the-figure-itself" class="level4" data-number="16.5.4.2">
+<h4 data-number="16.5.4.2" class="anchored" data-anchor-id="sending-the-figure-itself"><span class="header-section-number">16.5.4.2</span> Sending the Figure Itself</h4>
+<p>Models can also <strong>see images</strong>: send the rendered figure, not a description of it, via <code>content_image_file()</code>. First build and export a figure worth critiquing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>p_decline <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(cigarettes, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> packpc, <span class="at">group =</span> state)) <span class="sc">+</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray82"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> cigarettes <span class="sc">|&gt;</span> <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span> <span class="fu">summarize</span>(<span class="at">packpc =</span> <span class="fu">mean</span>(packpc)),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">group =</span> <span class="cn">NULL</span>),</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="fl">1.3</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">1985</span>, <span class="dv">1995</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Cigarette consumption fell in almost every state after 1985"</span>,</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Packs per capita"</span>,</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Each gray line is one state; blue line is the 48-state average."</span></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>p_decline</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="16-ai-assisted-workflows_files/figure-html/ch16-critique-figure-1.png" class="img-fluid figure-img" alt="Line chart of packs per capita for all 48 states in gray with the national average in steelblue, declining from about 120 to about 95 packs between 1985 and 1995." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"Output/decline-figure.png"</span>, p_decline, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">5</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>chat<span class="sc">$</span><span class="fu">chat</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">content_image_file</span>(<span class="st">"Output/decline-figure.png"</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Estimate the values a reader would take away from this figure.</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="st">   Then list anything ambiguous or misleading about how it is drawn."</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Beyond assistance with code, LLMs are becoming a research method in their own right — Chapter 13 of the Visualization 101 book works a full “silicon sampling” example (simulating CCES survey respondents from demographic personas and validating against the real data), an application that reflects the instructor’s ongoing research interest in LLM simulation of public opinion.</p>
+<p>One provenance rule for programmatic use: if an LLM contributes to a <em>result</em> (not just code style), document it like any computational step. A small log that lives in the project beats your memory:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>ai_log <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">date    =</span> <span class="fu">Sys.Date</span>(),</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">model   =</span> <span class="st">"claude-opus-4-8"</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">task    =</span> <span class="st">"alt text for decline-figure.png"</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">prompt  =</span> <span class="st">"Write alt text for this figure: ..."</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">output  =</span> <span class="st">"Output/decline-figure-alt.txt"</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>ai_log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["date"],"name":[1],"type":["date"],"align":["right"]},{"label":["model"],"name":[2],"type":["chr"],"align":["left"]},{"label":["task"],"name":[3],"type":["chr"],"align":["left"]},{"label":["prompt"],"name":[4],"type":["chr"],"align":["left"]},{"label":["output"],"name":[5],"type":["chr"],"align":["left"]}],"data":[{"1":"2026-08-09","2":"claude-opus-4-8","3":"alt text for decline-figure.png","4":"Write alt text for this figure: ...","5":"Output/decline-figure-alt.txt"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="choosing-a-model-and-paying-for-it" class="level3" data-number="16.5.5">
+<h3 data-number="16.5.5" class="anchored" data-anchor-id="choosing-a-model-and-paying-for-it"><span class="header-section-number">16.5.5</span> Choosing A Model And Paying For It</h3>
+<p>Every interface above asks the same question at setup: which model. The market changes monthly, but the useful shape of it does not — three tiers, each with a job.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 76%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th>Reach for it when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Frontier</strong> (each provider’s largest, most capable model)</td>
+<td>The task is hard reasoning or agentic work — planning a multi-step analysis, driving a coding agent across your whole project, debugging something you cannot yet describe.</td>
+</tr>
+<tr class="even">
+<td><strong>Mid-tier</strong> (the fast, cheaper models — often labelled “mini,” “flash,” “haiku,” or similar)</td>
+<td>Everyday code help: writing a <code>theme()</code> block, fixing a scale, explaining an error, drafting a plot from a clear description.</td>
+</tr>
+<tr class="odd">
+<td><strong>Small / local</strong> (models you run on your own machine via a tool like Ollama)</td>
+<td>The data is confidential or under a data-use agreement and cannot go to a cloud provider — you trade capability for keeping everything local.</td>
+</tr>
+</tbody>
+</table>
+<p>Two deliberate omissions. This book prints no per-token prices, because they change too fast to be anything but wrong by the time you read them — check the provider’s own pricing page (OpenAI, Anthropic, and Google each publish one) when you need current numbers. And you may not need to pay at all: GitHub Copilot is free for verified students and academics through GitHub Education, and every major provider runs a free web chatbot that handles the paste-in, paste-out questions from earlier in this chapter.</p>
+<p>The rule of thumb for this course: <strong>for visualization help, the mid-tier is almost always enough.</strong> Tweaking a ggplot, formatting an axis, or turning a rough chart into a polished one is exactly the kind of well-scoped, checkable task the fast models handle well, at a fraction of the cost and latency of the frontier tier. Save the frontier models for the genuinely hard problems in the agentic section below. One thing holds across every tier: the code that comes back is tidyverse-shaped, for the reasons Chapter 1 lays out — the training corpus is dominated by tidyverse code — so your fluency in <code>dplyr</code> and <code>ggplot2</code> is what lets you read and check whatever any of these models returns.</p>
+</section>
+</section>
+<section id="agentic-tools-claude-code-and-peers" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="agentic-tools-claude-code-and-peers"><span class="header-section-number">16.6</span> Agentic Tools: Claude Code and Peers</h2>
+<p>Agentic tools (Claude Code, Codex, Gemini CLI) go beyond chat: they read your project’s files, run commands, edit code, render, and iterate. For a Quarto project, that means an agent can find every chapter using a deprecated function, fix them, re-render, and report — a different category of help from a chatbot that answers from pasted context.</p>
+<p>The power is scope; so is the risk. An agent can make broad changes quickly. The working rule: <strong>give agents the boundaries you would give a new research assistant.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>In this Quarto book project:</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>Edit only 06-annotation-and-emphasis.qmd.</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>Do not modify anything in Data/ or the _quarto.yml.</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>Task: every figure title in this chapter should be assertive (state the</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>finding). Rewrite titles only -- no code changes.</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>After editing, list exactly what changed, then render just this chapter</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>and report errors.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Review and diagnosis tasks are even safer — read-only by construction:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>Review this project for: chunks that would fail on a machine without my</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>credentials, data files referenced but not present in Data/, and packages</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>used but missing from install_packages.R.</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>Do not edit anything. Report findings with file and line references.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Debugging prompts work best when you already have a short list of usual suspects in mind, so the agent’s diagnosis is something you can sanity-check rather than take on faith. In a Quarto book, a failed render is almost always one of:</p>
+<ul>
+<li>a missing or misspelled package</li>
+<li>a data file path that does not exist, or is spelled differently than on disk (case matters)</li>
+<li>a chunk that silently depends on an object built in a different chapter or an earlier, now-deleted chunk</li>
+<li>a stale <code>_freeze</code> cache showing an old error, or hiding a new one — <code>quarto render --execute</code> or deleting the chapter’s <code>_freeze/</code> folder rules this out</li>
+<li>code that reaches the internet or an API during render, in a session with no credentials</li>
+<li>a YAML indentation error in the header or in <code>#|</code> chunk options</li>
+</ul>
+<p>That list turns “the render fails” into a bounded prompt, ending with a verification you can run yourself:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>The render fails in 14-mapping.qmd. Find the smallest change that fixes</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>the render. Do not touch other chapters. Explain the cause and give me</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>the command that verifies the fix.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-safer-loop" class="level3" data-number="16.6.1">
+<h3 data-number="16.6.1" class="anchored" data-anchor-id="the-safer-loop"><span class="header-section-number">16.6.1</span> The Safer Loop</h3>
+<p>Use agents in small loops:</p>
+<ol type="1">
+<li>State the task and its boundaries.</li>
+<li>Provide only the needed context.</li>
+<li>Ask for a small change or a diagnosis.</li>
+<li><strong>Read the diff before accepting it.</strong></li>
+<li>Run the render.</li>
+<li>Compare output to intent.</li>
+<li>Keep it only after it verifies.</li>
+</ol>
+<p>Slower than accepting everything; faster than debugging silent damage.</p>
+<p>Step 5 deserves its own emphasis: <em>you</em> run the verification, rather than trusting the agent’s report of it. The render happens with the Render button or <code>quarto render</code> in the terminal; the file and package checks are ordinary R and run right now:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Do the files the agent claims to have used actually exist?</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="fu">c</span>(</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Data/cigarettes/cigarette.csv"</span>,</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Data/state_policy/cspp_states.csv"</span>,</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"_quarto.yml"</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE TRUE TRUE</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Are the packages the edited chapter loads actually installed?</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"ellmer"</span>, <span class="st">"gander"</span>, <span class="st">"modelsummary"</span>, <span class="st">"usmap"</span>),</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  requireNamespace,</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">quietly =</span> <span class="cn">TRUE</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      ellmer       gander modelsummary        usmap 
+        TRUE        FALSE         TRUE         TRUE </code></pre>
+</div>
+</div>
+<p>And when the agent makes an empirical claim — “consumption fell by roughly a quarter over the panel” — compute it rather than quote it. The computed answer, not the model’s assertion, is what goes in the paper:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>cigarettes <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1985</span>, <span class="dv">1995</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_packpc =</span> <span class="fu">mean</span>(packpc)) <span class="sc">|&gt;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">pct_change =</span> (mean_packpc <span class="sc">/</span> <span class="fu">first</span>(mean_packpc) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["year"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["mean_packpc"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["pct_change"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"1985","2":"122.03674","3":"0.00000"},{"1":"1995","2":"96.32811","3":"-21.06631"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</section>
+<section id="git-as-the-safety-net" class="level3" data-number="16.6.2">
+<h3 data-number="16.6.2" class="anchored" data-anchor-id="git-as-the-safety-net"><span class="header-section-number">16.6.2</span> Git as the Safety Net</h3>
+<p>Version control makes the whole loop cheap. When the project is in git, every agent change is inspectable and reversible — the single strongest argument for keeping analysis projects in git. The three commands that matter:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--stat</span>        <span class="co"># what did the agent actually change?</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff 16-ai-assisted-workflows.qmd   <span class="co"># show me, line by line</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--</span> .      <span class="co"># undo everything since the last commit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Commit before letting an agent loose, inspect after, and the worst case is a thirty-second rollback.</p>
+</section>
+</section>
+<section id="ai-as-figure-critic" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="ai-as-figure-critic"><span class="header-section-number">16.7</span> AI as Figure Critic</h2>
+<p>A useful inversion: instead of asking AI to <em>make</em> the figure, ask it to <em>attack</em> one you made. Give it the rendered image and the code, and a rubric instead of “is this good?”:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Critique this figure for a policy audience:</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>1. Does the chart type match the comparison being claimed?</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>2. Can the main point be grasped in five seconds? What blocks it?</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>3. Are the title, axis labels, and caption doing analytic work?</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>4. Is the color scheme appropriate and colorblind-safe?</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>5. What would you cut?</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>Do not invent facts beyond what is visible.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Programmatically, the rubric rides along with the image:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>chat<span class="sc">$</span><span class="fu">chat</span>(</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">content_image_file</span>(<span class="st">"Output/decline-figure.png"</span>),</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Critique this figure for a policy audience:</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="st">   1. Does the chart type match the comparison being claimed?</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="st">   2. Can the main point be grasped in five seconds? What blocks it?</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="st">   3. Are the title, axis labels, and caption doing analytic work?</span></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="st">   4. Is the color scheme appropriate and colorblind-safe?</span></span>
+<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a><span class="st">   5. What would you cut?</span></span>
+<span id="cb35-9"><a href="#cb35-9" aria-hidden="true" tabindex="-1"></a><span class="st">   Do not invent facts beyond what is visible."</span></span>
+<span id="cb35-10"><a href="#cb35-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Treat the critique like a referee report: some points will be wrong, and the ones that sting are usually right. This is the highest-value, lowest-risk AI use in visualization — it costs nothing to reject bad advice about your own figure.</p>
+</section>
+<section id="privacy-and-provenance-ground-rules" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="privacy-and-provenance-ground-rules"><span class="header-section-number">16.8</span> Privacy and Provenance Ground Rules</h2>
+<ul>
+<li><strong>Data</strong>: nothing confidential, identifiable, or under a restrictive data-use agreement goes to a cloud model — that includes what <code>gander</code> snapshots, what <code>content_image_file()</code> uploads, and what agents read from <code>Data/</code>. For sensitive projects, local models (see the buffer section below) trade capability for control.</li>
+<li><strong>Provenance</strong>: AI-generated code gets read, run, and tested like code from any collaborator — because that is what it is. AI-generated <em>results</em> get logged: model, prompt, date, output.</li>
+<li><strong>Stability</strong>: pin important results to verified code in version control, not to a conversation. Chats disappear; commits do not.</li>
+</ul>
+</section>
+<section id="live-demo-plan-claude-code-on-this-book" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="live-demo-plan-claude-code-on-this-book"><span class="header-section-number">16.9</span> Live Demo Plan: Claude Code on This Book</h2>
+<p>If class time allows, we close the loop live with Claude Code on this very book project, in three escalating steps:</p>
+<ol type="1">
+<li><strong>Read-only review.</strong> The reviewing prompt from above, verbatim, pointed at the whole project. We compare its findings against what we know is true — a calibration exercise for how much to trust step 2.</li>
+<li><strong>A bounded edit.</strong> One chapter, one task: rewrite that chapter’s figure titles to be assertive, code untouched. Before accepting anything we run <code>git diff</code> together and read every changed line.</li>
+<li><strong>Verify ourselves.</strong> Render the edited chapter from the terminal, run the <code>file.exists()</code> and package checks above, and only then commit.</li>
+</ol>
+<p>The demo’s point is not that the agent produces perfect edits — it usually gets most of the way — but that <em>every</em> technique it applies is one you now know how to verify. The chapters it edits were built with the tools you learned this week; nothing it does should be a black box to you.</p>
+</section>
+<section id="exercises" class="level2" data-number="16.10">
+<h2 data-number="16.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.10</span> Exercises</h2>
+<ol type="1">
+<li>Take your least favorite figure from this course and run the critique rubric on it — using any AI tool you have access to, or a neighbor.</li>
+<li>Write the boundary instructions you would give an agent to update <em>your</em> current research project’s figures to a house theme. What is on the do-not-touch list?</li>
+<li>Rewrite this request as a strong prompt with goal, context, constraints, and output format: “make a map of my state data.” Assume the CSPP extract from <code>Data/state_policy/</code>.</li>
+<li>If you have Claude Code or a peer tool: ask it to review this course project with the read-only prompt above, and compare its findings to your own reading.</li>
+</ol>
+</section>
+<section id="if-time-remains-local-models" class="level2" data-number="16.11">
+<h2 data-number="16.11" class="anchored" data-anchor-id="if-time-remains-local-models"><span class="header-section-number">16.11</span> If Time Remains: Local Models</h2>
+<p>Cloud models are easier and usually better; local models keep data on your machine and let you pin an exact version — the right trade for restricted data. Tools like Ollama make them one function call away in <code>ellmer</code>, at the cost of speed and capability:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Requires Ollama running locally with a pulled model</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>chat_local <span class="ot">&lt;-</span> <span class="fu">chat_ollama</span>(<span class="at">model =</span> <span class="st">"llama3.2"</span>)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>chat_local<span class="sc">$</span><span class="fu">chat</span>(</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Suggest a color-blind-safe three-color palette for a line chart</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="st">   with a gray context layer."</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="if-time-remains-comparing-prompts-programmatically" class="level2" data-number="16.12">
+<h2 data-number="16.12" class="anchored" data-anchor-id="if-time-remains-comparing-prompts-programmatically"><span class="header-section-number">16.12</span> If Time Remains: Comparing Prompts Programmatically</h2>
+<p>Because <code>ellmer</code> is just R, prompt variations can be compared like any other specification choice — the same instinct as comparing model specifications in Chapter 9:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>prompts <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">weak   =</span> <span class="st">"Write a title for a chart about cigarette taxes."</span>,</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">strong =</span> <span class="st">"Write one assertive title (state the finding) for a line chart</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="st">            showing that states raising cigarette taxes 1985-1995 saw</span></span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="st">            faster consumption declines. Audience: policy report."</span></span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">map</span>(prompts, \(p) {</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">chat_anthropic</span>(<span class="at">model =</span> <span class="st">"claude-opus-4-8"</span>)<span class="sc">$</span><span class="fu">chat</span>(p)</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Same task, different specificity; the difference in output quality is the whole argument of the prompting section, made empirical.</p>
+</section>
+<section id="what-comes-next" class="level2" data-number="16.13">
+<h2 data-number="16.13" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">16.13</span> What Comes Next</h2>
+<p>That is the toolkit — and the discipline for using its newest, least reliable member. The final chapter is the capstone: one dataset carried from research question to the full suite of finished products — polished figure, publication table, coefficient plot, map, and a rendered page — using everything this course has built, with AI welcome to help and you verifying every step.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./15-mapping.html" class="pagination-link" aria-label="Mapping">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mapping</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./17-capstone-from-question-to-final-products.html" class="pagination-link" aria-label="Capstone: From Question to Final Products">
+        <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

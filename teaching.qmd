@@ -2,6 +2,23 @@
 title: "Teaching"
 ---
 
+## Outside Teaching
+
+### ICPSR Visualization 201 (2026)
+::: {.grid}
+::: {.g-col-12 .g-col-md-12}
+This full five-day advanced course by Boris Shor includes 17 chapters, two appendices, and roughly 480 code chunks.
+
+[Read course book (HTML)](icpsr-visualization-201-2026/)
+
+[Download course book (PDF)](icpsr-visualization-201-2026/Social-Science-Data-and-Model-Visualization-201.pdf)
+
+**Interactive figures:** The interactivity, dashboards, and mapping chapters work only in the HTML version. The PDF displays their code with the widgets omitted.
+:::
+:::
+
+---
+
 # University of Houston
 
 ## Undergraduate Courses

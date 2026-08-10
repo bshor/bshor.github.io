@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Capstone: From Question to Final Products – Social Science Data and Model Visualization 201</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./appendix-quick-reference.html" rel="next">
+<link href="./16-ai-assisted-workflows.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c3de09f10dd778e0b4268b7d9c3359d4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-dashboards-and-shiny.html">Day 5: Dashboards, Maps, AI, and the Capstone</a></li><li class="breadcrumb-item"><a href="./17-capstone-from-question-to-final-products.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Social Science Data and Model Visualization 201</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Social Science Data and Model Visualization 201</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 1: Workflow and Data</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-workflows-and-outputs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Workflows and Outputs</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-data-wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Data Wrangling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 2: The Grammar, Programming, and Design</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-building-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Building Plots Layer by Layer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-programming-for-visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Programming for Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-scales-color-and-themes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Scales, Color, and Themes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 3: Emphasis, Composition, and Models</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-annotation-and-emphasis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Annotation and Emphasis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-small-multiples-and-composition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Small Multiples and Composition</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-models-tables-and-coefficients.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Models I: Tables and Coefficient Plots</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 4: Effects, Multilevel Models, and Tables</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-effects-predictions-and-interactions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Models II: Predictions, Effects, and Interactions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-multilevel-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Models III: Multilevel Models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-publication-tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Publication Tables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-interactivity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Interactive Figures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Day 5: Dashboards, Maps, AI, and the Capstone</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-dashboards-and-shiny.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Dashboards and Shiny</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Mapping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-ai-assisted-workflows.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-capstone-from-question-to-final-products.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-quick-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Quick Function Reference</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-text-as-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Text as Data: Keyword-Assisted Topic Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link active" data-scroll-target="#learning-goals"><span class="header-section-number">17.1</span> Learning Goals</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">17.2</span> Setup</a></li>
+  <li><a href="#stage-1-question-and-data-orientation" id="toc-stage-1-question-and-data-orientation" class="nav-link" data-scroll-target="#stage-1-question-and-data-orientation"><span class="header-section-number">17.3</span> Stage 1: Question and Data Orientation</a></li>
+  <li><a href="#stage-2-exploratory-pass" id="toc-stage-2-exploratory-pass" class="nav-link" data-scroll-target="#stage-2-exploratory-pass"><span class="header-section-number">17.4</span> Stage 2: Exploratory Pass</a></li>
+  <li><a href="#stage-3-the-analytic-figure-built-in-increments" id="toc-stage-3-the-analytic-figure-built-in-increments" class="nav-link" data-scroll-target="#stage-3-the-analytic-figure-built-in-increments"><span class="header-section-number">17.5</span> Stage 3: The Analytic Figure, Built in Increments</a></li>
+  <li><a href="#stage-4-regression-table-and-model-plots" id="toc-stage-4-regression-table-and-model-plots" class="nav-link" data-scroll-target="#stage-4-regression-table-and-model-plots"><span class="header-section-number">17.6</span> Stage 4: Regression, Table, and Model Plots</a></li>
+  <li><a href="#stage-5-the-map" id="toc-stage-5-the-map" class="nav-link" data-scroll-target="#stage-5-the-map"><span class="header-section-number">17.7</span> Stage 5: The Map</a></li>
+  <li><a href="#stage-6-packaging" id="toc-stage-6-packaging" class="nav-link" data-scroll-target="#stage-6-packaging"><span class="header-section-number">17.8</span> Stage 6: Packaging</a></li>
+  <li><a href="#from-the-research-frontier-party-rolls" id="toc-from-the-research-frontier-party-rolls" class="nav-link" data-scroll-target="#from-the-research-frontier-party-rolls"><span class="header-section-number">17.9</span> From the Research Frontier: Party Rolls</a></li>
+  <li><a href="#stage-7-the-closing-checklist" id="toc-stage-7-the-closing-checklist" class="nav-link" data-scroll-target="#stage-7-the-closing-checklist"><span class="header-section-number">17.10</span> Stage 7: The Closing Checklist</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.11</span> Exercises</a></li>
+  <li><a href="#if-time-remains-an-interactive-version" id="toc-if-time-remains-an-interactive-version" class="nav-link" data-scroll-target="#if-time-remains-an-interactive-version"><span class="header-section-number">17.12</span> If Time Remains: An Interactive Version</a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">17.13</span> What Comes Next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./14-dashboards-and-shiny.html">Day 5: Dashboards, Maps, AI, and the Capstone</a></li><li class="breadcrumb-item"><a href="./17-capstone-from-question-to-final-products.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></h1>
+<p class="subtitle lead">One dataset, one question, the full product suite</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This chapter is the course’s flexible final block. If time allows, we work through it live; if the week has run long — and it usually does — it is a guided take-home, written so every step stands on its own. The Visualization 101 course had a sibling chapter that was skipped for exactly this reason, so nothing here assumes we got to it in class.</p>
+<p>The plan: one sustained analysis of the cigarette-tax panel, carried from research question to the full suite of products this course has taught — an exploratory pass, a publication-quality figure, a regression table, a coefficient plot, a prediction plot, a map, and the packaging to ship them. Each stage points back to the chapter that taught it.</p>
+<p><strong>The question</strong>: when a state sharply raises its cigarette tax, does smoking actually fall — and by more than the national trend?</p>
+<section id="learning-goals" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="learning-goals"><span class="header-section-number">17.1</span> Learning Goals</h2>
+<p>By the end of this chapter, the main goals are:</p>
+<ul>
+<li>Carry one question through orientation, exploration, and a polished analytic figure.</li>
+<li>Build a figure to publication quality in small, checkable increments.</li>
+<li>Pair the figure with a regression table, a coefficient plot, and a prediction plot that tell the same story.</li>
+<li>Put the cross-section on a map.</li>
+<li>Package the products: export, dashboard, slides, published page.</li>
+<li>See the same pipeline drive a real published research project on legislative party rolls.</li>
+<li>Leave with a checklist your own projects can be held to.</li>
+</ul>
+</section>
+<section id="setup" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="setup"><span class="header-section-number">17.2</span> Setup</h2>
+<p>One chunk loads everything and builds the merged panel: the cigarette data (Chapter 2’s workhorse) joined to a Correlates of State Policy extract with state politics and tobacco context.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)        <span class="co"># data manipulation and plotting</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(scales)           <span class="co"># axis label formatters</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(skimr)            <span class="co"># quick data summaries</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggridges)         <span class="co"># ridgeline distributions</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)          <span class="co"># non-overlapping labels</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)            <span class="co"># tidy model output</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(modelsummary)     <span class="co"># publication regression tables</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(marginaleffects)  <span class="co"># predictions from fitted models</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tinytable)        <span class="co"># publication tables from data frames</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(usmap)            <span class="co"># US choropleth maps</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)           <span class="co"># interactivity (If Time Remains)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Cigarette panel: 48 states, 1985-1995 -- packs/capita, prices, taxes, income</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>cigarettes <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Data/cigarettes/cigarette.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>rownames)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># CSPP extract: mass partisanship/ideology, smoking context, producer status</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>cspp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Data/state_policy/cspp_states.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">1985</span>, year <span class="sc">&lt;=</span> <span class="dv">1995</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(st, year,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>         democrat,      <span class="co"># % identifying as Democrats</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>         republican,    <span class="co"># % identifying as Republicans</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>         liberal,       <span class="co"># % identifying as liberal</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>         conservative,  <span class="co"># % identifying as conservative</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>         pctsmoker,     <span class="co"># % adult smokers (1990+ only)</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>         tobacco)       <span class="co"># tobacco-producer state (0/1, 1990+ only)</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># One row per state-year, politics and consumption side by side</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>cig_full <span class="ot">&lt;-</span> cigarettes <span class="sc">|&gt;</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(cspp, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"state"</span> <span class="ot">=</span> <span class="st">"st"</span>, <span class="st">"year"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>One rule inherited from the CSPP codebook, worth stating before any model: <code>democrat</code>/<code>republican</code> are near-mirror images, as are <code>liberal</code>/<code>conservative</code>. Use <strong>one</strong> from each pair on the right-hand side of a regression; both at once is collinear and uninterpretable.</p>
+</section>
+<section id="stage-1-question-and-data-orientation" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="stage-1-question-and-data-orientation"><span class="header-section-number">17.3</span> Stage 1: Question and Data Orientation</h2>
+<p>Chapter 2’s discipline: before any plot, know the shape of what you have. Confirm the join worked and the panel is what we think it is.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(cig_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 528
+Columns: 15
+$ state        &lt;chr&gt; "AL", "AR", "AZ", "CA", "CO", "CT", "DE", "FL", "GA", "IA…
+$ year         &lt;dbl&gt; 1985, 1985, 1985, 1985, 1985, 1985, 1985, 1985, 1985, 198…
+$ cpi          &lt;dbl&gt; 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, 1.076, 1…
+$ pop          &lt;dbl&gt; 3973000, 2327000, 3184000, 26444000, 3209000, 3201000, 61…
+$ packpc       &lt;dbl&gt; 116.4863, 128.5346, 104.5226, 100.3630, 112.9635, 109.278…
+$ income       &lt;dbl&gt; 46014968, 26210736, 43956936, 447102816, 49466672, 600633…
+$ tax          &lt;dbl&gt; 32.50000, 37.00000, 31.00000, 26.00000, 31.00000, 42.0000…
+$ avgprs       &lt;dbl&gt; 102.18167, 101.47500, 108.57875, 107.83734, 94.26666, 128…
+$ taxs         &lt;dbl&gt; 33.34834, 37.00000, 36.17042, 32.10400, 31.00000, 51.4833…
+$ democrat     &lt;dbl&gt; 43.17758, 42.24652, 27.25347, 36.42287, 22.99097, 28.8799…
+$ republican   &lt;dbl&gt; 26.866520, 25.463350, 39.673061, 34.901264, 36.877496, 29…
+$ liberal      &lt;dbl&gt; 21.13360, 20.33756, 19.82122, 22.77453, 20.75089, 21.6182…
+$ conservative &lt;dbl&gt; 28.44691, 28.76349, 27.60734, 24.92871, 26.56464, 23.8526…
+$ pctsmoker    &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…
+$ tobacco      &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, N…</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cig_full <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(packpc, avgprs, tax, democrat, conservative) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">skim</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data summary</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">select(cig_full, packpc, …</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of rows</td>
+<td style="text-align: left;">528</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of columns</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">_______________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column type frequency:</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">________________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: numeric</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 10%">
+<col style="width: 15%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">p0</th>
+<th style="text-align: right;">p25</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p75</th>
+<th style="text-align: right;">p100</th>
+<th style="text-align: left;">hist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">packpc</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">106.45</td>
+<td style="text-align: right;">23.12</td>
+<td style="text-align: right;">49.27</td>
+<td style="text-align: right;">91.41</td>
+<td style="text-align: right;">105.91</td>
+<td style="text-align: right;">119.59</td>
+<td style="text-align: right;">197.99</td>
+<td style="text-align: left;">▂▇▆▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">avgprs</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">150.25</td>
+<td style="text-align: right;">33.12</td>
+<td style="text-align: right;">84.97</td>
+<td style="text-align: right;">121.39</td>
+<td style="text-align: right;">150.54</td>
+<td style="text-align: right;">173.75</td>
+<td style="text-align: right;">240.85</td>
+<td style="text-align: left;">▅▇▇▅▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tax</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">40.35</td>
+<td style="text-align: right;">12.36</td>
+<td style="text-align: right;">18.00</td>
+<td style="text-align: right;">32.00</td>
+<td style="text-align: right;">39.00</td>
+<td style="text-align: right;">46.31</td>
+<td style="text-align: right;">99.00</td>
+<td style="text-align: left;">▆▇▂▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">democrat</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">33.89</td>
+<td style="text-align: right;">7.72</td>
+<td style="text-align: right;">15.68</td>
+<td style="text-align: right;">28.82</td>
+<td style="text-align: right;">32.79</td>
+<td style="text-align: right;">37.63</td>
+<td style="text-align: right;">75.95</td>
+<td style="text-align: left;">▂▇▂▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">conservative</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">33.56</td>
+<td style="text-align: right;">6.53</td>
+<td style="text-align: right;">8.88</td>
+<td style="text-align: right;">29.31</td>
+<td style="text-align: right;">33.00</td>
+<td style="text-align: right;">37.35</td>
+<td style="text-align: right;">52.12</td>
+<td style="text-align: left;">▁▁▇▅▂</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The <code>skim()</code> output already flags two things: the political variables have missing values (CSPP coverage is thinner than the cigarette panel), and <code>packpc</code> spans roughly 50 to 200 packs per capita. Panel structure, in three numbers:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cig_full <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">states     =</span> <span class="fu">n_distinct</span>(state),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">years      =</span> <span class="fu">paste</span>(<span class="fu">range</span>(year), <span class="at">collapse =</span> <span class="st">"-"</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">state_years =</span> <span class="fu">n</span>()</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["states"],"name":[1],"type":["int"],"align":["right"]},{"label":["years"],"name":[2],"type":["chr"],"align":["left"]},{"label":["state_years"],"name":[3],"type":["int"],"align":["right"]}],"data":[{"1":"48","2":"1985-1995","3":"528"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Forty-eight states, eleven years, a balanced panel. That structure — many units, repeated over time — is what makes both the gray-context figure and the fixed-effects regression below possible.</p>
+</section>
+<section id="stage-2-exploratory-pass" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="stage-2-exploratory-pass"><span class="header-section-number">17.4</span> Stage 2: Exploratory Pass</h2>
+<p>Chapter 6’s tools first: what does the outcome’s distribution look like, and how does it move?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>cig_full <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1985</span>, <span class="dv">1995</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> packpc, <span class="at">fill =</span> <span class="fu">factor</span>(year))) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="at">alpha =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"1985"</span> <span class="ot">=</span> <span class="st">"gray60"</span>, <span class="st">"1995"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>)) <span class="sc">+</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The whole distribution of state cigarette consumption shifted left"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Packs per capita"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">fill =</span> <span class="cn">NULL</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-dist-endpoints-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The endpoints show the shift; ridgelines show it happening year by year, with no cherry-picked pair:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cig_full, <span class="fu">aes</span>(<span class="at">x =</span> packpc, <span class="at">y =</span> <span class="fu">factor</span>(year))) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density_ridges</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Consumption drifted down in every year of the panel"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Packs per capita"</span>, <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-ridges-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Distributions hide trajectories, and forty-eight states is exactly the point where Chapter 8’s default answer to “too much on one plot” — facet it — stops paying for itself. Try it honestly before rejecting it:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cig_full, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> packpc)) <span class="sc">+</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> state, <span class="at">ncol =</span> <span class="dv">8</span>) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">7</span>) <span class="sc">+</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Forty-eight panels: technically a facet, practically illegible"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-facet-too-many-states-1.png" class="img-fluid figure-img" width="864"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Every state gets its own panel, and every panel is too small to carry an axis, let alone support a comparison across panels. Facets are the right tool when there are few enough groups that each panel stays legible — Chapter 8’s continent panels. Past a few dozen groups, the fix is the opposite move: drop every state into <em>one</em> panel as a thin, semi-transparent line, so the comparison happens by eye within a single frame instead of across forty-eight small ones. That is the spaghetti plot:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(cig_full, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> packpc, <span class="at">group =</span> state)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray70"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">1985</span>, <span class="dv">1995</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"48 states, 11 years: a declining tangle"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Packs per capita"</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-spaghetti-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>A tangle — but a usable one, because almost every line slopes down. Regrouping the same 48 states into 4 regions brings the group count back into facet-friendly territory, which is Chapter 8’s small multiples answering a different question: is the decline a regional story? Base R ships a lookup connecting state abbreviations to Census regions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>region_lookup <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">state  =</span> state.abb,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">region =</span> <span class="fu">as.character</span>(state.region)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>cig_full <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(region_lookup, <span class="at">by =</span> <span class="st">"state"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> packpc, <span class="at">group =</span> state)) <span class="sc">+</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray60"</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> region) <span class="sc">+</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">1985</span>, <span class="dv">1995</span>, <span class="dv">5</span>)) <span class="sc">+</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The decline is national, not regional"</span>,</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Packs per capita"</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-facet-region-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Every panel slopes down, so region is not the story. Which state should carry the analytic figure? Compute total change per state and rank it — a defensible way to pick a focal case, rather than eyeballing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>change_by_state <span class="ot">&lt;-</span> cig_full <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1985</span>, <span class="dv">1995</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(state, year, packpc) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> packpc, <span class="at">names_prefix =</span> <span class="st">"y"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">change =</span> y1995 <span class="sc">-</span> y1985) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(change)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>change_by_state <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, (<span class="fu">n</span>() <span class="sc">-</span> <span class="dv">2</span>)<span class="sc">:</span><span class="fu">n</span>())) <span class="sc">|&gt;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">caption =</span> <span class="st">"Largest and smallest changes in packs per capita, 1985-1995"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_9sltxjjtj7ie97dmuu63 = TinyTable.createTableFunctions("tinytable_9sltxjjtj7ie97dmuu63");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 } ], css_id: 'tinytable_css_gojh5rf5b1fh274792h5',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_4k8krsgywm7c511alko6',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_9sltxjjtj7ie97dmuu63.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_9sltxjjtj7ie97dmuu63 td.tinytable_css_gojh5rf5b1fh274792h5, #tinytable_9sltxjjtj7ie97dmuu63 th.tinytable_css_gojh5rf5b1fh274792h5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_9sltxjjtj7ie97dmuu63 td.tinytable_css_4k8krsgywm7c511alko6, #tinytable_9sltxjjtj7ie97dmuu63 th.tinytable_css_4k8krsgywm7c511alko6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_9sltxjjtj7ie97dmuu63" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <caption>Largest and smallest changes in packs per capita, 1985-1995</caption>
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1">state</th>
+                <th scope="col" data-row="0" data-col="2">y1985</th>
+                <th scope="col" data-row="0" data-col="3">y1995</th>
+                <th scope="col" data-row="0" data-col="4">change</th>
+              </tr>
+        </thead>
+        
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">NV</td>
+                  <td data-row="1" data-col="2">141.9558</td>
+                  <td data-row="1" data-col="3">93.52612</td>
+                  <td data-row="1" data-col="4">-48.429726</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1">MI</td>
+                  <td data-row="2" data-col="2">128.0049</td>
+                  <td data-row="2" data-col="3">81.38825</td>
+                  <td data-row="2" data-col="4">-46.616600</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">NY</td>
+                  <td data-row="3" data-col="2">116.6629</td>
+                  <td data-row="3" data-col="3">70.81732</td>
+                  <td data-row="3" data-col="4">-45.845596</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1">MD</td>
+                  <td data-row="4" data-col="2">120.9787</td>
+                  <td data-row="4" data-col="3">77.47355</td>
+                  <td data-row="4" data-col="4">-43.505157</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">CA</td>
+                  <td data-row="5" data-col="2">100.3630</td>
+                  <td data-row="5" data-col="3">56.85931</td>
+                  <td data-row="5" data-col="4">-43.503731</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1">TN</td>
+                  <td data-row="6" data-col="2">129.8346</td>
+                  <td data-row="6" data-col="3">122.32005</td>
+                  <td data-row="6" data-col="4">-7.514542</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">IN</td>
+                  <td data-row="7" data-col="2">137.6374</td>
+                  <td data-row="7" data-col="3">134.25835</td>
+                  <td data-row="7" data-col="4">-3.379028</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1">WV</td>
+                  <td data-row="8" data-col="2">112.8474</td>
+                  <td data-row="8" data-col="3">115.56883</td>
+                  <td data-row="8" data-col="4">2.721428</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>focal <span class="ot">&lt;-</span> <span class="st">"MI"</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>cig_full <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(state <span class="sc">==</span> focal) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(year, packpc, tax)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["year"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["packpc"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["tax"],"name":[3],"type":["dbl"],"align":["right"]}],"data":[{"1":"1985","2":"128.00485","3":"37.00000"},{"1":"1986","2":"126.13649","3":"37.00000"},{"1":"1987","2":"122.36369","3":"37.00000"},{"1":"1988","2":"121.70518","3":"39.00000"},{"1":"1989","2":"117.64832","3":"41.00000"},{"1":"1990","2":"114.74189","3":"41.00000"},{"1":"1991","2":"109.49416","3":"43.00000"},{"1":"1992","2":"105.92036","3":"45.00000"},{"1":"1993","2":"104.19509","3":"47.00000"},{"1":"1994","2":"110.51198","3":"57.33333"},{"1":"1995","2":"81.38825","3":"99.00000"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Michigan is our focal state, and not just because its decline is second-steepest: it has a real policy event. In 1994, Proposal A — Michigan’s school-finance overhaul — <strong>tripled</strong> the state cigarette tax from 25 to 75 cents, visible in the <code>tax</code> column jumping between 1993 and 1995. That single discontinuity is what lets a descriptive figure speak to the causal question.</p>
+</section>
+<section id="stage-3-the-analytic-figure-built-in-increments" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="stage-3-the-analytic-figure-built-in-increments"><span class="header-section-number">17.5</span> Stage 3: The Analytic Figure, Built in Increments</h2>
+<p>Publication figures are not written in one chunk; they accrete. This is Chapter 7’s workflow — layer, annotate, emphasize — done in four passes, each runnable and checkable on its own.</p>
+<p><strong>Pass 1: context plus focal.</strong> Gray tangle behind, Michigan in black on top. Two layers, two data arguments:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(cig_full, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> packpc, <span class="at">group =</span> state)) <span class="sc">+</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray82"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> <span class="fu">filter</span>(cig_full, state <span class="sc">==</span> focal),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-fig-base-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pass 2: a benchmark.</strong> Michigan against gray noise is suggestive; Michigan against the national average is a comparison. Steelblue for the average keeps the Chapter 5 palette discipline — gray for context, color for benchmarks, black for the protagonist:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>national_avg <span class="ot">&lt;-</span> cig_full <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">packpc =</span> <span class="fu">mean</span>(packpc))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> national_avg,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">group =</span> <span class="cn">NULL</span>),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">linewidth =</span> <span class="fl">1.1</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-fig-benchmark-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pass 3: annotation.</strong> Mark the event and label the lines directly — Chapter 7’s rule that a reader should never need a legend to decode three lines. <code>annotate()</code> is the right tool here rather than a geom layer, because these are one-off marks tied to specific coordinates, not mappings from data:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">1994</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray40"</span>) <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1993.8</span>, <span class="at">y =</span> <span class="dv">165</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">color =</span> <span class="st">"gray30"</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">"Proposal A triples</span><span class="sc">\n</span><span class="st">Michigan's cigarette tax"</span>) <span class="sc">+</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1995.15</span>, <span class="at">y =</span> <span class="dv">81</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.4</span>,</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>           <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">label =</span> <span class="st">"Michigan"</span>) <span class="sc">+</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1995.15</span>, <span class="at">y =</span> <span class="dv">95</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.4</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>           <span class="at">color =</span> <span class="st">"steelblue"</span>, <span class="at">label =</span> <span class="st">"48-state</span><span class="sc">\n</span><span class="st">average"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-fig-annotated-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Pass 4: house theme and assertive title.</strong> Chapter 5 taught building a house theme once and applying it everywhere; here is a compact one, then the finished figure. The title states the finding — Chapter 7’s assertive-title principle — instead of describing the axes:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>theme_capstone <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">base_size =</span> <span class="dv">12</span>) {</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> base_size) <span class="sc">+</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.title          =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.title.position =</span> <span class="st">"plot"</span>,</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.caption        =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"gray40"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid.minor    =</span> <span class="fu">element_blank</span>()</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>p_final <span class="ot">&lt;-</span> p <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">1985</span>, <span class="dv">1995</span>, <span class="dv">2</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">1985</span>, <span class="fl">1996.6</span>)) <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">label_number</span>(<span class="at">suffix =</span> <span class="st">" packs"</span>)) <span class="sc">+</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Michigan's 1994 tax hike preceded the sharpest one-year drop in the panel"</span>,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Packs per capita, 1985-1995; each gray line is one state"</span>,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>,</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: cigarette consumption panel (Stock &amp; Watson); Proposal A raised Michigan's excise tax from 25 to 75 cents in May 1994."</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_capstone</span>()</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>p_final</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-fig-final-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>One year, minus 27 percent, against a national average that fell 4. The figure now makes a claim; the models test whether the claim survives.</p>
+</section>
+<section id="stage-4-regression-table-and-model-plots" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="stage-4-regression-table-and-model-plots"><span class="header-section-number">17.6</span> Stage 4: Regression, Table, and Model Plots</h2>
+<p>Chapter 9’s move: prices and income in real terms first, then a ladder of specifications.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>demand_data <span class="ot">&lt;-</span> cig_full <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_price  =</span> avgprs <span class="sc">/</span> cpi,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_income =</span> (income <span class="sc">/</span> pop) <span class="sc">/</span> cpi</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Three models, in increasing order of skepticism. Pooled OLS compares states to each other; state fixed effects compare each state to itself over time (absorbing everything constant about a state, like being a tobacco producer); the third adds mass politics — one partisanship variable, one ideology variable, per the collinearity rule:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>m_pooled   <span class="ot">&lt;-</span> <span class="fu">lm</span>(packpc <span class="sc">~</span> real_price <span class="sc">+</span> real_income, <span class="at">data =</span> demand_data)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>m_fe       <span class="ot">&lt;-</span> <span class="fu">lm</span>(packpc <span class="sc">~</span> real_price <span class="sc">+</span> real_income <span class="sc">+</span> <span class="fu">factor</span>(state), <span class="at">data =</span> demand_data)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>m_politics <span class="ot">&lt;-</span> <span class="fu">lm</span>(packpc <span class="sc">~</span> real_price <span class="sc">+</span> real_income <span class="sc">+</span> democrat <span class="sc">+</span> conservative <span class="sc">+</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">factor</span>(state), <span class="at">data =</span> demand_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The publication table, with Chapter 9’s <code>modelsummary()</code> conventions: state dummies hidden, coefficients renamed to English, goodness-of-fit trimmed to what a reader uses:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="st">"Pooled"</span> <span class="ot">=</span> m_pooled, <span class="st">"State FE"</span> <span class="ot">=</span> m_fe, <span class="st">"FE + politics"</span> <span class="ot">=</span> m_politics),</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_omit =</span> <span class="st">"factor</span><span class="sc">\\</span><span class="st">(state</span><span class="sc">\\</span><span class="st">)"</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_map =</span> <span class="fu">c</span>(</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"real_price"</span>   <span class="ot">=</span> <span class="st">"Real price (cents)"</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"real_income"</span>  <span class="ot">=</span> <span class="st">"Real income per capita"</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"democrat"</span>     <span class="ot">=</span> <span class="st">"% Democratic identifiers"</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"conservative"</span> <span class="ot">=</span> <span class="st">"% conservative identifiers"</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(Intercept)"</span>  <span class="ot">=</span> <span class="st">"Intercept"</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"IC|Log|F|RMSE"</span>,</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Cigarette demand, 48 states, 1985-1995"</span></span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<!-- preamble start -->
+
+    <script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"></script>
+
+    <script>
+      // Create table-specific functions using external factory
+      const tableFns_d7frujc29egbqf0k84jy = TinyTable.createTableFunctions("tinytable_d7frujc29egbqf0k84jy");
+      // tinytable span after
+      window.addEventListener('load', function () {
+          var cellsToStyle = [
+            // tinytable style arrays after
+          { positions: [ { i: '13', j: 2 }, { i: '13', j: 3 }, { i: '13', j: 4 } ], css_id: 'tinytable_css_uwuk3hq0q53meavo5x14',}, 
+          { positions: [ { i: '10', j: 2 }, { i: '10', j: 3 }, { i: '10', j: 4 } ], css_id: 'tinytable_css_7hlw0nf5hd01e0u2e884',}, 
+          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '11', j: 2 }, { i: '12', j: 2 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '11', j: 3 }, { i: '12', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '11', j: 4 }, { i: '12', j: 4 } ], css_id: 'tinytable_css_eb56koekpa7a02bero1b',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_fmuiyn082brw4hqii1jn',}, 
+          { positions: [ { i: '13', j: 1 } ], css_id: 'tinytable_css_guo98uk6obuvkqnyybjy',}, 
+          { positions: [ { i: '10', j: 1 } ], css_id: 'tinytable_css_47qn5p8fp5qhpkcok9ic',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '11', j: 1 }, { i: '12', j: 1 } ], css_id: 'tinytable_css_wkzqg4gksalxz7eg1lee',}, 
+          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_y4iofuhdztbll9bnbsaz',}, 
+          ];
+
+          // Loop over the arrays to style the cells
+          cellsToStyle.forEach(function (group) {
+              group.positions.forEach(function (cell) {
+                  tableFns_d7frujc29egbqf0k84jy.styleCell(cell.i, cell.j, group.css_id);
+              });
+          });
+      });
+    </script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
+    <style>
+    /* tinytable css entries after */
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_uwuk3hq0q53meavo5x14, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_uwuk3hq0q53meavo5x14 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_7hlw0nf5hd01e0u2e884, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_7hlw0nf5hd01e0u2e884 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_eb56koekpa7a02bero1b, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_eb56koekpa7a02bero1b { text-align: center }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_fmuiyn082brw4hqii1jn, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_fmuiyn082brw4hqii1jn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_guo98uk6obuvkqnyybjy, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_guo98uk6obuvkqnyybjy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_47qn5p8fp5qhpkcok9ic, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_47qn5p8fp5qhpkcok9ic {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_wkzqg4gksalxz7eg1lee, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_wkzqg4gksalxz7eg1lee { text-align: left }
+    #tinytable_d7frujc29egbqf0k84jy td.tinytable_css_y4iofuhdztbll9bnbsaz, #tinytable_d7frujc29egbqf0k84jy th.tinytable_css_y4iofuhdztbll9bnbsaz {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    </style>
+    <div class="container">
+      <table class="tinytable" id="tinytable_d7frujc29egbqf0k84jy" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+        <caption>Cigarette demand, 48 states, 1985-1995</caption>
+        <thead>
+              <tr>
+                <th scope="col" data-row="0" data-col="1"> </th>
+                <th scope="col" data-row="0" data-col="2">Pooled</th>
+                <th scope="col" data-row="0" data-col="3">State FE</th>
+                <th scope="col" data-row="0" data-col="4">FE + politics</th>
+              </tr>
+        </thead>
+        <tfoot><tr><td colspan="4">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td></tr></tfoot>
+        <tbody>
+                <tr>
+                  <td data-row="1" data-col="1">Real price (cents)</td>
+                  <td data-row="1" data-col="2">-1.013***</td>
+                  <td data-row="1" data-col="3">-0.645***</td>
+                  <td data-row="1" data-col="4">-0.649***</td>
+                </tr>
+                <tr>
+                  <td data-row="2" data-col="1"></td>
+                  <td data-row="2" data-col="2">(0.056)</td>
+                  <td data-row="2" data-col="3">(0.028)</td>
+                  <td data-row="2" data-col="4">(0.028)</td>
+                </tr>
+                <tr>
+                  <td data-row="3" data-col="1">Real income per capita</td>
+                  <td data-row="3" data-col="2">1.674***</td>
+                  <td data-row="3" data-col="3">-4.406***</td>
+                  <td data-row="3" data-col="4">-2.984***</td>
+                </tr>
+                <tr>
+                  <td data-row="4" data-col="1"></td>
+                  <td data-row="4" data-col="2">(0.404)</td>
+                  <td data-row="4" data-col="3">(0.524)</td>
+                  <td data-row="4" data-col="4">(0.538)</td>
+                </tr>
+                <tr>
+                  <td data-row="5" data-col="1">% Democratic identifiers</td>
+                  <td data-row="5" data-col="2"></td>
+                  <td data-row="5" data-col="3"></td>
+                  <td data-row="5" data-col="4">0.426***</td>
+                </tr>
+                <tr>
+                  <td data-row="6" data-col="1"></td>
+                  <td data-row="6" data-col="2"></td>
+                  <td data-row="6" data-col="3"></td>
+                  <td data-row="6" data-col="4">(0.059)</td>
+                </tr>
+                <tr>
+                  <td data-row="7" data-col="1">% conservative identifiers</td>
+                  <td data-row="7" data-col="2"></td>
+                  <td data-row="7" data-col="3"></td>
+                  <td data-row="7" data-col="4">0.006</td>
+                </tr>
+                <tr>
+                  <td data-row="8" data-col="1"></td>
+                  <td data-row="8" data-col="2"></td>
+                  <td data-row="8" data-col="3"></td>
+                  <td data-row="8" data-col="4">(0.051)</td>
+                </tr>
+                <tr>
+                  <td data-row="9" data-col="1">Intercept</td>
+                  <td data-row="9" data-col="2">199.524***</td>
+                  <td data-row="9" data-col="3">231.884***</td>
+                  <td data-row="9" data-col="4">198.564***</td>
+                </tr>
+                <tr>
+                  <td data-row="10" data-col="1"></td>
+                  <td data-row="10" data-col="2">(6.570)</td>
+                  <td data-row="10" data-col="3">(5.254)</td>
+                  <td data-row="10" data-col="4">(6.841)</td>
+                </tr>
+                <tr>
+                  <td data-row="11" data-col="1">Num.Obs.</td>
+                  <td data-row="11" data-col="2">528</td>
+                  <td data-row="11" data-col="3">528</td>
+                  <td data-row="11" data-col="4">528</td>
+                </tr>
+                <tr>
+                  <td data-row="12" data-col="1">R2</td>
+                  <td data-row="12" data-col="2">0.397</td>
+                  <td data-row="12" data-col="3">0.946</td>
+                  <td data-row="12" data-col="4">0.951</td>
+                </tr>
+                <tr>
+                  <td data-row="13" data-col="1">R2 Adj.</td>
+                  <td data-row="13" data-col="2">0.394</td>
+                  <td data-row="13" data-col="3">0.940</td>
+                  <td data-row="13" data-col="4">0.946</td>
+                </tr>
+        </tbody>
+      </table>
+    </div>
+<!-- hack to avoid NA insertion in last line -->
+</div>
+</div>
+<p>The price coefficient is negative and survives fixed effects — within a state, when real prices rise, consumption falls. Gelman’s tables-versus-plots argument (Chapter 9) says the comparison across models is easier to <em>see</em> than to read, so the coefficient plot:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m_fe, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)       <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"State FE"</span>),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>(m_politics, <span class="at">conf.int =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">"FE + politics"</span>)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">str_detect</span>(term, <span class="st">"Intercept|state"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">term =</span> <span class="fu">recode</span>(term,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_price   =</span> <span class="st">"Real price"</span>,</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">real_income  =</span> <span class="st">"Real income"</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">democrat     =</span> <span class="st">"% Democratic"</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">conservative =</span> <span class="st">"% conservative"</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> estimate, <span class="at">y =</span> term, <span class="at">xmin =</span> conf.low, <span class="at">xmax =</span> conf.high,</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> model)) <span class="sc">+</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.4</span>)) <span class="sc">+</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"State FE"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"FE + politics"</span> <span class="ot">=</span> <span class="st">"firebrick"</span>)) <span class="sc">+</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The price effect is stable; politics adds little within states"</span>,</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Coefficient (95% CI)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">color =</span> <span class="cn">NULL</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_capstone</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-coef-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Coefficients answer “how much per unit”; readers ask “so what does consumption look like at a cheap versus expensive pack?” Chapter 10’s <code>marginaleffects</code> translates the fitted model into that language:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_predictions</span>(m_fe, <span class="at">condition =</span> <span class="st">"real_price"</span>) <span class="sc">+</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Moving from the cheapest to the priciest observed pack cuts predicted consumption by roughly a third"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Real price (1983 cents per pack)"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Predicted packs per capita"</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_capstone</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-predictions-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="stage-5-the-map" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="stage-5-the-map"><span class="header-section-number">17.7</span> Stage 5: The Map</h2>
+<p>The line figure shows <em>when</em>; Chapter 15’s choropleth shows <em>where</em>. <code>plot_usmap()</code> wants full state names, so convert the abbreviations, then use a diverging scale centered at zero — nearly everything is negative, and the one increase (West Virginia) should visibly stand apart:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>map_data <span class="ot">&lt;-</span> change_by_state <span class="sc">|&gt;</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">state =</span> state.name[<span class="fu">match</span>(state, state.abb)]) <span class="sc">|&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(state, change)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_usmap</span>(<span class="at">data =</span> map_data, <span class="at">values =</span> <span class="st">"change"</span>) <span class="sc">+</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">low =</span> <span class="st">"firebrick"</span>, <span class="at">mid =</span> <span class="st">"white"</span>, <span class="at">high =</span> <span class="st">"gray30"</span>,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">midpoint =</span> <span class="dv">0</span>, <span class="at">name =</span> <span class="st">"Change in</span><span class="sc">\n</span><span class="st">packs per capita"</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Consumption fell almost everywhere, fastest where taxes rose most"</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Change in packs per capita, 1985-1995. Alaska and Hawaii not in the panel."</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-map-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The map adds what no line chart can: the geography of the decline — steep in the Northeast and the tax-raising states, shallow in the tobacco belt.</p>
+</section>
+<section id="stage-6-packaging" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="stage-6-packaging"><span class="header-section-number">17.8</span> Stage 6: Packaging</h2>
+<p>Products leave the notebook four ways. First, exports — file-writing, so <code>eval: false</code> here; run these lines when you actually want the files:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"Output/capstone-figure.png"</span>, p_final, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">5.5</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">modelsummary</span>(</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="st">"Pooled"</span> <span class="ot">=</span> m_pooled, <span class="st">"State FE"</span> <span class="ot">=</span> m_fe, <span class="st">"FE + politics"</span> <span class="ot">=</span> m_politics),</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">coef_omit =</span> <span class="st">"factor</span><span class="sc">\\</span><span class="st">(state</span><span class="sc">\\</span><span class="st">)"</span>,</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">gof_omit =</span> <span class="st">"IC|Log|F|RMSE"</span>,</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">stars =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">output =</span> <span class="st">"Output/capstone-table.docx"</span>   <span class="co"># or .tex for LaTeX manuscripts</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Second, <strong>a dashboard</strong>: everything on this page — figure, table, map — drops into the Quarto dashboard skeleton from Chapter 14 with a <code>format: dashboard</code> YAML header and <code>##</code>-level rows. <code>Demos/dashboard-demo/dashboard-demo-quarto.qmd</code> is the working template; swapping its chunks for this chapter’s is a fifteen-minute job.</p>
+<p>Third, <strong>slides</strong>: the same chunks render as revealjs slides using <code>Demos/presentation-demo.qmd</code> as the template — one finding per slide, assertive titles doing the work of bullet points (Chapter 1’s output-formats tour covered the mechanics).</p>
+<p>Fourth, <strong>a published page</strong>: render this chapter to a self-contained HTML file and publish it exactly as Chapter 1 demonstrated with the <code>Demos/languages</code> project — Posit Connect Cloud from the Render pane’s Publish button, or <code>quarto publish</code> from the terminal. A URL that renders is the final product of a reproducible pipeline.</p>
+</section>
+<section id="from-the-research-frontier-party-rolls" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="from-the-research-frontier-party-rolls"><span class="header-section-number">17.9</span> From the Research Frontier: Party Rolls</h2>
+<p>The cigarette pipeline above is a teaching case built to exercise every stage. This section shows the same machinery driving a genuinely published research project. Shor and Kistner (2023), <em>Comparing Leviathans: Agenda Influence in State Legislatures, 2011 to 2023</em>, assembles roll-call votes from all fifty state legislatures to ask when a chamber’s majority party loses control of the floor — a <em>majority roll</em>, where a bill the majority opposes passes anyway. That project runs the exact arc this course teaches: raw 50-state roll-call data becomes a handful of descriptive figures, the figures become conference slides, and the slides become a manuscript. The three figures rebuilt below are the paper’s own descriptive workhorses, redrawn with this course’s conventions. We work from a 5,000-vote teaching sample of the full dataset (which spans millions of floor votes), so the exact rates differ slightly from the published numbers, but every pattern the paper reports survives the sampling.</p>
+<p>The sample carries one row per floor vote: the state, the year, the sponsoring party (<code>D</code>, <code>R</code>, or <code>B</code> for bipartisan), the chamber’s majority party, and whether that majority was rolled on the vote.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 5,000-vote teaching sample from Shor &amp; Kistner's 50-state roll-call data</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>rolls <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"Data/partyrolls/rollcalls_5k.csv"</span>, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="co"># One party palette, reused across all three figures below</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>party_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">D =</span> <span class="st">"steelblue"</span>, <span class="at">R =</span> <span class="st">"firebrick"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(rolls)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Rows: 5,000
+Columns: 5
+$ st            &lt;chr&gt; "TN", "AR", "MN", "CA", "OK", "IN", "PA", "CA", "LA", "P…
+$ year          &lt;dbl&gt; 2017, 2021, 2011, 2017, 2017, 2017, 2011, 2018, 2017, 20…
+$ sponsor.party &lt;chr&gt; "R", "B", "B", "D", "R", "B", "B", "D", "D", "B", "D", "…
+$ majparty      &lt;chr&gt; "R", "R", "R", "D", "R", "R", "R", "D", "R", "R", "D", "…
+$ majparty.roll &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…</code></pre>
+</div>
+</div>
+<p>The paper’s headline finding is a partisan asymmetry, and it is one number. Averaging the roll indicator by the chamber’s majority party is the whole result:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>rolls <span class="sc">|&gt;</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(majparty) <span class="sc">|&gt;</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">roll_rate =</span> <span class="fu">mean</span>(majparty.roll, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">votes =</span> <span class="fu">n</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["majparty"],"name":[1],"type":["chr"],"align":["left"]},{"label":["roll_rate"],"name":[2],"type":["dbl"],"align":["right"]},{"label":["votes"],"name":[3],"type":["int"],"align":["right"]}],"data":[{"1":"D","2":"0.004511278","3":"1995"},{"1":"R","2":"0.013643927","3":"3005"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>Republican majorities are rolled roughly three times as often as Democratic ones (the full data put it closer to four). Everything that follows is an effort to see whether that gap is an aggregate artifact or a real, repeated pattern.</p>
+<p><strong>Figure 1: the gap over time.</strong> The first descriptive move is the panel-data instinct from Stage 2 — does the asymmetry hold year by year, or is it one odd session? A line per majority party, <code>scales::label_percent()</code> on the axis, the assertive title stating the finding:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>rolls <span class="sc">|&gt;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(year, majparty) <span class="sc">|&gt;</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">roll_rate =</span> <span class="fu">mean</span>(majparty.roll, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> roll_rate, <span class="at">color =</span> majparty)) <span class="sc">+</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">1.6</span>) <span class="sc">+</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> party_cols, <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">D =</span> <span class="st">"Democratic"</span>, <span class="at">R =</span> <span class="st">"Republican"</span>)) <span class="sc">+</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">2010</span>, <span class="dv">2022</span>, <span class="dv">4</span>)) <span class="sc">+</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Republican majorities are rolled more often, in nearly every year"</span>,</span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Majority roll rate"</span>, <span class="at">color =</span> <span class="st">"Chamber majority"</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_capstone</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-partyrolls-trend-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In the paper, this figure does the work of establishing that the asymmetry is not a fluke of one election cycle: the two lines rarely cross, and the Republican line sits above the Democratic one across the whole panel. That temporal stability is what licenses treating the gap as a fact to be explained rather than noise.</p>
+<p><strong>Figure 2: the gap across states.</strong> A time trend could still be driven by a few large states. The paper’s answer is a state-level bar chart — the same reorder-and-<code>coord_flip</code> ranking idea used in the change table above, here on roll rates. We keep only state-majority cells with at least twenty sampled votes so the bars mean something:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>rolls <span class="sc">|&gt;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(st, majparty) <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">roll_rate =</span> <span class="fu">mean</span>(majparty.roll, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">votes =</span> <span class="fu">n</span>(), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(votes <span class="sc">&gt;=</span> <span class="dv">20</span>) <span class="sc">|&gt;</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">st =</span> <span class="fu">reorder</span>(st, roll_rate)) <span class="sc">|&gt;</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> roll_rate, <span class="at">y =</span> st, <span class="at">fill =</span> majparty)) <span class="sc">+</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.7</span>)) <span class="sc">+</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> party_cols, <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">D =</span> <span class="st">"Democratic"</span>, <span class="at">R =</span> <span class="st">"Republican"</span>)) <span class="sc">+</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> <span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"The roll gap is a cross-state regularity, not a few outliers"</span>,</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Majority roll rate"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">fill =</span> <span class="st">"Chamber majority"</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_capstone</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-partyrolls-state-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In the manuscript, this figure rules out the “a handful of states drive everything” objection: the red bars reach further right than the blue ones up and down the ranking, including within states that spent time under each party. Aggregate and disaggregated views agree, which is exactly the robustness a referee asks for.</p>
+<p><strong>Figure 3: which bills do the rolling.</strong> The last descriptive figure turns from <em>who</em> is rolled to <em>what</em> rolls them. Breaking the roll rate out by the sponsoring party of the bill tests the mechanism — a majority should be most vulnerable to bills written by the other side:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>rolls <span class="sc">|&gt;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(majparty, sponsor.party) <span class="sc">|&gt;</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">roll_rate =</span> <span class="fu">mean</span>(majparty.roll, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">sponsor.party =</span> <span class="fu">recode</span>(sponsor.party,</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">D =</span> <span class="st">"Democratic"</span>, <span class="at">R =</span> <span class="st">"Republican"</span>, <span class="at">B =</span> <span class="st">"Bipartisan"</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">|&gt;</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> sponsor.party, <span class="at">y =</span> roll_rate, <span class="at">fill =</span> majparty)) <span class="sc">+</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.7</span>)) <span class="sc">+</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> party_cols, <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">D =</span> <span class="st">"Democratic"</span>, <span class="at">R =</span> <span class="st">"Republican"</span>)) <span class="sc">+</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> <span class="fu">label_percent</span>(<span class="at">accuracy =</span> <span class="fl">0.1</span>)) <span class="sc">+</span></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Majorities are rolled by the other party's bills"</span>,</span>
+<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Bill sponsor"</span>, <span class="at">y =</span> <span class="st">"Majority roll rate"</span>, <span class="at">fill =</span> <span class="st">"Chamber majority"</span></span>
+<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_capstone</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-capstone-from-question-to-final-products_files/figure-html/ch17-partyrolls-sponsor-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This figure grounds the abstract “roll rate” in a concrete story: Republican majorities are rolled most often on Democratic-sponsored bills, Democratic majorities on Republican-sponsored ones. In the paper it motivates the move from description to modeling — the spatial regressions that ask how far a bill’s sponsors sit from the majority’s median.</p>
+<p>Nothing in this section used a technique from outside this book. The layered <code>geom_line</code>/<code>geom_col</code> grammar is Chapter 3; the manual party palette and the reused <code>theme_capstone()</code> are Chapter 5; the assertive titles are Chapter 7; the <code>label_percent()</code> axis formatters are Chapter 5’s scales work; and the “one question carried through orientation, a headline number, and three mutually reinforcing views” structure is the whole arc of this chapter. A published research pipeline is not a different toolkit — it is this toolkit, pointed at data you care about.</p>
+</section>
+<section id="stage-7-the-closing-checklist" class="level2" data-number="17.10">
+<h2 data-number="17.10" class="anchored" data-anchor-id="stage-7-the-closing-checklist"><span class="header-section-number">17.10</span> Stage 7: The Closing Checklist</h2>
+<p>Before calling any project — this one or your own — done, check:</p>
+<ul>
+<li><strong>It renders from a clean session.</strong> Restart R, run all chunks, no errors. Hidden state in your environment is the most common reproducibility failure.</li>
+<li><strong>The data ships with the project.</strong> Relative paths into <code>Data/</code>, no <code>setwd()</code>, no files that live only on your desktop.</li>
+<li><strong>Packages are recorded.</strong> An <code>install_packages.R</code> (or <code>renv</code> lockfile) that a stranger can run.</li>
+<li><strong>Figures and tables carry their own weight.</strong> Assertive titles, labeled units, named sources.</li>
+<li><strong>AI-assisted code has been verified.</strong> Read, run, and tested like code from any collaborator — Chapter 16’s loop, every time.</li>
+</ul>
+<p>A quick mechanical pass at the first three items, in the spirit of Chapter 16’s verify-it-yourself chunks:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">data_present     =</span> <span class="fu">all</span>(<span class="fu">file.exists</span>(<span class="st">"Data/cigarettes/cigarette.csv"</span>,</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>                                     <span class="st">"Data/state_policy/cspp_states.csv"</span>)),</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">packages_present =</span> <span class="fu">all</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="st">"modelsummary"</span>, <span class="st">"marginaleffects"</span>, <span class="st">"usmap"</span>),</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>                                requireNamespace, <span class="at">quietly =</span> <span class="cn">TRUE</span>)),</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">outputs_labeled  =</span> <span class="sc">!</span><span class="fu">is.null</span>(p_final<span class="sc">$</span>labels<span class="sc">$</span>title)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    data_present packages_present  outputs_labeled 
+            TRUE             TRUE             TRUE </code></pre>
+</div>
+</div>
+</section>
+<section id="exercises" class="level2" data-number="17.11">
+<h2 data-number="17.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.11</span> Exercises</h2>
+<p>These are open variants of the capstone — pick one and carry it as far as Stage 6.</p>
+<ol type="1">
+<li><strong>Different predictor.</strong> Rerun the model ladder replacing <code>democrat</code> and <code>conservative</code> with <code>republican</code> and <code>liberal</code> (respecting the one-per-pair rule), or add <code>pctsmoker</code> for the 1990+ subsample. Rebuild the coefficient plot. Does the price effect move?</li>
+<li><strong>Different year.</strong> Rebuild <code>change_by_state</code> and the map for 1985-1990 instead of 1985-1995 — before Proposal A and most of the big hikes. Which states already stand out, and what does that imply about attributing the fall to taxes?</li>
+<li><strong>Different state subset.</strong> Restrict the analytic figure and the models to tobacco-producing states (<code>tobacco == 1</code>; think Kentucky, North Carolina, Virginia) with California — Proposition 99’s 1989 tax increase — as the focal state instead of Michigan. Does the producer subsample show the same price sensitivity?</li>
+</ol>
+</section>
+<section id="if-time-remains-an-interactive-version" class="level2" data-number="17.12">
+<h2 data-number="17.12" class="anchored" data-anchor-id="if-time-remains-an-interactive-version"><span class="header-section-number">17.12</span> If Time Remains: An Interactive Version</h2>
+<p>Chapter 13’s five-minute upgrade: the final figure with designed hover text, for the web version of the report. The static figure remains the one that goes in the paper.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>p_hover <span class="ot">&lt;-</span> cig_full <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">hover =</span> <span class="fu">str_glue</span>(<span class="st">"{state}, {year}: {round(packpc)} packs"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> packpc, <span class="at">group =</span> state, <span class="at">text =</span> hover)) <span class="sc">+</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"gray80"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">data =</span> cig_full <span class="sc">|&gt;</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>              <span class="fu">filter</span>(state <span class="sc">==</span> focal) <span class="sc">|&gt;</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>              <span class="fu">mutate</span>(<span class="at">hover =</span> <span class="fu">str_glue</span>(<span class="st">"{state}, {year}: {round(packpc)} packs"</span>)),</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Hover any line to identify the state"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Packs per capita"</span>) <span class="sc">+</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(p_hover, <span class="at">tooltip =</span> <span class="st">"text"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-12d0387b525772418a7d" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-12d0387b525772418a7d">{"x":{"data":[{"x":[1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,null,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995],"y":[116.486282348633,117.159317016602,115.83665466308599,115.25844573974599,109.20595550537099,111.744873046875,107.01474761962901,106.90293121337901,104.957794189453,103.426322937012,101.08543395996099,null,128.534591674805,127.658660888672,125.309432983398,125.522834777832,122.80477142334,117.017784118652,116.25424957275401,124.096839904785,110.73781585693401,101.629341125488,111.04296875,null,104.52261352539099,103.29404449462901,100.34903717041,99.462669372558594,94.919937133789105,85.81005859375,80.7464599609375,76.357528686523395,75.249351501464801,72.862098693847699,71.954170227050795,null,100.363037109375,96.366119384765597,92.466072082519503,88.383453369140597,80.515434265136705,74.200057983398395,68.530685424804702,66.381828308105497,61.751926422119098,57.866001129150398,56.859306335449197,null,112.963539123535,109.234092712402,102.69855499267599,97.027275085449205,91.300369262695298,89.138107299804702,88.906913757324205,84.740005493164105,82.648017883300795,82.131195068359403,82.582923889160199,null,109.278350830078,106.76178741455099,106.61946105957,103.85085296630901,100.03045654296901,90.816329956054702,87.02685546875,84.244354248046903,79.790359497070298,77.623359680175795,79.472190856933594,null,143.85113525390599,140.76432800293,137.51962280273401,135.956787109375,130.85105895996099,124.35301208496099,117.41452789306599,116.92974853515599,119.089317321777,121.67991638183599,124.466598510742,null,122.181121826172,120.61873626709,119.226600646973,118.06142425537099,112.604843139648,105.742919921875,97.625968933105497,93.900115966796903,93.279708862304702,90.468292236328097,93.074554443359403,null,127.234619140625,126.573539733887,124.78659820556599,123.682121276855,117.62595367431599,112.640670776367,109.07258605957,106.398811340332,104.350219726563,102.669639587402,97.474624633789105,null,113.74558258056599,107.77220916748,107.55330657959,103.539184570312,97.004692077636705,97.669982910156307,96.337562561035199,93.910659790039105,90.834159851074205,91.679504394531307,92.401596069335895,null,103.018112182617,98.282829284667997,99.289337158203097,88.640975952148395,80.885314941406307,91.314994812011705,82.971176147460895,80.450820922851605,79.36767578125,83.842742919921903,74.849784851074205,null,123.20848083496099,119.58029937744099,111.93716430664099,110.09479522705099,106.97633361816401,95.999122619628906,95.336570739746094,93.277328491210895,92.393104553222699,83.600273132324205,83.265075683593807,null,137.63737487793,138.881759643555,136.773849487305,135.86381530761699,134.28674316406301,129.37667846679699,126.36418914794901,126.15406036377,123.55389404296901,124.86019897460901,134.25834655761699,null,116.68039703369099,110.028778076172,106.25511169433599,104.630378723145,97.937728881835895,95.457580566406307,91.615570068359403,88.755455017089801,87.886466979980497,86.955909729003906,88.753440856933594,null,186.03518676757801,181.80584716796901,175.95005798339801,172.50747680664099,176.094650268555,186.48187255859401,169.13945007324199,164.49444580078099,162.98866271972699,164.80892944335901,172.64778137207,null,127.557266235352,123.25845336914099,121.565017700195,116.81044769287099,108.8408203125,107.43796539306599,106.344100952148,106.887413024902,104.276817321777,103.61082458496099,105.176132202148,null,115.677597045898,114.246994018555,112.09568786621099,109.898002624512,102.493354797363,97.546562194824205,94.821304321289105,91.199195861816406,84.546630859375,77.229782104492202,76.620643615722699,null,120.978706359863,119.229049682617,115.878219604492,112.66366577148401,107.59466552734401,99.970169067382798,97.3399658203125,90.606002807617202,80.971099853515597,79.692527770996094,77.473548889160199,null,128.116943359375,118.37606811523401,123.96624755859401,123.754150390625,120.901641845703,114.919563293457,116.31492614746099,114.991081237793,108.458992004395,102.368370056152,102.469779968262,null,128.00485229492199,126.13648986816401,122.363693237305,121.70517730712901,117.648323059082,114.741889953613,109.49415588378901,105.920356750488,104.19509124755901,110.51197814941401,81.388252258300795,null,112.90322875976599,104.469802856445,108.498580932617,94.0423583984375,92.093132019042997,89.463111877441406,85.873764038085895,82.679138183593807,79.593803405761705,81.361740112304702,82.945297241210895,null,130.37393188476599,129.10031127929699,129.68162536621099,129.71270751953099,125.45132446289099,120.962783813477,119.54779052734401,121.18560791015599,119.440437316895,117.24594879150401,122.45027923584,null,117.04018402099599,114.03237915039099,112.51448059082,113.01821136474599,112.19891357421901,105.37644958496099,104.89227294921901,102.521156311035,103.01361083984401,103.136909484863,105.58245086669901,null,104.25790405273401,99.385749816894503,95.279502868652301,90.625,88.375,86.894119262695298,81.699645996093807,83.897102355957003,81.559661865234403,82.580535888671903,87.159568786621094,null,155.283767700195,152.75230407714801,148.10304260253901,145.57235717773401,139.05560302734401,131.60607910156301,130.40640258789099,126.15909576416,124.92421722412099,108.15811920166,121.53806304931599,null,105.465286254883,102.089553833008,97.730712890625,92.366409301757798,89.318885803222699,82.998100280761705,85.304458618164105,74.438133239746094,82.858749389648395,80.342376708984403,79.806968688964801,null,107.381706237793,105.206352233887,104.913848876953,95.547073364257798,95.873016357421903,91.543807983398395,91.714569091796903,89.303207397460895,89.197708129882798,84.055328369140597,87.270706176757798,null,197.99398803710901,190.63414001464801,185.19923400878901,176.63896179199199,170.49774169921901,154.42994689941401,147.32781982421901,145.58317565918,149.52891540527301,155.15588378906301,156.33674621582,null,116.521278381348,114.57431793212901,110.79249572753901,108.01244354248,103.48175048828099,98.476791381835895,86.533493041992202,85.950401306152301,81.791603088378906,80.492034912109403,80.371368408203097,null,88.742179870605497,87.286399841308594,82.082489013671903,79.476860046386705,76.130317687988295,71.582099914550795,69.354896545410199,69.334175109863295,65.575309753417997,64.415489196777301,64.668869018554702,null,141.95584106445301,135.16819763183599,135.7421875,135.53488159179699,129.72735595703099,120.545303344727,111.74697113037099,102.803497314453,97.377403259277301,93.999679565429702,93.526115417480497,null,116.66291809082,113.562461853027,109.434280395508,106.347526550293,100.32252502441401,93.868438720703097,86.596817016601605,82.352470397949205,77.917884826660199,71.648666381835895,70.817321777343693,null,127.598739624023,126.59336090087901,125.450653076172,122.787033081055,119.30926513671901,115.84597015380901,112.49639892578099,110.85968017578099,106.843620300293,106.67374420166,111.38010406494099,null,127.139366149902,121.303413391113,118.24976348877,109.34343719482401,102.63491821289099,93.196762084960895,87.131698608398395,84.608390808105497,83.962326049804702,101.96791839599599,108.68010711669901,null,119.45379638671901,112.071533203125,109.21881103515599,108.05980682373,105.195266723633,98.791450500488295,98.158622741699205,97.782936096191406,93.096366882324205,91.087486267089801,92.155746459960895,null,117.70302581787099,114.68093109130901,112.48728942871099,108.711067199707,108.730819702148,102.54208374023401,102.20075225830099,95.652893066406307,93.868568420410199,94.780632019042997,95.643089294433594,null,132.78178405761699,135.38461303710901,121.81818389892599,137.01103210449199,120.079917907715,100.632164001465,104.08470153808599,100.94235992431599,95.104286193847699,93.616744995117202,92.599800109863295,null,127.209442138672,126.74244689941401,127.151733398438,126.04746246337901,124.32745361328099,118.97467803955099,120.21452331543,110.48232269287099,111.62449645996099,109.069900512695,108.08274841308599,null,106.590255737305,98.850578308105497,98.994255065917997,94.985679626464801,90.530845642089801,91.578903198242202,91.240226745605497,91.435287475585895,89.074050903320298,91.973037719726605,97.219230651855497,null,129.83459472656199,129.33108520507801,130.81103515625,127.24446105957,127.11166381835901,123.21530914306599,119.630813598633,118.388534545898,116.50390625,114.138710021973,122.32005310058599,null,115.10292816162099,111.44720458984401,104.313041687012,97.792304992675795,95.079429626464801,85.011688232421903,78.656723022460895,75.0631103515625,77.602836608886705,74.914169311523395,73.079307556152301,null,68.046257019042997,64.762474060058594,68.533966064453097,55.7396430969238,57.444313049316399,53.0143013000488,52.484817504882798,52.539173126220703,52.079086303710902,51.128345489502003,49.2721977233887,null,134.00979614257801,133.31039428710901,129.66458129882801,127.47599029541,121.013069152832,115.747482299805,108.754928588867,106.19874572753901,102.12233734130901,103.154899597168,105.38687133789099,null,145.28302001953099,131.46067810058599,127.777778625488,128.72727966308599,120.43010711669901,122.58071136474599,120.957572937012,126.114906311035,116.027069091797,118.846084594727,122.334754943848,null,96.228126525878906,93.285423278808594,88.969779968261705,86.468437194824205,83.965446472167997,78.742568969726605,77.352027893066406,77.797073364257798,74.604057312011705,68.192520141601605,65.530921936035199,null,107.876998901367,105.88729858398401,106.84243774414099,102.882026672363,100.59707641601599,94.4869384765625,94.716491699218807,94.492385864257798,88.639328002929702,91.610176086425795,92.466346740722699,null,112.84740447998,115.24163818359401,113.832077026367,115.40983581543,110.45932769775401,111.465614318848,110.164985656738,96.595771789550795,111.993370056152,102.227668762207,115.56883239746099,null,129.39999389648401,127.82257843017599,119.496856689453,123.010749816895,119.213973999023,104.76377105712901,106.82943725585901,107.445449829102,103.83065032959,105.89875030517599,112.23813629150401],"text":["AL, 1985: 116 packs","AL, 1986: 117 packs","AL, 1987: 116 packs","AL, 1988: 115 packs","AL, 1989: 109 packs","AL, 1990: 112 packs","AL, 1991: 107 packs","AL, 1992: 107 packs","AL, 1993: 105 packs","AL, 1994: 103 packs","AL, 1995: 101 packs",null,"AR, 1985: 129 packs","AR, 1986: 128 packs","AR, 1987: 125 packs","AR, 1988: 126 packs","AR, 1989: 123 packs","AR, 1990: 117 packs","AR, 1991: 116 packs","AR, 1992: 124 packs","AR, 1993: 111 packs","AR, 1994: 102 packs","AR, 1995: 111 packs",null,"AZ, 1985: 105 packs","AZ, 1986: 103 packs","AZ, 1987: 100 packs","AZ, 1988: 99 packs","AZ, 1989: 95 packs","AZ, 1990: 86 packs","AZ, 1991: 81 packs","AZ, 1992: 76 packs","AZ, 1993: 75 packs","AZ, 1994: 73 packs","AZ, 1995: 72 packs",null,"CA, 1985: 100 packs","CA, 1986: 96 packs","CA, 1987: 92 packs","CA, 1988: 88 packs","CA, 1989: 81 packs","CA, 1990: 74 packs","CA, 1991: 69 packs","CA, 1992: 66 packs","CA, 1993: 62 packs","CA, 1994: 58 packs","CA, 1995: 57 packs",null,"CO, 1985: 113 packs","CO, 1986: 109 packs","CO, 1987: 103 packs","CO, 1988: 97 packs","CO, 1989: 91 packs","CO, 1990: 89 packs","CO, 1991: 89 packs","CO, 1992: 85 packs","CO, 1993: 83 packs","CO, 1994: 82 packs","CO, 1995: 83 packs",null,"CT, 1985: 109 packs","CT, 1986: 107 packs","CT, 1987: 107 packs","CT, 1988: 104 packs","CT, 1989: 100 packs","CT, 1990: 91 packs","CT, 1991: 87 packs","CT, 1992: 84 packs","CT, 1993: 80 packs","CT, 1994: 78 packs","CT, 1995: 79 packs",null,"DE, 1985: 144 packs","DE, 1986: 141 packs","DE, 1987: 138 packs","DE, 1988: 136 packs","DE, 1989: 131 packs","DE, 1990: 124 packs","DE, 1991: 117 packs","DE, 1992: 117 packs","DE, 1993: 119 packs","DE, 1994: 122 packs","DE, 1995: 124 packs",null,"FL, 1985: 122 packs","FL, 1986: 121 packs","FL, 1987: 119 packs","FL, 1988: 118 packs","FL, 1989: 113 packs","FL, 1990: 106 packs","FL, 1991: 98 packs","FL, 1992: 94 packs","FL, 1993: 93 packs","FL, 1994: 90 packs","FL, 1995: 93 packs",null,"GA, 1985: 127 packs","GA, 1986: 127 packs","GA, 1987: 125 packs","GA, 1988: 124 packs","GA, 1989: 118 packs","GA, 1990: 113 packs","GA, 1991: 109 packs","GA, 1992: 106 packs","GA, 1993: 104 packs","GA, 1994: 103 packs","GA, 1995: 97 packs",null,"IA, 1985: 114 packs","IA, 1986: 108 packs","IA, 1987: 108 packs","IA, 1988: 104 packs","IA, 1989: 97 packs","IA, 1990: 98 packs","IA, 1991: 96 packs","IA, 1992: 94 packs","IA, 1993: 91 packs","IA, 1994: 92 packs","IA, 1995: 92 packs",null,"ID, 1985: 103 packs","ID, 1986: 98 packs","ID, 1987: 99 packs","ID, 1988: 89 packs","ID, 1989: 81 packs","ID, 1990: 91 packs","ID, 1991: 83 packs","ID, 1992: 80 packs","ID, 1993: 79 packs","ID, 1994: 84 packs","ID, 1995: 75 packs",null,"IL, 1985: 123 packs","IL, 1986: 120 packs","IL, 1987: 112 packs","IL, 1988: 110 packs","IL, 1989: 107 packs","IL, 1990: 96 packs","IL, 1991: 95 packs","IL, 1992: 93 packs","IL, 1993: 92 packs","IL, 1994: 84 packs","IL, 1995: 83 packs",null,"IN, 1985: 138 packs","IN, 1986: 139 packs","IN, 1987: 137 packs","IN, 1988: 136 packs","IN, 1989: 134 packs","IN, 1990: 129 packs","IN, 1991: 126 packs","IN, 1992: 126 packs","IN, 1993: 124 packs","IN, 1994: 125 packs","IN, 1995: 134 packs",null,"KS, 1985: 117 packs","KS, 1986: 110 packs","KS, 1987: 106 packs","KS, 1988: 105 packs","KS, 1989: 98 packs","KS, 1990: 95 packs","KS, 1991: 92 packs","KS, 1992: 89 packs","KS, 1993: 88 packs","KS, 1994: 87 packs","KS, 1995: 89 packs",null,"KY, 1985: 186 packs","KY, 1986: 182 packs","KY, 1987: 176 packs","KY, 1988: 173 packs","KY, 1989: 176 packs","KY, 1990: 186 packs","KY, 1991: 169 packs","KY, 1992: 164 packs","KY, 1993: 163 packs","KY, 1994: 165 packs","KY, 1995: 173 packs",null,"LA, 1985: 128 packs","LA, 1986: 123 packs","LA, 1987: 122 packs","LA, 1988: 117 packs","LA, 1989: 109 packs","LA, 1990: 107 packs","LA, 1991: 106 packs","LA, 1992: 107 packs","LA, 1993: 104 packs","LA, 1994: 104 packs","LA, 1995: 105 packs",null,"MA, 1985: 116 packs","MA, 1986: 114 packs","MA, 1987: 112 packs","MA, 1988: 110 packs","MA, 1989: 102 packs","MA, 1990: 98 packs","MA, 1991: 95 packs","MA, 1992: 91 packs","MA, 1993: 85 packs","MA, 1994: 77 packs","MA, 1995: 77 packs",null,"MD, 1985: 121 packs","MD, 1986: 119 packs","MD, 1987: 116 packs","MD, 1988: 113 packs","MD, 1989: 108 packs","MD, 1990: 100 packs","MD, 1991: 97 packs","MD, 1992: 91 packs","MD, 1993: 81 packs","MD, 1994: 80 packs","MD, 1995: 77 packs",null,"ME, 1985: 128 packs","ME, 1986: 118 packs","ME, 1987: 124 packs","ME, 1988: 124 packs","ME, 1989: 121 packs","ME, 1990: 115 packs","ME, 1991: 116 packs","ME, 1992: 115 packs","ME, 1993: 108 packs","ME, 1994: 102 packs","ME, 1995: 102 packs",null,"MI, 1985: 128 packs","MI, 1986: 126 packs","MI, 1987: 122 packs","MI, 1988: 122 packs","MI, 1989: 118 packs","MI, 1990: 115 packs","MI, 1991: 109 packs","MI, 1992: 106 packs","MI, 1993: 104 packs","MI, 1994: 111 packs","MI, 1995: 81 packs",null,"MN, 1985: 113 packs","MN, 1986: 104 packs","MN, 1987: 108 packs","MN, 1988: 94 packs","MN, 1989: 92 packs","MN, 1990: 89 packs","MN, 1991: 86 packs","MN, 1992: 83 packs","MN, 1993: 80 packs","MN, 1994: 81 packs","MN, 1995: 83 packs",null,"MO, 1985: 130 packs","MO, 1986: 129 packs","MO, 1987: 130 packs","MO, 1988: 130 packs","MO, 1989: 125 packs","MO, 1990: 121 packs","MO, 1991: 120 packs","MO, 1992: 121 packs","MO, 1993: 119 packs","MO, 1994: 117 packs","MO, 1995: 122 packs",null,"MS, 1985: 117 packs","MS, 1986: 114 packs","MS, 1987: 113 packs","MS, 1988: 113 packs","MS, 1989: 112 packs","MS, 1990: 105 packs","MS, 1991: 105 packs","MS, 1992: 103 packs","MS, 1993: 103 packs","MS, 1994: 103 packs","MS, 1995: 106 packs",null,"MT, 1985: 104 packs","MT, 1986: 99 packs","MT, 1987: 95 packs","MT, 1988: 91 packs","MT, 1989: 88 packs","MT, 1990: 87 packs","MT, 1991: 82 packs","MT, 1992: 84 packs","MT, 1993: 82 packs","MT, 1994: 83 packs","MT, 1995: 87 packs",null,"NC, 1985: 155 packs","NC, 1986: 153 packs","NC, 1987: 148 packs","NC, 1988: 146 packs","NC, 1989: 139 packs","NC, 1990: 132 packs","NC, 1991: 130 packs","NC, 1992: 126 packs","NC, 1993: 125 packs","NC, 1994: 108 packs","NC, 1995: 122 packs",null,"ND, 1985: 105 packs","ND, 1986: 102 packs","ND, 1987: 98 packs","ND, 1988: 92 packs","ND, 1989: 89 packs","ND, 1990: 83 packs","ND, 1991: 85 packs","ND, 1992: 74 packs","ND, 1993: 83 packs","ND, 1994: 80 packs","ND, 1995: 80 packs",null,"NE, 1985: 107 packs","NE, 1986: 105 packs","NE, 1987: 105 packs","NE, 1988: 96 packs","NE, 1989: 96 packs","NE, 1990: 92 packs","NE, 1991: 92 packs","NE, 1992: 89 packs","NE, 1993: 89 packs","NE, 1994: 84 packs","NE, 1995: 87 packs",null,"NH, 1985: 198 packs","NH, 1986: 191 packs","NH, 1987: 185 packs","NH, 1988: 177 packs","NH, 1989: 170 packs","NH, 1990: 154 packs","NH, 1991: 147 packs","NH, 1992: 146 packs","NH, 1993: 150 packs","NH, 1994: 155 packs","NH, 1995: 156 packs",null,"NJ, 1985: 117 packs","NJ, 1986: 115 packs","NJ, 1987: 111 packs","NJ, 1988: 108 packs","NJ, 1989: 103 packs","NJ, 1990: 98 packs","NJ, 1991: 87 packs","NJ, 1992: 86 packs","NJ, 1993: 82 packs","NJ, 1994: 80 packs","NJ, 1995: 80 packs",null,"NM, 1985: 89 packs","NM, 1986: 87 packs","NM, 1987: 82 packs","NM, 1988: 79 packs","NM, 1989: 76 packs","NM, 1990: 72 packs","NM, 1991: 69 packs","NM, 1992: 69 packs","NM, 1993: 66 packs","NM, 1994: 64 packs","NM, 1995: 65 packs",null,"NV, 1985: 142 packs","NV, 1986: 135 packs","NV, 1987: 136 packs","NV, 1988: 136 packs","NV, 1989: 130 packs","NV, 1990: 121 packs","NV, 1991: 112 packs","NV, 1992: 103 packs","NV, 1993: 97 packs","NV, 1994: 94 packs","NV, 1995: 94 packs",null,"NY, 1985: 117 packs","NY, 1986: 114 packs","NY, 1987: 109 packs","NY, 1988: 106 packs","NY, 1989: 100 packs","NY, 1990: 94 packs","NY, 1991: 87 packs","NY, 1992: 82 packs","NY, 1993: 78 packs","NY, 1994: 72 packs","NY, 1995: 71 packs",null,"OH, 1985: 128 packs","OH, 1986: 127 packs","OH, 1987: 125 packs","OH, 1988: 123 packs","OH, 1989: 119 packs","OH, 1990: 116 packs","OH, 1991: 112 packs","OH, 1992: 111 packs","OH, 1993: 107 packs","OH, 1994: 107 packs","OH, 1995: 111 packs",null,"OK, 1985: 127 packs","OK, 1986: 121 packs","OK, 1987: 118 packs","OK, 1988: 109 packs","OK, 1989: 103 packs","OK, 1990: 93 packs","OK, 1991: 87 packs","OK, 1992: 85 packs","OK, 1993: 84 packs","OK, 1994: 102 packs","OK, 1995: 109 packs",null,"OR, 1985: 119 packs","OR, 1986: 112 packs","OR, 1987: 109 packs","OR, 1988: 108 packs","OR, 1989: 105 packs","OR, 1990: 99 packs","OR, 1991: 98 packs","OR, 1992: 98 packs","OR, 1993: 93 packs","OR, 1994: 91 packs","OR, 1995: 92 packs",null,"PA, 1985: 118 packs","PA, 1986: 115 packs","PA, 1987: 112 packs","PA, 1988: 109 packs","PA, 1989: 109 packs","PA, 1990: 103 packs","PA, 1991: 102 packs","PA, 1992: 96 packs","PA, 1993: 94 packs","PA, 1994: 95 packs","PA, 1995: 96 packs",null,"RI, 1985: 133 packs","RI, 1986: 135 packs","RI, 1987: 122 packs","RI, 1988: 137 packs","RI, 1989: 120 packs","RI, 1990: 101 packs","RI, 1991: 104 packs","RI, 1992: 101 packs","RI, 1993: 95 packs","RI, 1994: 94 packs","RI, 1995: 93 packs",null,"SC, 1985: 127 packs","SC, 1986: 127 packs","SC, 1987: 127 packs","SC, 1988: 126 packs","SC, 1989: 124 packs","SC, 1990: 119 packs","SC, 1991: 120 packs","SC, 1992: 110 packs","SC, 1993: 112 packs","SC, 1994: 109 packs","SC, 1995: 108 packs",null,"SD, 1985: 107 packs","SD, 1986: 99 packs","SD, 1987: 99 packs","SD, 1988: 95 packs","SD, 1989: 91 packs","SD, 1990: 92 packs","SD, 1991: 91 packs","SD, 1992: 91 packs","SD, 1993: 89 packs","SD, 1994: 92 packs","SD, 1995: 97 packs",null,"TN, 1985: 130 packs","TN, 1986: 129 packs","TN, 1987: 131 packs","TN, 1988: 127 packs","TN, 1989: 127 packs","TN, 1990: 123 packs","TN, 1991: 120 packs","TN, 1992: 118 packs","TN, 1993: 117 packs","TN, 1994: 114 packs","TN, 1995: 122 packs",null,"TX, 1985: 115 packs","TX, 1986: 111 packs","TX, 1987: 104 packs","TX, 1988: 98 packs","TX, 1989: 95 packs","TX, 1990: 85 packs","TX, 1991: 79 packs","TX, 1992: 75 packs","TX, 1993: 78 packs","TX, 1994: 75 packs","TX, 1995: 73 packs",null,"UT, 1985: 68 packs","UT, 1986: 65 packs","UT, 1987: 69 packs","UT, 1988: 56 packs","UT, 1989: 57 packs","UT, 1990: 53 packs","UT, 1991: 52 packs","UT, 1992: 53 packs","UT, 1993: 52 packs","UT, 1994: 51 packs","UT, 1995: 49 packs",null,"VA, 1985: 134 packs","VA, 1986: 133 packs","VA, 1987: 130 packs","VA, 1988: 127 packs","VA, 1989: 121 packs","VA, 1990: 116 packs","VA, 1991: 109 packs","VA, 1992: 106 packs","VA, 1993: 102 packs","VA, 1994: 103 packs","VA, 1995: 105 packs",null,"VT, 1985: 145 packs","VT, 1986: 131 packs","VT, 1987: 128 packs","VT, 1988: 129 packs","VT, 1989: 120 packs","VT, 1990: 123 packs","VT, 1991: 121 packs","VT, 1992: 126 packs","VT, 1993: 116 packs","VT, 1994: 119 packs","VT, 1995: 122 packs",null,"WA, 1985: 96 packs","WA, 1986: 93 packs","WA, 1987: 89 packs","WA, 1988: 86 packs","WA, 1989: 84 packs","WA, 1990: 79 packs","WA, 1991: 77 packs","WA, 1992: 78 packs","WA, 1993: 75 packs","WA, 1994: 68 packs","WA, 1995: 66 packs",null,"WI, 1985: 108 packs","WI, 1986: 106 packs","WI, 1987: 107 packs","WI, 1988: 103 packs","WI, 1989: 101 packs","WI, 1990: 94 packs","WI, 1991: 95 packs","WI, 1992: 94 packs","WI, 1993: 89 packs","WI, 1994: 92 packs","WI, 1995: 92 packs",null,"WV, 1985: 113 packs","WV, 1986: 115 packs","WV, 1987: 114 packs","WV, 1988: 115 packs","WV, 1989: 110 packs","WV, 1990: 111 packs","WV, 1991: 110 packs","WV, 1992: 97 packs","WV, 1993: 112 packs","WV, 1994: 102 packs","WV, 1995: 116 packs",null,"WY, 1985: 129 packs","WY, 1986: 128 packs","WY, 1987: 119 packs","WY, 1988: 123 packs","WY, 1989: 119 packs","WY, 1990: 105 packs","WY, 1991: 107 packs","WY, 1992: 107 packs","WY, 1993: 104 packs","WY, 1994: 106 packs","WY, 1995: 112 packs"],"type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(204,204,204,0.7)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995],"y":[128.00485229492199,126.13648986816401,122.363693237305,121.70517730712901,117.648323059082,114.741889953613,109.49415588378901,105.920356750488,104.19509124755901,110.51197814941401,81.388252258300795],"text":["MI, 1985: 128 packs","MI, 1986: 126 packs","MI, 1987: 122 packs","MI, 1988: 122 packs","MI, 1989: 118 packs","MI, 1990: 115 packs","MI, 1991: 109 packs","MI, 1992: 106 packs","MI, 1993: 104 packs","MI, 1994: 111 packs","MI, 1995: 81 packs"],"type":"scatter","mode":"lines","line":{"width":3.7795275590551185,"color":"rgba(0,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":22.648401826484022,"l":43.105022831050235},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Hover any line to identify the state","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[1984.5,1995.5],"tickmode":"array","ticktext":["1985.0","1987.5","1990.0","1992.5","1995.0"],"tickvals":[1985,1987.5,1990,1992.5,1995],"categoryorder":"array","categoryarray":["1985.0","1987.5","1990.0","1992.5","1995.0"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[41.836108207702686,205.43007755279501],"tickmode":"array","ticktext":["50","100","150","200"],"tickvals":[50,100,150,200],"categoryorder":"array","categoryarray":["50","100","150","200"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Packs per capita","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"b86636d8a768":{"x":{},"y":{},"text":{},"type":"scatter"},"b866392b342":{"x":{},"y":{},"text":{}}},"cur_data":"b86636d8a768","visdat":{"b86636d8a768":["function (y) ","x"],"b866392b342":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="what-comes-next" class="level2" data-number="17.13">
+<h2 data-number="17.13" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">17.13</span> What Comes Next</h2>
+<p>Nothing — this is the end of the course, and that is the point. You have carried one question from a raw CSV to a publication figure, a regression table, model plots, a map, and a shippable page, using a toolkit that now includes the grammar of graphics, design judgment, model visualization, tables, interactivity, dashboards, Shiny, maps, and a critical eye for AI assistance. The next dataset that deserves this treatment is your own. The checklist above is the contract; the chapters behind you are the reference manual. Go make something another person can understand, evaluate, and reproduce.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./16-ai-assisted-workflows.html" class="pagination-link" aria-label="AI-Assisted Workflows">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">AI-Assisted Workflows</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./appendix-quick-reference.html" class="pagination-link" aria-label="Quick Function Reference">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Quick Function Reference</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
