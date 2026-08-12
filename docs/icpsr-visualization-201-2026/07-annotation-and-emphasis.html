@@ -803,7 +803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Coordinates for annotations are in data units, which means log scales use the <em>raw</em> values (<code>x = 3000</code>, not <code>log10(3000)</code>), and finding good positions is a matter of two or three quick iterations.</p>
-<p>A reference line earns its place when it is labeled — and computing both the line and its label from the data keeps them honest when the data change:</p>
+<p>A reference line is only useful if it is labeled, and computing both the line and its label from the data means both update when the data change:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>median_life <span class="ot">&lt;-</span> <span class="fu">median</span>(gap_2007<span class="sc">$</span>lifeExp)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1183,7 +1183,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>The x-limit extends past the data to make room for the end-of-line labels — the same trick as the continent chart earlier. Every choice from the last two chapters shows up: manual colors, formatted breaks, suppressed legend, title doing analytic work.</p>
+<p>The x-limit extends past the data to make room for the end-of-line labels — the same trick as the continent chart earlier. Every choice from the last two chapters shows up: manual colors, formatted breaks, suppressed legend, and a title that states the finding.</p>
 </section>
 <section id="event-lines-with-labels" class="level2" data-number="7.15">
 <h2 data-number="7.15" class="anchored" data-anchor-id="event-lines-with-labels"><span class="header-section-number">7.15</span> Event Lines With Labels</h2>
@@ -1255,7 +1255,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="what-comes-next" class="level2" data-number="7.18">
 <h2 data-number="7.18" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">7.18</span> What Comes Next</h2>
-<p>One well-annotated figure is often the answer. When one panel cannot hold the story, the next chapter multiplies it: small multiples with faceting — the workhorse for comparisons across many groups — plus <code>patchwork</code> for composing panels that are different kinds of plots.</p>
+<p>One well-annotated figure is often the answer. When one panel cannot hold the story, the next chapter multiplies it: small multiples with faceting, which is where most comparisons across many groups end up, plus <code>patchwork</code> for composing panels that are different kinds of plots.</p>
 
 
 </section>
