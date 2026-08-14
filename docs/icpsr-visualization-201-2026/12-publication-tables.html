@@ -291,7 +291,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Day 5: Dashboards, Maps, AI, and the Capstone</span></a>
+ <span class="menu-text">Day 5: Dashboards, Maps, and AI</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -317,8 +317,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./17-capstone-from-question-to-final-products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></span></a>
+  <a href="./17-ellmer-and-silicon-sampling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">LLMs in the Pipeline: <code>ellmer</code> and Silicon Sampling</span></span></a>
   </div>
 </li>
       </ul>
@@ -340,8 +340,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./appendix-text-as-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Text as Data: Keyword-Assisted Topic Models</span></span></a>
+  <a href="./appendix-capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Capstone: From Question to Final Products</span></span></a>
   </div>
 </li>
       </ul>
@@ -640,19 +640,19 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_1vsvzgyqia3hptn9aonb = TinyTable.createTableFunctions("tinytable_1vsvzgyqia3hptn9aonb");
+      const tableFns_ovpj9nfb8q0xlcz7hmwq = TinyTable.createTableFunctions("tinytable_ovpj9nfb8q0xlcz7hmwq");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_5d4dd91au4qpgzjs3pxs',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_6dbds68hkigbf8b6mkd0',}, 
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_om4izhcse2vvtycsfv2h',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_4s06r75whyoxhsxh02n4',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_1vsvzgyqia3hptn9aonb.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_ovpj9nfb8q0xlcz7hmwq.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -661,11 +661,11 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_1vsvzgyqia3hptn9aonb td.tinytable_css_5d4dd91au4qpgzjs3pxs, #tinytable_1vsvzgyqia3hptn9aonb th.tinytable_css_5d4dd91au4qpgzjs3pxs {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_1vsvzgyqia3hptn9aonb td.tinytable_css_6dbds68hkigbf8b6mkd0, #tinytable_1vsvzgyqia3hptn9aonb th.tinytable_css_6dbds68hkigbf8b6mkd0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ovpj9nfb8q0xlcz7hmwq td.tinytable_css_om4izhcse2vvtycsfv2h, #tinytable_ovpj9nfb8q0xlcz7hmwq th.tinytable_css_om4izhcse2vvtycsfv2h {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_ovpj9nfb8q0xlcz7hmwq td.tinytable_css_4s06r75whyoxhsxh02n4, #tinytable_ovpj9nfb8q0xlcz7hmwq th.tinytable_css_4s06r75whyoxhsxh02n4 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_1vsvzgyqia3hptn9aonb" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_ovpj9nfb8q0xlcz7hmwq" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>Summary statistics by continent, 2007</caption>
         <thead>
               <tr>
@@ -749,19 +749,19 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_i3479t6zmew115ckjuwu = TinyTable.createTableFunctions("tinytable_i3479t6zmew115ckjuwu");
+      const tableFns_555q230sm195vu9istwv = TinyTable.createTableFunctions("tinytable_555q230sm195vu9istwv");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_f8ygones87m8me9bektf',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_jpog0lm3nx7e84s8q1p1',}, 
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_jiwps8gs00wx0hhyx2se',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_w0cm7in6th7bt9e3vzmi',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_i3479t6zmew115ckjuwu.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_555q230sm195vu9istwv.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -770,11 +770,11 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_i3479t6zmew115ckjuwu td.tinytable_css_f8ygones87m8me9bektf, #tinytable_i3479t6zmew115ckjuwu th.tinytable_css_f8ygones87m8me9bektf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_i3479t6zmew115ckjuwu td.tinytable_css_jpog0lm3nx7e84s8q1p1, #tinytable_i3479t6zmew115ckjuwu th.tinytable_css_jpog0lm3nx7e84s8q1p1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_555q230sm195vu9istwv td.tinytable_css_jiwps8gs00wx0hhyx2se, #tinytable_555q230sm195vu9istwv th.tinytable_css_jiwps8gs00wx0hhyx2se {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_555q230sm195vu9istwv td.tinytable_css_w0cm7in6th7bt9e3vzmi, #tinytable_555q230sm195vu9istwv th.tinytable_css_w0cm7in6th7bt9e3vzmi {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_i3479t6zmew115ckjuwu" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_555q230sm195vu9istwv" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>Median life expectancy by continent, selected years</caption>
         <thead>
               <tr>
@@ -855,19 +855,19 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_vzd55dvw5tctccgacehb = TinyTable.createTableFunctions("tinytable_vzd55dvw5tctccgacehb");
+      const tableFns_v9xx4ze7qrb4rozlpgw6 = TinyTable.createTableFunctions("tinytable_v9xx4ze7qrb4rozlpgw6");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_ytewr52wecngij36dzc1',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_7h6qhhgdncnsccqlqiev',}, 
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_7ibj3qiyvor5558l0wyy',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_cblg33t23zxmcuq9duwg',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_vzd55dvw5tctccgacehb.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_v9xx4ze7qrb4rozlpgw6.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -876,11 +876,11 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_vzd55dvw5tctccgacehb td.tinytable_css_ytewr52wecngij36dzc1, #tinytable_vzd55dvw5tctccgacehb th.tinytable_css_ytewr52wecngij36dzc1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_vzd55dvw5tctccgacehb td.tinytable_css_7h6qhhgdncnsccqlqiev, #tinytable_vzd55dvw5tctccgacehb th.tinytable_css_7h6qhhgdncnsccqlqiev {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_v9xx4ze7qrb4rozlpgw6 td.tinytable_css_7ibj3qiyvor5558l0wyy, #tinytable_v9xx4ze7qrb4rozlpgw6 th.tinytable_css_7ibj3qiyvor5558l0wyy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_v9xx4ze7qrb4rozlpgw6 td.tinytable_css_cblg33t23zxmcuq9duwg, #tinytable_v9xx4ze7qrb4rozlpgw6 th.tinytable_css_cblg33t23zxmcuq9duwg {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_vzd55dvw5tctccgacehb" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_v9xx4ze7qrb4rozlpgw6" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>Summary statistics by continent, 2007</caption>
         <thead>
               <tr>
@@ -954,19 +954,19 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_8abp9yj2nwtnjw3b944y = TinyTable.createTableFunctions("tinytable_8abp9yj2nwtnjw3b944y");
+      const tableFns_yikb6oc95ah5asz9p2rs = TinyTable.createTableFunctions("tinytable_yikb6oc95ah5asz9p2rs");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_abranzo0wv2mwswrx61s',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_g5i4elimclapx93zxypn',}, 
+          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_vlqkbdnxcp9ekrma40t6',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_y8ilxol8b4mglg9mae99',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_8abp9yj2nwtnjw3b944y.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_yikb6oc95ah5asz9p2rs.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -975,11 +975,11 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_8abp9yj2nwtnjw3b944y td.tinytable_css_abranzo0wv2mwswrx61s, #tinytable_8abp9yj2nwtnjw3b944y th.tinytable_css_abranzo0wv2mwswrx61s {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_8abp9yj2nwtnjw3b944y td.tinytable_css_g5i4elimclapx93zxypn, #tinytable_8abp9yj2nwtnjw3b944y th.tinytable_css_g5i4elimclapx93zxypn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_yikb6oc95ah5asz9p2rs td.tinytable_css_vlqkbdnxcp9ekrma40t6, #tinytable_yikb6oc95ah5asz9p2rs th.tinytable_css_vlqkbdnxcp9ekrma40t6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_yikb6oc95ah5asz9p2rs td.tinytable_css_y8ilxol8b4mglg9mae99, #tinytable_yikb6oc95ah5asz9p2rs th.tinytable_css_y8ilxol8b4mglg9mae99 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_8abp9yj2nwtnjw3b944y" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_yikb6oc95ah5asz9p2rs" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -994,52 +994,52 @@ $`2007`
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">Lotus Europa</td>
-                  <td data-row="1" data-col="2">30.4</td>
-                  <td data-row="1" data-col="3">4</td>
-                  <td data-row="1" data-col="4">95.1</td>
-                  <td data-row="1" data-col="5">113</td>
-                  <td data-row="1" data-col="6">1.513</td>
+                  <td data-row="1" data-col="1">Merc 280</td>
+                  <td data-row="1" data-col="2">19.2</td>
+                  <td data-row="1" data-col="3">6</td>
+                  <td data-row="1" data-col="4">167.6</td>
+                  <td data-row="1" data-col="5">123</td>
+                  <td data-row="1" data-col="6">3.440</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1">Porsche 914-2</td>
-                  <td data-row="2" data-col="2">26.0</td>
-                  <td data-row="2" data-col="3">4</td>
-                  <td data-row="2" data-col="4">120.3</td>
-                  <td data-row="2" data-col="5">91</td>
-                  <td data-row="2" data-col="6">2.140</td>
+                  <td data-row="2" data-col="1">Valiant</td>
+                  <td data-row="2" data-col="2">18.1</td>
+                  <td data-row="2" data-col="3">6</td>
+                  <td data-row="2" data-col="4">225.0</td>
+                  <td data-row="2" data-col="5">105</td>
+                  <td data-row="2" data-col="6">3.460</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">Merc 230</td>
-                  <td data-row="3" data-col="2">22.8</td>
-                  <td data-row="3" data-col="3">4</td>
-                  <td data-row="3" data-col="4">140.8</td>
-                  <td data-row="3" data-col="5">95</td>
-                  <td data-row="3" data-col="6">3.150</td>
+                  <td data-row="3" data-col="1">Dodge Challenger</td>
+                  <td data-row="3" data-col="2">15.5</td>
+                  <td data-row="3" data-col="3">8</td>
+                  <td data-row="3" data-col="4">318.0</td>
+                  <td data-row="3" data-col="5">150</td>
+                  <td data-row="3" data-col="6">3.520</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1">Mazda RX4</td>
-                  <td data-row="4" data-col="2">21.0</td>
+                  <td data-row="4" data-col="1">Hornet 4 Drive</td>
+                  <td data-row="4" data-col="2">21.4</td>
                   <td data-row="4" data-col="3">6</td>
-                  <td data-row="4" data-col="4">160.0</td>
+                  <td data-row="4" data-col="4">258.0</td>
                   <td data-row="4" data-col="5">110</td>
-                  <td data-row="4" data-col="6">2.620</td>
+                  <td data-row="4" data-col="6">3.215</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Hornet Sportabout</td>
-                  <td data-row="5" data-col="2">18.7</td>
+                  <td data-row="5" data-col="1">Duster 360</td>
+                  <td data-row="5" data-col="2">14.3</td>
                   <td data-row="5" data-col="3">8</td>
                   <td data-row="5" data-col="4">360.0</td>
-                  <td data-row="5" data-col="5">175</td>
-                  <td data-row="5" data-col="6">3.440</td>
+                  <td data-row="5" data-col="5">245</td>
+                  <td data-row="5" data-col="6">3.570</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1">Lincoln Continental</td>
-                  <td data-row="6" data-col="2">10.4</td>
+                  <td data-row="6" data-col="1">AMC Javelin</td>
+                  <td data-row="6" data-col="2">15.2</td>
                   <td data-row="6" data-col="3">8</td>
-                  <td data-row="6" data-col="4">460.0</td>
-                  <td data-row="6" data-col="5">215</td>
-                  <td data-row="6" data-col="6">5.424</td>
+                  <td data-row="6" data-col="4">304.0</td>
+                  <td data-row="6" data-col="5">150</td>
+                  <td data-row="6" data-col="6">3.435</td>
                 </tr>
         </tbody>
       </table>
@@ -1062,19 +1062,19 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_a0ho8v47720xh7fqu2he = TinyTable.createTableFunctions("tinytable_a0ho8v47720xh7fqu2he");
+      const tableFns_lhcdf8uyoh26wn92cny3 = TinyTable.createTableFunctions("tinytable_lhcdf8uyoh26wn92cny3");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_bg4eselrg0llz0oarib5',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_0hcg27eqk6z7t6jxogvt',}, 
+          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_cvkv1i9wnynstdf7kki0',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_xav90dt6g0oyhdoco1th',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_a0ho8v47720xh7fqu2he.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_lhcdf8uyoh26wn92cny3.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1083,11 +1083,11 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_a0ho8v47720xh7fqu2he td.tinytable_css_bg4eselrg0llz0oarib5, #tinytable_a0ho8v47720xh7fqu2he th.tinytable_css_bg4eselrg0llz0oarib5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_a0ho8v47720xh7fqu2he td.tinytable_css_0hcg27eqk6z7t6jxogvt, #tinytable_a0ho8v47720xh7fqu2he th.tinytable_css_0hcg27eqk6z7t6jxogvt {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_lhcdf8uyoh26wn92cny3 td.tinytable_css_cvkv1i9wnynstdf7kki0, #tinytable_lhcdf8uyoh26wn92cny3 th.tinytable_css_cvkv1i9wnynstdf7kki0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_lhcdf8uyoh26wn92cny3 td.tinytable_css_xav90dt6g0oyhdoco1th, #tinytable_lhcdf8uyoh26wn92cny3 th.tinytable_css_xav90dt6g0oyhdoco1th {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_a0ho8v47720xh7fqu2he" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_lhcdf8uyoh26wn92cny3" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>A Small Sample of Vehicle Characteristics</caption>
         <thead>
               <tr>
@@ -1102,52 +1102,52 @@ $`2007`
         <tfoot><tr><td colspan="6">Data are from the built-in mtcars dataset.</td></tr></tfoot>
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">Lotus Europa</td>
-                  <td data-row="1" data-col="2">30</td>
-                  <td data-row="1" data-col="3">4</td>
-                  <td data-row="1" data-col="4">95</td>
-                  <td data-row="1" data-col="5">113</td>
-                  <td data-row="1" data-col="6">2</td>
+                  <td data-row="1" data-col="1">Merc 280</td>
+                  <td data-row="1" data-col="2">19</td>
+                  <td data-row="1" data-col="3">6</td>
+                  <td data-row="1" data-col="4">168</td>
+                  <td data-row="1" data-col="5">123</td>
+                  <td data-row="1" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1">Porsche 914-2</td>
-                  <td data-row="2" data-col="2">26</td>
-                  <td data-row="2" data-col="3">4</td>
-                  <td data-row="2" data-col="4">120</td>
-                  <td data-row="2" data-col="5">91</td>
-                  <td data-row="2" data-col="6">2</td>
+                  <td data-row="2" data-col="1">Valiant</td>
+                  <td data-row="2" data-col="2">18</td>
+                  <td data-row="2" data-col="3">6</td>
+                  <td data-row="2" data-col="4">225</td>
+                  <td data-row="2" data-col="5">105</td>
+                  <td data-row="2" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">Merc 230</td>
-                  <td data-row="3" data-col="2">23</td>
-                  <td data-row="3" data-col="3">4</td>
-                  <td data-row="3" data-col="4">141</td>
-                  <td data-row="3" data-col="5">95</td>
-                  <td data-row="3" data-col="6">3</td>
+                  <td data-row="3" data-col="1">Dodge Challenger</td>
+                  <td data-row="3" data-col="2">16</td>
+                  <td data-row="3" data-col="3">8</td>
+                  <td data-row="3" data-col="4">318</td>
+                  <td data-row="3" data-col="5">150</td>
+                  <td data-row="3" data-col="6">4</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1">Mazda RX4</td>
+                  <td data-row="4" data-col="1">Hornet 4 Drive</td>
                   <td data-row="4" data-col="2">21</td>
                   <td data-row="4" data-col="3">6</td>
-                  <td data-row="4" data-col="4">160</td>
+                  <td data-row="4" data-col="4">258</td>
                   <td data-row="4" data-col="5">110</td>
                   <td data-row="4" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Hornet Sportabout</td>
-                  <td data-row="5" data-col="2">19</td>
+                  <td data-row="5" data-col="1">Duster 360</td>
+                  <td data-row="5" data-col="2">14</td>
                   <td data-row="5" data-col="3">8</td>
                   <td data-row="5" data-col="4">360</td>
-                  <td data-row="5" data-col="5">175</td>
-                  <td data-row="5" data-col="6">3</td>
+                  <td data-row="5" data-col="5">245</td>
+                  <td data-row="5" data-col="6">4</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1">Lincoln Continental</td>
-                  <td data-row="6" data-col="2">10</td>
+                  <td data-row="6" data-col="1">AMC Javelin</td>
+                  <td data-row="6" data-col="2">15</td>
                   <td data-row="6" data-col="3">8</td>
-                  <td data-row="6" data-col="4">460</td>
-                  <td data-row="6" data-col="5">215</td>
-                  <td data-row="6" data-col="6">5</td>
+                  <td data-row="6" data-col="4">304</td>
+                  <td data-row="6" data-col="5">150</td>
+                  <td data-row="6" data-col="6">3</td>
                 </tr>
         </tbody>
       </table>
@@ -1167,20 +1167,20 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_5utbbfuxabf5jdppi2p8 = TinyTable.createTableFunctions("tinytable_5utbbfuxabf5jdppi2p8");
+      const tableFns_xrkrcc2ba4asuigirvyg = TinyTable.createTableFunctions("tinytable_xrkrcc2ba4asuigirvyg");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '2', j: 4 } ], css_id: 'tinytable_css_qv6iilzmysno067ufnvd',}, 
-          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_f44mw9y0ky04hhn35b2j',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_ammm42q16kmzjzjcecv1',}, 
+          { positions: [ { i: '2', j: 4 } ], css_id: 'tinytable_css_7jwvlzod425m3xdp0i3j',}, 
+          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_toft2ufd5forv57c1s7h',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_y1jioiw5e63east5nf9w',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_5utbbfuxabf5jdppi2p8.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_xrkrcc2ba4asuigirvyg.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1189,12 +1189,12 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_5utbbfuxabf5jdppi2p8 td.tinytable_css_qv6iilzmysno067ufnvd, #tinytable_5utbbfuxabf5jdppi2p8 th.tinytable_css_qv6iilzmysno067ufnvd { background-color: #FFFFE0 }
-    #tinytable_5utbbfuxabf5jdppi2p8 td.tinytable_css_f44mw9y0ky04hhn35b2j, #tinytable_5utbbfuxabf5jdppi2p8 th.tinytable_css_f44mw9y0ky04hhn35b2j {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_5utbbfuxabf5jdppi2p8 td.tinytable_css_ammm42q16kmzjzjcecv1, #tinytable_5utbbfuxabf5jdppi2p8 th.tinytable_css_ammm42q16kmzjzjcecv1 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; color: white; background-color: #4682B4 }
+    #tinytable_xrkrcc2ba4asuigirvyg td.tinytable_css_7jwvlzod425m3xdp0i3j, #tinytable_xrkrcc2ba4asuigirvyg th.tinytable_css_7jwvlzod425m3xdp0i3j { background-color: #FFFFE0 }
+    #tinytable_xrkrcc2ba4asuigirvyg td.tinytable_css_toft2ufd5forv57c1s7h, #tinytable_xrkrcc2ba4asuigirvyg th.tinytable_css_toft2ufd5forv57c1s7h {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_xrkrcc2ba4asuigirvyg td.tinytable_css_y1jioiw5e63east5nf9w, #tinytable_xrkrcc2ba4asuigirvyg th.tinytable_css_y1jioiw5e63east5nf9w {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; color: white; background-color: #4682B4 }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_5utbbfuxabf5jdppi2p8" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_xrkrcc2ba4asuigirvyg" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -1209,52 +1209,52 @@ $`2007`
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">Lotus Europa</td>
-                  <td data-row="1" data-col="2">30</td>
-                  <td data-row="1" data-col="3">4</td>
-                  <td data-row="1" data-col="4">95</td>
-                  <td data-row="1" data-col="5">113</td>
-                  <td data-row="1" data-col="6">2</td>
+                  <td data-row="1" data-col="1">Merc 280</td>
+                  <td data-row="1" data-col="2">19</td>
+                  <td data-row="1" data-col="3">6</td>
+                  <td data-row="1" data-col="4">168</td>
+                  <td data-row="1" data-col="5">123</td>
+                  <td data-row="1" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1">Porsche 914-2</td>
-                  <td data-row="2" data-col="2">26</td>
-                  <td data-row="2" data-col="3">4</td>
-                  <td data-row="2" data-col="4">120</td>
-                  <td data-row="2" data-col="5">91</td>
-                  <td data-row="2" data-col="6">2</td>
+                  <td data-row="2" data-col="1">Valiant</td>
+                  <td data-row="2" data-col="2">18</td>
+                  <td data-row="2" data-col="3">6</td>
+                  <td data-row="2" data-col="4">225</td>
+                  <td data-row="2" data-col="5">105</td>
+                  <td data-row="2" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">Merc 230</td>
-                  <td data-row="3" data-col="2">23</td>
-                  <td data-row="3" data-col="3">4</td>
-                  <td data-row="3" data-col="4">141</td>
-                  <td data-row="3" data-col="5">95</td>
-                  <td data-row="3" data-col="6">3</td>
+                  <td data-row="3" data-col="1">Dodge Challenger</td>
+                  <td data-row="3" data-col="2">16</td>
+                  <td data-row="3" data-col="3">8</td>
+                  <td data-row="3" data-col="4">318</td>
+                  <td data-row="3" data-col="5">150</td>
+                  <td data-row="3" data-col="6">4</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1">Mazda RX4</td>
+                  <td data-row="4" data-col="1">Hornet 4 Drive</td>
                   <td data-row="4" data-col="2">21</td>
                   <td data-row="4" data-col="3">6</td>
-                  <td data-row="4" data-col="4">160</td>
+                  <td data-row="4" data-col="4">258</td>
                   <td data-row="4" data-col="5">110</td>
                   <td data-row="4" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Hornet Sportabout</td>
-                  <td data-row="5" data-col="2">19</td>
+                  <td data-row="5" data-col="1">Duster 360</td>
+                  <td data-row="5" data-col="2">14</td>
                   <td data-row="5" data-col="3">8</td>
                   <td data-row="5" data-col="4">360</td>
-                  <td data-row="5" data-col="5">175</td>
-                  <td data-row="5" data-col="6">3</td>
+                  <td data-row="5" data-col="5">245</td>
+                  <td data-row="5" data-col="6">4</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1">Lincoln Continental</td>
-                  <td data-row="6" data-col="2">10</td>
+                  <td data-row="6" data-col="1">AMC Javelin</td>
+                  <td data-row="6" data-col="2">15</td>
                   <td data-row="6" data-col="3">8</td>
-                  <td data-row="6" data-col="4">460</td>
-                  <td data-row="6" data-col="5">215</td>
-                  <td data-row="6" data-col="6">5</td>
+                  <td data-row="6" data-col="4">304</td>
+                  <td data-row="6" data-col="5">150</td>
+                  <td data-row="6" data-col="6">3</td>
                 </tr>
         </tbody>
       </table>
@@ -1278,22 +1278,22 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_h1aid5ouyyjq6845ql5j = TinyTable.createTableFunctions("tinytable_h1aid5ouyyjq6845ql5j");
+      const tableFns_795dpvsnnovqzawh1r0k = TinyTable.createTableFunctions("tinytable_795dpvsnnovqzawh1r0k");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '-1', j: 3 }, { i: '-1', j: 4 }, { i: '-1', j: 5 }, { i: '-1', j: 6 } ], css_id: 'tinytable_css_n9y2prp4v0r417y3tbdy',}, 
-          { positions: [ { i: '-1', j: 2 } ], css_id: 'tinytable_css_pt3qmz0ng93qhs2h42ir',}, 
-          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_pgta7qiurr8iuys87rx3',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_bcnh488j3zset9bsmkh3',}, 
-          { positions: [ { i: '-1', j: 1 } ], css_id: 'tinytable_css_98kh3iu081h6qegx3hf6',}, 
+          { positions: [ { i: '-1', j: 3 }, { i: '-1', j: 4 }, { i: '-1', j: 5 }, { i: '-1', j: 6 } ], css_id: 'tinytable_css_j31ouun6n4q4tk8jeukp',}, 
+          { positions: [ { i: '-1', j: 2 } ], css_id: 'tinytable_css_25b0zn04h8znys70h1dp',}, 
+          { positions: [ { i: '6', j: 1 }, { i: '6', j: 2 }, { i: '6', j: 3 }, { i: '6', j: 4 }, { i: '6', j: 5 }, { i: '6', j: 6 } ], css_id: 'tinytable_css_h2r00v6jsyqslypour4t',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 } ], css_id: 'tinytable_css_at3f7vyekwcjyhz95jpw',}, 
+          { positions: [ { i: '-1', j: 1 } ], css_id: 'tinytable_css_h0h08vu2bdew55kvomht',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_h1aid5ouyyjq6845ql5j.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_795dpvsnnovqzawh1r0k.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1302,14 +1302,14 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_h1aid5ouyyjq6845ql5j td.tinytable_css_n9y2prp4v0r417y3tbdy, #tinytable_h1aid5ouyyjq6845ql5j th.tinytable_css_n9y2prp4v0r417y3tbdy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_h1aid5ouyyjq6845ql5j td.tinytable_css_pt3qmz0ng93qhs2h42ir, #tinytable_h1aid5ouyyjq6845ql5j th.tinytable_css_pt3qmz0ng93qhs2h42ir {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 3%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
-    #tinytable_h1aid5ouyyjq6845ql5j td.tinytable_css_pgta7qiurr8iuys87rx3, #tinytable_h1aid5ouyyjq6845ql5j th.tinytable_css_pgta7qiurr8iuys87rx3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_h1aid5ouyyjq6845ql5j td.tinytable_css_bcnh488j3zset9bsmkh3, #tinytable_h1aid5ouyyjq6845ql5j th.tinytable_css_bcnh488j3zset9bsmkh3 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_h1aid5ouyyjq6845ql5j td.tinytable_css_98kh3iu081h6qegx3hf6, #tinytable_h1aid5ouyyjq6845ql5j th.tinytable_css_98kh3iu081h6qegx3hf6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 3%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_795dpvsnnovqzawh1r0k td.tinytable_css_j31ouun6n4q4tk8jeukp, #tinytable_795dpvsnnovqzawh1r0k th.tinytable_css_j31ouun6n4q4tk8jeukp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_795dpvsnnovqzawh1r0k td.tinytable_css_25b0zn04h8znys70h1dp, #tinytable_795dpvsnnovqzawh1r0k th.tinytable_css_25b0zn04h8znys70h1dp {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 3%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
+    #tinytable_795dpvsnnovqzawh1r0k td.tinytable_css_h2r00v6jsyqslypour4t, #tinytable_795dpvsnnovqzawh1r0k th.tinytable_css_h2r00v6jsyqslypour4t {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_795dpvsnnovqzawh1r0k td.tinytable_css_at3f7vyekwcjyhz95jpw, #tinytable_795dpvsnnovqzawh1r0k th.tinytable_css_at3f7vyekwcjyhz95jpw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_795dpvsnnovqzawh1r0k td.tinytable_css_h0h08vu2bdew55kvomht, #tinytable_795dpvsnnovqzawh1r0k th.tinytable_css_h0h08vu2bdew55kvomht {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: black; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.03em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 3%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: center }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_h1aid5ouyyjq6845ql5j" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_795dpvsnnovqzawh1r0k" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
 <tr>
@@ -1328,52 +1328,52 @@ $`2007`
         
         <tbody>
                 <tr>
-                  <td data-row="1" data-col="1">Lotus Europa</td>
-                  <td data-row="1" data-col="2">30</td>
-                  <td data-row="1" data-col="3">4</td>
-                  <td data-row="1" data-col="4">95</td>
-                  <td data-row="1" data-col="5">113</td>
-                  <td data-row="1" data-col="6">2</td>
+                  <td data-row="1" data-col="1">Merc 280</td>
+                  <td data-row="1" data-col="2">19</td>
+                  <td data-row="1" data-col="3">6</td>
+                  <td data-row="1" data-col="4">168</td>
+                  <td data-row="1" data-col="5">123</td>
+                  <td data-row="1" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="2" data-col="1">Porsche 914-2</td>
-                  <td data-row="2" data-col="2">26</td>
-                  <td data-row="2" data-col="3">4</td>
-                  <td data-row="2" data-col="4">120</td>
-                  <td data-row="2" data-col="5">91</td>
-                  <td data-row="2" data-col="6">2</td>
+                  <td data-row="2" data-col="1">Valiant</td>
+                  <td data-row="2" data-col="2">18</td>
+                  <td data-row="2" data-col="3">6</td>
+                  <td data-row="2" data-col="4">225</td>
+                  <td data-row="2" data-col="5">105</td>
+                  <td data-row="2" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="3" data-col="1">Merc 230</td>
-                  <td data-row="3" data-col="2">23</td>
-                  <td data-row="3" data-col="3">4</td>
-                  <td data-row="3" data-col="4">141</td>
-                  <td data-row="3" data-col="5">95</td>
-                  <td data-row="3" data-col="6">3</td>
+                  <td data-row="3" data-col="1">Dodge Challenger</td>
+                  <td data-row="3" data-col="2">16</td>
+                  <td data-row="3" data-col="3">8</td>
+                  <td data-row="3" data-col="4">318</td>
+                  <td data-row="3" data-col="5">150</td>
+                  <td data-row="3" data-col="6">4</td>
                 </tr>
                 <tr>
-                  <td data-row="4" data-col="1">Mazda RX4</td>
+                  <td data-row="4" data-col="1">Hornet 4 Drive</td>
                   <td data-row="4" data-col="2">21</td>
                   <td data-row="4" data-col="3">6</td>
-                  <td data-row="4" data-col="4">160</td>
+                  <td data-row="4" data-col="4">258</td>
                   <td data-row="4" data-col="5">110</td>
                   <td data-row="4" data-col="6">3</td>
                 </tr>
                 <tr>
-                  <td data-row="5" data-col="1">Hornet Sportabout</td>
-                  <td data-row="5" data-col="2">19</td>
+                  <td data-row="5" data-col="1">Duster 360</td>
+                  <td data-row="5" data-col="2">14</td>
                   <td data-row="5" data-col="3">8</td>
                   <td data-row="5" data-col="4">360</td>
-                  <td data-row="5" data-col="5">175</td>
-                  <td data-row="5" data-col="6">3</td>
+                  <td data-row="5" data-col="5">245</td>
+                  <td data-row="5" data-col="6">4</td>
                 </tr>
                 <tr>
-                  <td data-row="6" data-col="1">Lincoln Continental</td>
-                  <td data-row="6" data-col="2">10</td>
+                  <td data-row="6" data-col="1">AMC Javelin</td>
+                  <td data-row="6" data-col="2">15</td>
                   <td data-row="6" data-col="3">8</td>
-                  <td data-row="6" data-col="4">460</td>
-                  <td data-row="6" data-col="5">215</td>
-                  <td data-row="6" data-col="6">5</td>
+                  <td data-row="6" data-col="4">304</td>
+                  <td data-row="6" data-col="5">150</td>
+                  <td data-row="6" data-col="6">3</td>
                 </tr>
         </tbody>
       </table>
@@ -1407,20 +1407,20 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_9x1asvbmbddpou9hokmz = TinyTable.createTableFunctions("tinytable_9x1asvbmbddpou9hokmz");
+      const tableFns_t4niofu42wg8u4evazsx = TinyTable.createTableFunctions("tinytable_t4niofu42wg8u4evazsx");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_reb21jt2ukzl8igrhanz',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 }, { i: '1', j: 3 }, { i: '1', j: 4 }, { i: '1', j: 5 } ], css_id: 'tinytable_css_y5ty431bl1k8o60bwngu',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_n0alsw2okgx1i1uo4qtc',}, 
+          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_vuiotrnsqp6uziksnw33',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '1', j: 2 }, { i: '1', j: 3 }, { i: '1', j: 4 }, { i: '1', j: 5 } ], css_id: 'tinytable_css_32dvlydrnnp65oj52y5l',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_tzl3msph37nrjvokb90x',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_9x1asvbmbddpou9hokmz.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_t4niofu42wg8u4evazsx.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1429,12 +1429,12 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_9x1asvbmbddpou9hokmz td.tinytable_css_reb21jt2ukzl8igrhanz, #tinytable_9x1asvbmbddpou9hokmz th.tinytable_css_reb21jt2ukzl8igrhanz {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #cde7c2 }
-    #tinytable_9x1asvbmbddpou9hokmz td.tinytable_css_y5ty431bl1k8o60bwngu, #tinytable_9x1asvbmbddpou9hokmz th.tinytable_css_y5ty431bl1k8o60bwngu { background-color: #f7c8c2 }
-    #tinytable_9x1asvbmbddpou9hokmz td.tinytable_css_n0alsw2okgx1i1uo4qtc, #tinytable_9x1asvbmbddpou9hokmz th.tinytable_css_n0alsw2okgx1i1uo4qtc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_t4niofu42wg8u4evazsx td.tinytable_css_vuiotrnsqp6uziksnw33, #tinytable_t4niofu42wg8u4evazsx th.tinytable_css_vuiotrnsqp6uziksnw33 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; background-color: #cde7c2 }
+    #tinytable_t4niofu42wg8u4evazsx td.tinytable_css_32dvlydrnnp65oj52y5l, #tinytable_t4niofu42wg8u4evazsx th.tinytable_css_32dvlydrnnp65oj52y5l { background-color: #f7c8c2 }
+    #tinytable_t4niofu42wg8u4evazsx td.tinytable_css_tzl3msph37nrjvokb90x, #tinytable_t4niofu42wg8u4evazsx th.tinytable_css_tzl3msph37nrjvokb90x {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_9x1asvbmbddpou9hokmz" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_t4niofu42wg8u4evazsx" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>Highest and lowest continent in 2007 highlighted</caption>
         <thead>
               <tr>
@@ -1504,20 +1504,20 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_02i9j444bktyk69gk4up = TinyTable.createTableFunctions("tinytable_02i9j444bktyk69gk4up");
+      const tableFns_2tyia2u7ss0z9rp9bsvr = TinyTable.createTableFunctions("tinytable_2tyia2u7ss0z9rp9bsvr");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 }, { i: '8', j: 5 }, { i: '8', j: 6 }, { i: '8', j: 7 }, { i: '8', j: 8 }, { i: '8', j: 9 } ], css_id: 'tinytable_css_88lujhi8fh8c6wsv9xq8',}, 
-          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 }, { i: '3', j: 3 }, { i: '3', j: 4 }, { i: '3', j: 5 }, { i: '3', j: 6 }, { i: '3', j: 7 }, { i: '3', j: 8 }, { i: '3', j: 9 } ], css_id: 'tinytable_css_80xnznewtksdqnammf3o',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 } ], css_id: 'tinytable_css_9072khv9c431no2y529p',}, 
+          { positions: [ { i: '8', j: 1 }, { i: '8', j: 2 }, { i: '8', j: 3 }, { i: '8', j: 4 }, { i: '8', j: 5 }, { i: '8', j: 6 }, { i: '8', j: 7 }, { i: '8', j: 8 }, { i: '8', j: 9 } ], css_id: 'tinytable_css_gatrcohvnftgtjqxgsdv',}, 
+          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 }, { i: '3', j: 3 }, { i: '3', j: 4 }, { i: '3', j: 5 }, { i: '3', j: 6 }, { i: '3', j: 7 }, { i: '3', j: 8 }, { i: '3', j: 9 } ], css_id: 'tinytable_css_akb2vgf5o5jwnvnxpyxk',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '0', j: 7 }, { i: '0', j: 8 }, { i: '0', j: 9 } ], css_id: 'tinytable_css_406oh2mga0qh2t9n3v4q',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_02i9j444bktyk69gk4up.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_2tyia2u7ss0z9rp9bsvr.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1526,12 +1526,12 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_02i9j444bktyk69gk4up td.tinytable_css_88lujhi8fh8c6wsv9xq8, #tinytable_02i9j444bktyk69gk4up th.tinytable_css_88lujhi8fh8c6wsv9xq8 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_02i9j444bktyk69gk4up td.tinytable_css_80xnznewtksdqnammf3o, #tinytable_02i9j444bktyk69gk4up th.tinytable_css_80xnznewtksdqnammf3o {  position: relative; --border-bottom: 0; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_02i9j444bktyk69gk4up td.tinytable_css_9072khv9c431no2y529p, #tinytable_02i9j444bktyk69gk4up th.tinytable_css_9072khv9c431no2y529p {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_2tyia2u7ss0z9rp9bsvr td.tinytable_css_gatrcohvnftgtjqxgsdv, #tinytable_2tyia2u7ss0z9rp9bsvr th.tinytable_css_gatrcohvnftgtjqxgsdv {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_2tyia2u7ss0z9rp9bsvr td.tinytable_css_akb2vgf5o5jwnvnxpyxk, #tinytable_2tyia2u7ss0z9rp9bsvr th.tinytable_css_akb2vgf5o5jwnvnxpyxk {  position: relative; --border-bottom: 0; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.1em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_2tyia2u7ss0z9rp9bsvr td.tinytable_css_406oh2mga0qh2t9n3v4q, #tinytable_2tyia2u7ss0z9rp9bsvr th.tinytable_css_406oh2mga0qh2t9n3v4q {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_02i9j444bktyk69gk4up" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_2tyia2u7ss0z9rp9bsvr" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -1654,23 +1654,23 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_6ojxvbxmbm9p9noplsza = TinyTable.createTableFunctions("tinytable_6ojxvbxmbm9p9noplsza");
+      const tableFns_8f92pjdkg3eb58yg9i7j = TinyTable.createTableFunctions("tinytable_8f92pjdkg3eb58yg9i7j");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '7', j: 3 }, { i: '7', j: 4 } ], css_id: 'tinytable_css_bkecoe7t9qf3qhwym6q2',}, 
-          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_1d2kr0vtbo2x4t9zm600',}, 
-          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_vwx01l7a0qe12rfkzzzc',}, 
-          { positions: [ { i: '7', j: 1 }, { i: '7', j: 2 } ], css_id: 'tinytable_css_6ce6spco2aakyu16syhr',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_lz6npc80tjtqa9fugf1g',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_6rnrzu4iwwpm6bdr1sc5',}, 
+          { positions: [ { i: '7', j: 3 }, { i: '7', j: 4 } ], css_id: 'tinytable_css_y9kcsg0a8xtaixhmmhal',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 } ], css_id: 'tinytable_css_7m0090i0whngnry545y5',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_pqj64l7hyb5fr3ox7qcr',}, 
+          { positions: [ { i: '7', j: 1 }, { i: '7', j: 2 } ], css_id: 'tinytable_css_d54zve3q88iyx3hqkihm',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 } ], css_id: 'tinytable_css_4czo1idbkmv54afbjg5r',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_56g4zm1u007cuq6zjil6',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_6ojxvbxmbm9p9noplsza.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_8f92pjdkg3eb58yg9i7j.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1679,15 +1679,15 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_6ojxvbxmbm9p9noplsza td.tinytable_css_bkecoe7t9qf3qhwym6q2, #tinytable_6ojxvbxmbm9p9noplsza th.tinytable_css_bkecoe7t9qf3qhwym6q2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_6ojxvbxmbm9p9noplsza td.tinytable_css_1d2kr0vtbo2x4t9zm600, #tinytable_6ojxvbxmbm9p9noplsza th.tinytable_css_1d2kr0vtbo2x4t9zm600 { text-align: right }
-    #tinytable_6ojxvbxmbm9p9noplsza td.tinytable_css_vwx01l7a0qe12rfkzzzc, #tinytable_6ojxvbxmbm9p9noplsza th.tinytable_css_vwx01l7a0qe12rfkzzzc {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_6ojxvbxmbm9p9noplsza td.tinytable_css_6ce6spco2aakyu16syhr, #tinytable_6ojxvbxmbm9p9noplsza th.tinytable_css_6ce6spco2aakyu16syhr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_6ojxvbxmbm9p9noplsza td.tinytable_css_lz6npc80tjtqa9fugf1g, #tinytable_6ojxvbxmbm9p9noplsza th.tinytable_css_lz6npc80tjtqa9fugf1g { text-align: left }
-    #tinytable_6ojxvbxmbm9p9noplsza td.tinytable_css_6rnrzu4iwwpm6bdr1sc5, #tinytable_6ojxvbxmbm9p9noplsza th.tinytable_css_6rnrzu4iwwpm6bdr1sc5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_8f92pjdkg3eb58yg9i7j td.tinytable_css_y9kcsg0a8xtaixhmmhal, #tinytable_8f92pjdkg3eb58yg9i7j th.tinytable_css_y9kcsg0a8xtaixhmmhal {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_8f92pjdkg3eb58yg9i7j td.tinytable_css_7m0090i0whngnry545y5, #tinytable_8f92pjdkg3eb58yg9i7j th.tinytable_css_7m0090i0whngnry545y5 { text-align: right }
+    #tinytable_8f92pjdkg3eb58yg9i7j td.tinytable_css_pqj64l7hyb5fr3ox7qcr, #tinytable_8f92pjdkg3eb58yg9i7j th.tinytable_css_pqj64l7hyb5fr3ox7qcr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_8f92pjdkg3eb58yg9i7j td.tinytable_css_d54zve3q88iyx3hqkihm, #tinytable_8f92pjdkg3eb58yg9i7j th.tinytable_css_d54zve3q88iyx3hqkihm {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_8f92pjdkg3eb58yg9i7j td.tinytable_css_4czo1idbkmv54afbjg5r, #tinytable_8f92pjdkg3eb58yg9i7j th.tinytable_css_4czo1idbkmv54afbjg5r { text-align: left }
+    #tinytable_8f92pjdkg3eb58yg9i7j td.tinytable_css_56g4zm1u007cuq6zjil6, #tinytable_8f92pjdkg3eb58yg9i7j th.tinytable_css_56g4zm1u007cuq6zjil6 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_6ojxvbxmbm9p9noplsza" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_8f92pjdkg3eb58yg9i7j" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -1760,23 +1760,23 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_pszylemb0k9thqj6mm7w = TinyTable.createTableFunctions("tinytable_pszylemb0k9thqj6mm7w");
+      const tableFns_6q8zjjyux75lyxkp9g0j = TinyTable.createTableFunctions("tinytable_6q8zjjyux75lyxkp9g0j");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '12', j: 3 }, { i: '12', j: 4 }, { i: '12', j: 5 } ], css_id: 'tinytable_css_8lnithjsl89hak136gki',}, 
-          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '10', j: 5 }, { i: '11', j: 5 } ], css_id: 'tinytable_css_u3l7ykw3sxnym2vfcwe4',}, 
-          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_2qra35vinw9z47zy25kq',}, 
-          { positions: [ { i: '12', j: 1 }, { i: '12', j: 2 } ], css_id: 'tinytable_css_xith6bljye1ucti8li8s',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 } ], css_id: 'tinytable_css_dp4fjlzsluehnv249bct',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_lemkliyytskrtsfn5hq7',}, 
+          { positions: [ { i: '12', j: 3 }, { i: '12', j: 4 }, { i: '12', j: 5 } ], css_id: 'tinytable_css_p2lzwe9x9aicp7u36vlw',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '6', j: 3 }, { i: '7', j: 3 }, { i: '8', j: 3 }, { i: '9', j: 3 }, { i: '10', j: 3 }, { i: '11', j: 3 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '6', j: 4 }, { i: '7', j: 4 }, { i: '8', j: 4 }, { i: '9', j: 4 }, { i: '10', j: 4 }, { i: '11', j: 4 }, { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 }, { i: '6', j: 5 }, { i: '7', j: 5 }, { i: '8', j: 5 }, { i: '9', j: 5 }, { i: '10', j: 5 }, { i: '11', j: 5 } ], css_id: 'tinytable_css_nrpfog5s9ph296doqfal',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 }, { i: '0', j: 5 } ], css_id: 'tinytable_css_az0o1j5w6668i7r1096n',}, 
+          { positions: [ { i: '12', j: 1 }, { i: '12', j: 2 } ], css_id: 'tinytable_css_ct3axh91inz2s60dpqi5',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 }, { i: '6', j: 1 }, { i: '7', j: 1 }, { i: '8', j: 1 }, { i: '9', j: 1 }, { i: '10', j: 1 }, { i: '11', j: 1 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 }, { i: '6', j: 2 }, { i: '7', j: 2 }, { i: '8', j: 2 }, { i: '9', j: 2 }, { i: '10', j: 2 }, { i: '11', j: 2 } ], css_id: 'tinytable_css_78thzlw3miz8a8090s3s',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_4zbncscqj27jsxge6p55',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_pszylemb0k9thqj6mm7w.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_6q8zjjyux75lyxkp9g0j.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1785,15 +1785,15 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_pszylemb0k9thqj6mm7w td.tinytable_css_8lnithjsl89hak136gki, #tinytable_pszylemb0k9thqj6mm7w th.tinytable_css_8lnithjsl89hak136gki {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_pszylemb0k9thqj6mm7w td.tinytable_css_u3l7ykw3sxnym2vfcwe4, #tinytable_pszylemb0k9thqj6mm7w th.tinytable_css_u3l7ykw3sxnym2vfcwe4 { text-align: right }
-    #tinytable_pszylemb0k9thqj6mm7w td.tinytable_css_2qra35vinw9z47zy25kq, #tinytable_pszylemb0k9thqj6mm7w th.tinytable_css_2qra35vinw9z47zy25kq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_pszylemb0k9thqj6mm7w td.tinytable_css_xith6bljye1ucti8li8s, #tinytable_pszylemb0k9thqj6mm7w th.tinytable_css_xith6bljye1ucti8li8s {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_pszylemb0k9thqj6mm7w td.tinytable_css_dp4fjlzsluehnv249bct, #tinytable_pszylemb0k9thqj6mm7w th.tinytable_css_dp4fjlzsluehnv249bct { text-align: left }
-    #tinytable_pszylemb0k9thqj6mm7w td.tinytable_css_lemkliyytskrtsfn5hq7, #tinytable_pszylemb0k9thqj6mm7w th.tinytable_css_lemkliyytskrtsfn5hq7 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_6q8zjjyux75lyxkp9g0j td.tinytable_css_p2lzwe9x9aicp7u36vlw, #tinytable_6q8zjjyux75lyxkp9g0j th.tinytable_css_p2lzwe9x9aicp7u36vlw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_6q8zjjyux75lyxkp9g0j td.tinytable_css_nrpfog5s9ph296doqfal, #tinytable_6q8zjjyux75lyxkp9g0j th.tinytable_css_nrpfog5s9ph296doqfal { text-align: right }
+    #tinytable_6q8zjjyux75lyxkp9g0j td.tinytable_css_az0o1j5w6668i7r1096n, #tinytable_6q8zjjyux75lyxkp9g0j th.tinytable_css_az0o1j5w6668i7r1096n {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
+    #tinytable_6q8zjjyux75lyxkp9g0j td.tinytable_css_ct3axh91inz2s60dpqi5, #tinytable_6q8zjjyux75lyxkp9g0j th.tinytable_css_ct3axh91inz2s60dpqi5 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
+    #tinytable_6q8zjjyux75lyxkp9g0j td.tinytable_css_78thzlw3miz8a8090s3s, #tinytable_6q8zjjyux75lyxkp9g0j th.tinytable_css_78thzlw3miz8a8090s3s { text-align: left }
+    #tinytable_6q8zjjyux75lyxkp9g0j td.tinytable_css_4zbncscqj27jsxge6p55, #tinytable_6q8zjjyux75lyxkp9g0j th.tinytable_css_4zbncscqj27jsxge6p55 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_pszylemb0k9thqj6mm7w" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_6q8zjjyux75lyxkp9g0j" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -1938,19 +1938,19 @@ $`2007`
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_58oh4zx7c3yr92rwltp0 = TinyTable.createTableFunctions("tinytable_58oh4zx7c3yr92rwltp0");
+      const tableFns_vj17aashnpq85gh25sqe = TinyTable.createTableFunctions("tinytable_vj17aashnpq85gh25sqe");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 }, { i: '3', j: 3 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_vn3grefk5wbdd0qovvyn',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_56a8dtsnlwgdbcx5d64z',}, 
+          { positions: [ { i: '3', j: 1 }, { i: '3', j: 2 }, { i: '3', j: 3 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_rvykboszukt0x7jycsb0',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_h8z9gbzab7rde6fcrlxf',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_58oh4zx7c3yr92rwltp0.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_vj17aashnpq85gh25sqe.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -1959,11 +1959,11 @@ $`2007`
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_58oh4zx7c3yr92rwltp0 td.tinytable_css_vn3grefk5wbdd0qovvyn, #tinytable_58oh4zx7c3yr92rwltp0 th.tinytable_css_vn3grefk5wbdd0qovvyn {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
-    #tinytable_58oh4zx7c3yr92rwltp0 td.tinytable_css_56a8dtsnlwgdbcx5d64z, #tinytable_58oh4zx7c3yr92rwltp0 th.tinytable_css_56a8dtsnlwgdbcx5d64z {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_vj17aashnpq85gh25sqe td.tinytable_css_rvykboszukt0x7jycsb0, #tinytable_vj17aashnpq85gh25sqe th.tinytable_css_rvykboszukt0x7jycsb0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
+    #tinytable_vj17aashnpq85gh25sqe td.tinytable_css_h8z9gbzab7rde6fcrlxf, #tinytable_vj17aashnpq85gh25sqe th.tinytable_css_h8z9gbzab7rde6fcrlxf {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }
     </style>
     <div class="container">
-      <table class="tinytable" id="tinytable_58oh4zx7c3yr92rwltp0" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_vj17aashnpq85gh25sqe" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         <caption>Correlations among Gapminder variables, 2007</caption>
         <thead>
               <tr>
@@ -2042,101 +2042,15 @@ $`2007`
 <section id="cross-referencing-tables-in-text" class="level2" data-number="12.14">
 <h2 data-number="12.14" class="anchored" data-anchor-id="cross-referencing-tables-in-text"><span class="header-section-number">12.14</span> Cross-Referencing Tables in Text</h2>
 <p>Quarto can number tables automatically and let you refer to them by name. Add a <code>label:</code> and <code>tbl-cap:</code> to the chunk that produces the table, then use <code>@tbl-...</code> in prose.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>::: {#tbl-continents .cell tbl-cap='Summary statistics by continent, 2007'}</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="in">```{.r .cell-code}</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-continents</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Summary statistics by continent, 2007"</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>continent_summary <span class="sc">|&gt;</span></span>
 <span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(<span class="at">digits =</span> <span class="dv">1</span>)</span>
 <span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>::: {.cell-output-display}</span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;!-- preamble start --&gt;</span></span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;script src="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.js"&gt;&lt;/script&gt;</span></span>
-<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;script&gt;</span></span>
-<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a><span class="in">      // Create table-specific functions using external factory</span></span>
-<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a><span class="in">      const tableFns_v814keg0xh3f3iez96ra = TinyTable.createTableFunctions("tinytable_v814keg0xh3f3iez96ra");</span></span>
-<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a><span class="in">      // tinytable span after</span></span>
-<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a><span class="in">      window.addEventListener('load', function () {</span></span>
-<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a><span class="in">          var cellsToStyle = [</span></span>
-<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a><span class="in">            // tinytable style arrays after</span></span>
-<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a><span class="in">          { positions: [ { i: '5', j: 1 }, { i: '5', j: 2 }, { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_jb9f0aj26qch54irs82r',}, </span></span>
-<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a><span class="in">          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_5bl8njn0qr7kkjfhvswu',}, </span></span>
-<span id="cb31-25"><a href="#cb31-25" aria-hidden="true" tabindex="-1"></a><span class="in">          ];</span></span>
-<span id="cb31-26"><a href="#cb31-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-27"><a href="#cb31-27" aria-hidden="true" tabindex="-1"></a><span class="in">          // Loop over the arrays to style the cells</span></span>
-<span id="cb31-28"><a href="#cb31-28" aria-hidden="true" tabindex="-1"></a><span class="in">          cellsToStyle.forEach(function (group) {</span></span>
-<span id="cb31-29"><a href="#cb31-29" aria-hidden="true" tabindex="-1"></a><span class="in">              group.positions.forEach(function (cell) {</span></span>
-<span id="cb31-30"><a href="#cb31-30" aria-hidden="true" tabindex="-1"></a><span class="in">                  tableFns_v814keg0xh3f3iez96ra.styleCell(cell.i, cell.j, group.css_id);</span></span>
-<span id="cb31-31"><a href="#cb31-31" aria-hidden="true" tabindex="-1"></a><span class="in">              });</span></span>
-<span id="cb31-32"><a href="#cb31-32" aria-hidden="true" tabindex="-1"></a><span class="in">          });</span></span>
-<span id="cb31-33"><a href="#cb31-33" aria-hidden="true" tabindex="-1"></a><span class="in">      });</span></span>
-<span id="cb31-34"><a href="#cb31-34" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/script&gt;</span></span>
-<span id="cb31-35"><a href="#cb31-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-36"><a href="#cb31-36" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css"&gt;</span></span>
-<span id="cb31-37"><a href="#cb31-37" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;style&gt;</span></span>
-<span id="cb31-38"><a href="#cb31-38" aria-hidden="true" tabindex="-1"></a><span class="in">    /* tinytable css entries after */</span></span>
-<span id="cb31-39"><a href="#cb31-39" aria-hidden="true" tabindex="-1"></a><span class="in">    #tinytable_v814keg0xh3f3iez96ra td.tinytable_css_jb9f0aj26qch54irs82r, #tinytable_v814keg0xh3f3iez96ra th.tinytable_css_jb9f0aj26qch54irs82r {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.08em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }</span></span>
-<span id="cb31-40"><a href="#cb31-40" aria-hidden="true" tabindex="-1"></a><span class="in">    #tinytable_v814keg0xh3f3iez96ra td.tinytable_css_5bl8njn0qr7kkjfhvswu, #tinytable_v814keg0xh3f3iez96ra th.tinytable_css_5bl8njn0qr7kkjfhvswu {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 1; --line-color-bottom: var(--tt-line-color); --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.08em; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%;  }</span></span>
-<span id="cb31-41"><a href="#cb31-41" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/style&gt;</span></span>
-<span id="cb31-42"><a href="#cb31-42" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;div class="container"&gt;</span></span>
-<span id="cb31-43"><a href="#cb31-43" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;table class="tinytable" id="tinytable_v814keg0xh3f3iez96ra" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing='true'&gt;</span></span>
-<span id="cb31-44"><a href="#cb31-44" aria-hidden="true" tabindex="-1"></a><span class="in">        </span></span>
-<span id="cb31-45"><a href="#cb31-45" aria-hidden="true" tabindex="-1"></a><span class="in">        &lt;thead&gt;</span></span>
-<span id="cb31-46"><a href="#cb31-46" aria-hidden="true" tabindex="-1"></a><span class="in">              &lt;tr&gt;</span></span>
-<span id="cb31-47"><a href="#cb31-47" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;th scope="col" data-row="0" data-col="1"&gt;continent&lt;/th&gt;</span></span>
-<span id="cb31-48"><a href="#cb31-48" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;th scope="col" data-row="0" data-col="2"&gt;countries&lt;/th&gt;</span></span>
-<span id="cb31-49"><a href="#cb31-49" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;th scope="col" data-row="0" data-col="3"&gt;median_life&lt;/th&gt;</span></span>
-<span id="cb31-50"><a href="#cb31-50" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;th scope="col" data-row="0" data-col="4"&gt;median_gdp&lt;/th&gt;</span></span>
-<span id="cb31-51"><a href="#cb31-51" aria-hidden="true" tabindex="-1"></a><span class="in">              &lt;/tr&gt;</span></span>
-<span id="cb31-52"><a href="#cb31-52" aria-hidden="true" tabindex="-1"></a><span class="in">        &lt;/thead&gt;</span></span>
-<span id="cb31-53"><a href="#cb31-53" aria-hidden="true" tabindex="-1"></a><span class="in">        </span></span>
-<span id="cb31-54"><a href="#cb31-54" aria-hidden="true" tabindex="-1"></a><span class="in">        &lt;tbody&gt;</span></span>
-<span id="cb31-55"><a href="#cb31-55" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;tr&gt;</span></span>
-<span id="cb31-56"><a href="#cb31-56" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="1" data-col="1"&gt;Africa&lt;/td&gt;</span></span>
-<span id="cb31-57"><a href="#cb31-57" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="1" data-col="2"&gt;52&lt;/td&gt;</span></span>
-<span id="cb31-58"><a href="#cb31-58" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="1" data-col="3"&gt;53&lt;/td&gt;</span></span>
-<span id="cb31-59"><a href="#cb31-59" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="1" data-col="4"&gt;1452&lt;/td&gt;</span></span>
-<span id="cb31-60"><a href="#cb31-60" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;/tr&gt;</span></span>
-<span id="cb31-61"><a href="#cb31-61" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;tr&gt;</span></span>
-<span id="cb31-62"><a href="#cb31-62" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="2" data-col="1"&gt;Americas&lt;/td&gt;</span></span>
-<span id="cb31-63"><a href="#cb31-63" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="2" data-col="2"&gt;25&lt;/td&gt;</span></span>
-<span id="cb31-64"><a href="#cb31-64" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="2" data-col="3"&gt;73&lt;/td&gt;</span></span>
-<span id="cb31-65"><a href="#cb31-65" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="2" data-col="4"&gt;8948&lt;/td&gt;</span></span>
-<span id="cb31-66"><a href="#cb31-66" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;/tr&gt;</span></span>
-<span id="cb31-67"><a href="#cb31-67" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;tr&gt;</span></span>
-<span id="cb31-68"><a href="#cb31-68" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="3" data-col="1"&gt;Asia&lt;/td&gt;</span></span>
-<span id="cb31-69"><a href="#cb31-69" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="3" data-col="2"&gt;33&lt;/td&gt;</span></span>
-<span id="cb31-70"><a href="#cb31-70" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="3" data-col="3"&gt;72&lt;/td&gt;</span></span>
-<span id="cb31-71"><a href="#cb31-71" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="3" data-col="4"&gt;4471&lt;/td&gt;</span></span>
-<span id="cb31-72"><a href="#cb31-72" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;/tr&gt;</span></span>
-<span id="cb31-73"><a href="#cb31-73" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;tr&gt;</span></span>
-<span id="cb31-74"><a href="#cb31-74" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="4" data-col="1"&gt;Europe&lt;/td&gt;</span></span>
-<span id="cb31-75"><a href="#cb31-75" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="4" data-col="2"&gt;30&lt;/td&gt;</span></span>
-<span id="cb31-76"><a href="#cb31-76" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="4" data-col="3"&gt;79&lt;/td&gt;</span></span>
-<span id="cb31-77"><a href="#cb31-77" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="4" data-col="4"&gt;28054&lt;/td&gt;</span></span>
-<span id="cb31-78"><a href="#cb31-78" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;/tr&gt;</span></span>
-<span id="cb31-79"><a href="#cb31-79" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;tr&gt;</span></span>
-<span id="cb31-80"><a href="#cb31-80" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="5" data-col="1"&gt;Oceania&lt;/td&gt;</span></span>
-<span id="cb31-81"><a href="#cb31-81" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="5" data-col="2"&gt;2&lt;/td&gt;</span></span>
-<span id="cb31-82"><a href="#cb31-82" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="5" data-col="3"&gt;81&lt;/td&gt;</span></span>
-<span id="cb31-83"><a href="#cb31-83" aria-hidden="true" tabindex="-1"></a><span class="in">                  &lt;td data-row="5" data-col="4"&gt;29810&lt;/td&gt;</span></span>
-<span id="cb31-84"><a href="#cb31-84" aria-hidden="true" tabindex="-1"></a><span class="in">                &lt;/tr&gt;</span></span>
-<span id="cb31-85"><a href="#cb31-85" aria-hidden="true" tabindex="-1"></a><span class="in">        &lt;/tbody&gt;</span></span>
-<span id="cb31-86"><a href="#cb31-86" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;/table&gt;</span></span>
-<span id="cb31-87"><a href="#cb31-87" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/div&gt;</span></span>
-<span id="cb31-88"><a href="#cb31-88" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;!-- hack to avoid NA insertion in last line --&gt;</span></span>
-<span id="cb31-89"><a href="#cb31-89" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb31-90"><a href="#cb31-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-91"><a href="#cb31-91" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb31-92"><a href="#cb31-92" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb31-93"><a href="#cb31-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-94"><a href="#cb31-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-95"><a href="#cb31-95" aria-hidden="true" tabindex="-1"></a>The summary appears in @tbl-continents.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>The summary appears in @tbl-continents.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Quarto renders <code>@tbl-continents</code> as <code>Table 1</code>, <code>Table 2</code>, and so on, and the reference is a clickable link in HTML output. The label must start with <code>tbl-</code> for the cross-reference to register. The same pattern applies to figures with <code>fig-</code> and equations with <code>eq-</code>.</p>
 </section>
 <section id="exporting-tables" class="level2" data-number="12.15">
@@ -2176,23 +2090,23 @@ $`2007`
 <span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_gdp  =</span> <span class="st">"Median GDP per capita"</span></span>
 <span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="pzlhviygqj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pzlhviygqj table {
+<div id="zctlsiumjx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zctlsiumjx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pzlhviygqj thead, #pzlhviygqj tbody, #pzlhviygqj tfoot, #pzlhviygqj tr, #pzlhviygqj td, #pzlhviygqj th {
+#zctlsiumjx thead, #zctlsiumjx tbody, #zctlsiumjx tfoot, #zctlsiumjx tr, #zctlsiumjx td, #zctlsiumjx th {
   border-style: none;
 }
 
-#pzlhviygqj p {
+#zctlsiumjx p {
   margin: 0;
   padding: 0;
 }
 
-#pzlhviygqj .gt_table {
+#zctlsiumjx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2218,12 +2132,12 @@ $`2007`
   border-left-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_caption {
+#zctlsiumjx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pzlhviygqj .gt_title {
+#zctlsiumjx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2235,7 +2149,7 @@ $`2007`
   border-bottom-width: 0;
 }
 
-#pzlhviygqj .gt_subtitle {
+#zctlsiumjx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2247,7 +2161,7 @@ $`2007`
   border-top-width: 0;
 }
 
-#pzlhviygqj .gt_heading {
+#zctlsiumjx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2259,13 +2173,13 @@ $`2007`
   border-right-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_bottom_border {
+#zctlsiumjx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_col_headings {
+#zctlsiumjx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2280,7 +2194,7 @@ $`2007`
   border-right-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_col_heading {
+#zctlsiumjx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2300,7 +2214,7 @@ $`2007`
   overflow-x: hidden;
 }
 
-#pzlhviygqj .gt_column_spanner_outer {
+#zctlsiumjx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2312,15 +2226,15 @@ $`2007`
   padding-right: 4px;
 }
 
-#pzlhviygqj .gt_column_spanner_outer:first-child {
+#zctlsiumjx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pzlhviygqj .gt_column_spanner_outer:last-child {
+#zctlsiumjx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pzlhviygqj .gt_column_spanner {
+#zctlsiumjx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2332,11 +2246,11 @@ $`2007`
   width: 100%;
 }
 
-#pzlhviygqj .gt_spanner_row {
+#zctlsiumjx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pzlhviygqj .gt_group_heading {
+#zctlsiumjx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2362,7 +2276,7 @@ $`2007`
   text-align: left;
 }
 
-#pzlhviygqj .gt_empty_group_heading {
+#zctlsiumjx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2377,15 +2291,15 @@ $`2007`
   vertical-align: middle;
 }
 
-#pzlhviygqj .gt_from_md > :first-child {
+#zctlsiumjx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pzlhviygqj .gt_from_md > :last-child {
+#zctlsiumjx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pzlhviygqj .gt_row {
+#zctlsiumjx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2404,7 +2318,7 @@ $`2007`
   overflow-x: hidden;
 }
 
-#pzlhviygqj .gt_stub {
+#zctlsiumjx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2417,7 +2331,7 @@ $`2007`
   padding-right: 5px;
 }
 
-#pzlhviygqj .gt_stub_row_group {
+#zctlsiumjx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2431,15 +2345,15 @@ $`2007`
   vertical-align: top;
 }
 
-#pzlhviygqj .gt_row_group_first td {
+#zctlsiumjx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pzlhviygqj .gt_row_group_first th {
+#zctlsiumjx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pzlhviygqj .gt_summary_row {
+#zctlsiumjx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2449,16 +2363,16 @@ $`2007`
   padding-right: 5px;
 }
 
-#pzlhviygqj .gt_first_summary_row {
+#zctlsiumjx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_first_summary_row.thick {
+#zctlsiumjx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pzlhviygqj .gt_last_summary_row {
+#zctlsiumjx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2468,7 +2382,7 @@ $`2007`
   border-bottom-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_grand_summary_row {
+#zctlsiumjx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2478,7 +2392,7 @@ $`2007`
   padding-right: 5px;
 }
 
-#pzlhviygqj .gt_first_grand_summary_row {
+#zctlsiumjx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2488,7 +2402,7 @@ $`2007`
   border-top-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_last_grand_summary_row_top {
+#zctlsiumjx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2498,11 +2412,11 @@ $`2007`
   border-bottom-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_striped {
+#zctlsiumjx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pzlhviygqj .gt_table_body {
+#zctlsiumjx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2511,7 +2425,7 @@ $`2007`
   border-bottom-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_footnotes {
+#zctlsiumjx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2525,7 +2439,7 @@ $`2007`
   border-right-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_footnote {
+#zctlsiumjx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2534,7 +2448,7 @@ $`2007`
   padding-right: 5px;
 }
 
-#pzlhviygqj .gt_sourcenotes {
+#zctlsiumjx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2548,7 +2462,7 @@ $`2007`
   border-right-color: #D3D3D3;
 }
 
-#pzlhviygqj .gt_sourcenote {
+#zctlsiumjx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2556,72 +2470,72 @@ $`2007`
   padding-right: 5px;
 }
 
-#pzlhviygqj .gt_left {
+#zctlsiumjx .gt_left {
   text-align: left;
 }
 
-#pzlhviygqj .gt_center {
+#zctlsiumjx .gt_center {
   text-align: center;
 }
 
-#pzlhviygqj .gt_right {
+#zctlsiumjx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pzlhviygqj .gt_font_normal {
+#zctlsiumjx .gt_font_normal {
   font-weight: normal;
 }
 
-#pzlhviygqj .gt_font_bold {
+#zctlsiumjx .gt_font_bold {
   font-weight: bold;
 }
 
-#pzlhviygqj .gt_font_italic {
+#zctlsiumjx .gt_font_italic {
   font-style: italic;
 }
 
-#pzlhviygqj .gt_super {
+#zctlsiumjx .gt_super {
   font-size: 65%;
 }
 
-#pzlhviygqj .gt_footnote_marks {
+#zctlsiumjx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pzlhviygqj .gt_asterisk {
+#zctlsiumjx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pzlhviygqj .gt_indent_1 {
+#zctlsiumjx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pzlhviygqj .gt_indent_2 {
+#zctlsiumjx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pzlhviygqj .gt_indent_3 {
+#zctlsiumjx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pzlhviygqj .gt_indent_4 {
+#zctlsiumjx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pzlhviygqj .gt_indent_5 {
+#zctlsiumjx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pzlhviygqj .katex-display {
+#zctlsiumjx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pzlhviygqj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#zctlsiumjx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2712,8 +2626,8 @@ $`2007`
 <span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tt</span>(table_for_browsing <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">12</span>), <span class="at">digits =</span> <span class="dv">1</span>)</span>
 <span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-41d99b24f22bcd1c26fd" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-41d99b24f22bcd1c26fd">{"x":{"filter":"none","vertical":false,"data":[["Reunion","Libya","Tunisia","Mauritius","Algeria","Egypt","Morocco","Sao Tome and Principe","Comoros","Mauritania","Senegal","Ghana","Gambia","Madagascar","Sudan","Togo","Eritrea","Niger","Gabon","Benin","Guinea","Congo, Rep.","Djibouti","Mali","Kenya","Ethiopia","Namibia","Tanzania","Burkina Faso","Equatorial Guinea","Uganda","Botswana","Chad","Cameroon","Burundi","South Africa","Cote d'Ivoire","Malawi","Somalia","Nigeria","Congo, Dem. Rep.","Guinea-Bissau","Rwanda","Liberia","Central African Republic","Zimbabwe","Angola","Lesotho","Sierra Leone","Zambia","Mozambique","Swaziland","Canada","Costa Rica","Puerto Rico","Chile","Cuba","United States","Uruguay","Mexico","Panama","Argentina","Ecuador","Venezuela","Nicaragua","Colombia","Jamaica","Brazil","Dominican Republic","El Salvador","Paraguay","Peru","Guatemala","Honduras","Trinidad and Tobago","Bolivia","Haiti","Japan","Hong Kong, China","Israel","Singapore","Korea, Rep.","Taiwan","Kuwait","Oman","Bahrain","Vietnam","Malaysia","Syria","West Bank and Gaza","China","Saudi Arabia","Jordan","Sri Lanka","Lebanon","Philippines","Iran","Indonesia","Thailand","Korea, Dem. Rep.","Mongolia","Pakistan","India","Bangladesh","Nepal","Yemen, Rep.","Myanmar","Cambodia","Iraq","Afghanistan","Iceland","Switzerland","Spain","Sweden","France","Italy","Norway","Austria","Netherlands","Greece","Belgium","United Kingdom","Germany","Finland","Ireland","Denmark","Portugal","Slovenia","Czech Republic","Albania","Croatia","Poland","Bosnia and Herzegovina","Slovak Republic","Montenegro","Serbia","Hungary","Bulgaria","Romania","Turkey","Australia","New Zealand"],["Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Oceania","Oceania"],[76.44199999999999,73.952,73.923,72.801,72.301,71.33799999999999,71.164,65.52800000000001,65.152,64.164,63.062,60.022,59.448,59.443,58.556,58.42,58.04,56.867,56.735,56.728,56.007,55.322,54.791,54.467,54.11,52.947,52.906,52.517,52.295,51.579,51.542,50.728,50.651,50.43,49.58,49.339,48.328,48.303,48.159,46.859,46.462,46.388,46.242,45.678,44.741,43.487,42.731,42.592,42.568,42.384,42.082,39.613,80.65300000000001,78.782,78.746,78.553,78.273,78.242,76.384,76.19499999999999,75.53700000000001,75.31999999999999,74.994,73.747,72.899,72.889,72.56699999999999,72.39,72.235,71.878,71.752,71.42100000000001,70.259,70.19799999999999,69.819,65.554,60.916,82.60299999999999,82.208,80.745,79.97199999999999,78.623,78.40000000000001,77.58799999999999,75.64,75.63500000000001,74.249,74.241,74.143,73.422,72.961,72.777,72.535,72.396,71.99299999999999,71.688,70.964,70.65000000000001,70.616,67.297,66.803,65.483,64.69799999999999,64.062,63.785,62.698,62.069,59.723,59.545,43.828,81.75700000000001,81.70099999999999,80.941,80.884,80.657,80.54600000000001,80.196,79.82899999999999,79.762,79.483,79.441,79.425,79.40600000000001,79.313,78.88500000000001,78.33199999999999,78.098,77.926,76.486,76.423,75.748,75.563,74.852,74.663,74.54300000000001,74.002,73.33799999999999,73.005,72.476,71.777,81.235,80.20399999999999],[7670,12057,7093,10957,6223,5581,3820,1598,986,1803,1712,1328,753,1045,2602,883,641,620,13206,1441,943,3633,2082,1043,1463,691,4811,1107,1217,12154,1056,12570,1704,2042,430,9270,1545,759,926,2014,278,579,863,415,706,470,4797,1569,863,1271,824,4513,36319,9645,19329,13172,8948,42952,10611,11978,9809,12779,6873,11416,2749,7007,7321,9066,6025,5728,4173,7409,5186,3548,18009,3822,1202,31656,39725,25523,47143,23348,28718,47307,22316,29796,2442,12452,4185,3025,4959,21655,4519,3970,10461,3190,11606,3541,7458,1593,3096,2606,2452,1391,1091,2281,944,1714,4471,975,36181,37506,28821,33860,30470,28570,49357,36126,36798,27538,33693,33203,32170,33207,40676,35278,20510,25768,22833,5937,14619,15390,7446,18678,9254,9787,18009,10681,10808,8458,34435,25185]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>country<\/th>\n      <th>continent<\/th>\n      <th>lifeExp<\/th>\n      <th>gdpPercap<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":8,"autoWidth":true,"columnDefs":[{"className":"dt-right","targets":[2,3]},{"name":"country","targets":0},{"name":"continent","targets":1},{"name":"lifeExp","targets":2},{"name":"gdpPercap","targets":3}],"order":[],"orderClasses":false,"lengthMenu":[8,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-1580e2be490ae9fc789d" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-1580e2be490ae9fc789d">{"x":{"filter":"none","vertical":false,"data":[["Reunion","Libya","Tunisia","Mauritius","Algeria","Egypt","Morocco","Sao Tome and Principe","Comoros","Mauritania","Senegal","Ghana","Gambia","Madagascar","Sudan","Togo","Eritrea","Niger","Gabon","Benin","Guinea","Congo, Rep.","Djibouti","Mali","Kenya","Ethiopia","Namibia","Tanzania","Burkina Faso","Equatorial Guinea","Uganda","Botswana","Chad","Cameroon","Burundi","South Africa","Cote d'Ivoire","Malawi","Somalia","Nigeria","Congo, Dem. Rep.","Guinea-Bissau","Rwanda","Liberia","Central African Republic","Zimbabwe","Angola","Lesotho","Sierra Leone","Zambia","Mozambique","Swaziland","Canada","Costa Rica","Puerto Rico","Chile","Cuba","United States","Uruguay","Mexico","Panama","Argentina","Ecuador","Venezuela","Nicaragua","Colombia","Jamaica","Brazil","Dominican Republic","El Salvador","Paraguay","Peru","Guatemala","Honduras","Trinidad and Tobago","Bolivia","Haiti","Japan","Hong Kong, China","Israel","Singapore","Korea, Rep.","Taiwan","Kuwait","Oman","Bahrain","Vietnam","Malaysia","Syria","West Bank and Gaza","China","Saudi Arabia","Jordan","Sri Lanka","Lebanon","Philippines","Iran","Indonesia","Thailand","Korea, Dem. Rep.","Mongolia","Pakistan","India","Bangladesh","Nepal","Yemen, Rep.","Myanmar","Cambodia","Iraq","Afghanistan","Iceland","Switzerland","Spain","Sweden","France","Italy","Norway","Austria","Netherlands","Greece","Belgium","United Kingdom","Germany","Finland","Ireland","Denmark","Portugal","Slovenia","Czech Republic","Albania","Croatia","Poland","Bosnia and Herzegovina","Slovak Republic","Montenegro","Serbia","Hungary","Bulgaria","Romania","Turkey","Australia","New Zealand"],["Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Africa","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Americas","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Asia","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Europe","Oceania","Oceania"],[76.44199999999999,73.952,73.923,72.801,72.301,71.33799999999999,71.164,65.52800000000001,65.152,64.164,63.062,60.022,59.448,59.443,58.556,58.42,58.04,56.867,56.735,56.728,56.007,55.322,54.791,54.467,54.11,52.947,52.906,52.517,52.295,51.579,51.542,50.728,50.651,50.43,49.58,49.339,48.328,48.303,48.159,46.859,46.462,46.388,46.242,45.678,44.741,43.487,42.731,42.592,42.568,42.384,42.082,39.613,80.65300000000001,78.782,78.746,78.553,78.273,78.242,76.384,76.19499999999999,75.53700000000001,75.31999999999999,74.994,73.747,72.899,72.889,72.56699999999999,72.39,72.235,71.878,71.752,71.42100000000001,70.259,70.19799999999999,69.819,65.554,60.916,82.60299999999999,82.208,80.745,79.97199999999999,78.623,78.40000000000001,77.58799999999999,75.64,75.63500000000001,74.249,74.241,74.143,73.422,72.961,72.777,72.535,72.396,71.99299999999999,71.688,70.964,70.65000000000001,70.616,67.297,66.803,65.483,64.69799999999999,64.062,63.785,62.698,62.069,59.723,59.545,43.828,81.75700000000001,81.70099999999999,80.941,80.884,80.657,80.54600000000001,80.196,79.82899999999999,79.762,79.483,79.441,79.425,79.40600000000001,79.313,78.88500000000001,78.33199999999999,78.098,77.926,76.486,76.423,75.748,75.563,74.852,74.663,74.54300000000001,74.002,73.33799999999999,73.005,72.476,71.777,81.235,80.20399999999999],[7670,12057,7093,10957,6223,5581,3820,1598,986,1803,1712,1328,753,1045,2602,883,641,620,13206,1441,943,3633,2082,1043,1463,691,4811,1107,1217,12154,1056,12570,1704,2042,430,9270,1545,759,926,2014,278,579,863,415,706,470,4797,1569,863,1271,824,4513,36319,9645,19329,13172,8948,42952,10611,11978,9809,12779,6873,11416,2749,7007,7321,9066,6025,5728,4173,7409,5186,3548,18009,3822,1202,31656,39725,25523,47143,23348,28718,47307,22316,29796,2442,12452,4185,3025,4959,21655,4519,3970,10461,3190,11606,3541,7458,1593,3096,2606,2452,1391,1091,2281,944,1714,4471,975,36181,37506,28821,33860,30470,28570,49357,36126,36798,27538,33693,33203,32170,33207,40676,35278,20510,25768,22833,5937,14619,15390,7446,18678,9254,9787,18009,10681,10808,8458,34435,25185]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>country<\/th>\n      <th>continent<\/th>\n      <th>lifeExp<\/th>\n      <th>gdpPercap<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":8,"autoWidth":true,"columnDefs":[{"className":"dt-right","targets":[2,3]},{"name":"country","targets":0},{"name":"continent","targets":1},{"name":"lifeExp","targets":2},{"name":"gdpPercap","targets":3}],"order":[],"orderClasses":false,"lengthMenu":[8,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>Interactive tables work best for exploration or web appendices. For a printed report, a smaller static table is usually better. The next chapter returns to <code>DT</code> with column filters and export buttons.</p>
