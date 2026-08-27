@@ -42,10 +42,20 @@ Last taught in 2023.
 :::
 :::
 
-### POLS 63xx - Data Science for Social Scientists
+### POLS 6394 - Social Science Computation and Data Science
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-12}
-Scheduled for 2026.
+**Term:** Fall 2026\
+**Institution:** University of Houston\
+**Meeting:** Tuesday/Thursday, 1:00–2:20 PM, PGH 310\
+**Instructor:** Boris Shor\
+**Teaching assistant:** Amanda Austin
+
+This practical computing course covers R, data wrangling, graphics, web APIs, GitHub, Quarto, and AI-assisted work. It is taught in two parts: AI tools are prohibited in the first and required in the second.
+
+[Syllabus (Markdown)](https://github.com/uh-pols6394-fall26/course-materials/blob/main/Syllabus/POLS%206394%20Syllabus%20Fall%202026.md)
+
+[Syllabus (PDF)](https://github.com/uh-pols6394-fall26/course-materials/blob/main/Syllabus/POLS%206394%20Syllabus%20Fall%202026.pdf)
 :::
 :::
 
