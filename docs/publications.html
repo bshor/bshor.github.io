@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -14,15 +14,18 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 /* CSS for citations */
@@ -61,10 +64,10 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-31eaf266902e15e6572a3934ae2616ee.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-f0f4b58164ec92a07fcd2db94b0e5cbd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -94,7 +97,7 @@ div.csl-indent {
   }
 }</script>
 
-<!--
+<!-- 
 Load Academicons v1: https://jpswalsh.github.io/academicons/
 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
@@ -142,44 +145,44 @@ https://badge.dimensions.ai/
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./publications.html" aria-current="page">
+    <a class="nav-link active" href="./publications.html" aria-current="page"> 
 <span class="menu-text">Publications</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./data.html">
+    <a class="nav-link" href="./data.html"> 
 <span class="menu-text">Data</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./working.html">
+    <a class="nav-link" href="./working.html"> 
 <span class="menu-text">Working Papers</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./projects.html">
+    <a class="nav-link" href="./projects.html"> 
 <span class="menu-text">Grants</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./teaching.html">
+    <a class="nav-link" href="./teaching.html"> 
 <span class="menu-text">Teaching</span></a>
-  </li>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./cv/">
+    <a class="nav-link" href="./cv/"> 
 <span class="menu-text">CV</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./files/shor-cv.pdf">
+    <a class="nav-link" href="./files/shor-cv.pdf"> 
 <span class="menu-text">CV (PDF)</span></a>
-  </li>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/bshor" target="_blank"> <i class="bi bi-github" role="img">
-</i>
+</i> 
 <span class="menu-text"></span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="https://x.com/bshor" target="_blank">
+    <a class="nav-link" href="https://x.com/bshor" target="_blank"> 
 <span class="menu-text"><i class="fa-brands fa-x-twitter" aria-label="x-twitter"></i></span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -197,7 +200,7 @@ https://badge.dimensions.ai/
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-
+        
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -211,18 +214,18 @@ https://badge.dimensions.ai/
 
 <div class="quarto-title-meta">
 
-
-
-
+    
+  
+    
   </div>
-
+  
 
 
 </header>
 
 
 <!--Include academic icons or buttons-->
-<!--
+<!-- 
 Load Academicons v1: https://jpswalsh.github.io/academicons/
 -->
 <p><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"></p>
@@ -241,7 +244,7 @@ https://badge.dimensions.ai/
 </ul>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
 <div id="ref-Shor:2026switchers" class="csl-entry" role="listitem">
-Shor, Boris. 2026. <span>“Out of Step, Out of Party: Party Switching in American State Legislatures.”</span> <em>Legislative Studies Quarterly</em> Forthcoming. [PDF-URL:https://bshor.github.io/files/papers/shor_2026_party_switching_lsq.pdf] [ABSTRACT-START]Do parties shape legislators’ revealed behavior, or do they merely reflect it? Party switchers offer a rare opportunity to examine party effects because the same legislators can be observed before and after crossing the aisle. I assemble a dataset of 500 state legislative party switches across 49 states from 1993 to 2024 and use comparable ideal-point estimates to examine two questions: what predicts switching, and how much legislators’ voting records change afterward. Ideological misfit is by far the strongest predictor of switching, while district preferences add little independent explanatory power. Partisan context also matters: switching is less common under stronger conditional party government and more common for minority-party members in lopsided chambers. After switching, legislators move substantially toward their new parties. Among major-party switchers, the average shift is about 0.64 common-space units, roughly half the typical gap between party medians. These shifts are largest for party-median Democrats, consistent with the view that they faced the greatest party pressure, and they grow larger in chambers with stronger conditional party government and greater legislative professionalism. The results show that parties constrain legislators’ behavior, and that the strength of that constraint varies systematically with party-system conditions, competitive context, and institutional differences.[ABSTRACT-END].
+Shor, Boris. 2026. <span>“<a href="https://doi.org/10.1111/lsq.70085">Out of Step, Out of Party: Party Switching in American State Legislatures</a>.”</span> <em>Legislative Studies Quarterly</em> 51(3): e70085 [PDF-URL:https://bshor.github.io/files/papers/shor_2026_party_switching_lsq.pdf] [ABSTRACT-START]Do parties shape legislators’ revealed behavior, or do they merely reflect it? Party switchers offer a rare opportunity to examine party effects because the same legislators can be observed before and after crossing the aisle. I assemble a dataset of 500 state legislative party switches across 49 states from 1993 to 2024 and use comparable ideal-point estimates to examine two questions: what predicts switching, and how much legislators’ voting records change afterward. Ideological misfit is by far the strongest predictor of switching, while district preferences add little independent explanatory power. Partisan context also matters: switching is less common under stronger conditional party government and more common for minority-party members in lopsided chambers. After switching, legislators move substantially toward their new parties. Among major-party switchers, the average shift is about 0.64 common-space units, roughly half the typical gap between party medians. These shifts are largest for party-median Democrats, consistent with the view that they faced the greatest party pressure, and they grow larger in chambers with stronger conditional party government and greater legislative professionalism. The results show that parties constrain legislators’ behavior, and that the strength of that constraint varies systematically with party-system conditions, competitive context, and institutional differences.[ABSTRACT-END].
 </div>
 <div id="ref-Shor:2025" class="csl-entry" role="listitem">
 Shor, Boris. 2025. <span>“<a href="https://doi.org/10.1111/lsq.70025">Are State Legislative Leaders Moderates?</a>”</span> <em>Legislative Studies Quarterly</em> 50(4) [PDF-URL:https://bshor.github.io/files/papers/shor_2025_state_legislative_leaders.pdf] [ABSTRACT-START]Spatial models of legislative organization predict that elected leaders will be moderates with respect to their constituency, the party caucus. However, empirical studies of leader positioning in Congress find mixed evidence that this is the case. This paper expands the analysis to state legislatures, using an original dataset of 2056 top chamber and party leaders in 50 states from 1999 to 2023. Simulations reveal that state legislative leaders are consistently moderate relative to their caucus. Furthermore, while Democratic leaders consistently occupy the moderate left side of their caucus, Republican leaders do not show the same pattern, with some even positioned to the left of their caucus median. Beyond this overall pattern, there is substantial variation in leader-caucus ideological divergence. The analysis shows that increasingly distinct and homogeneous majority parties—fulfilling the conditions of conditional party government theory—are consistently associated with leader moderation. However, this effect is stronger for Republicans than for Democrats, which is inconsistent with the theory’s predictions of party symmetry. Finally, using a new dataset on majority party roll rates, the spatial divergence of majority party leaders from their caucuses is found to lead to significant failures of agenda control, with a substantial increase in majority party rolls for moderate Republicans but not for Democrats. This finding contradicts the predictions of party cartel theory, which suggests no differences in agenda control based on leader ideology or party. The evidence consistently shows substantial asymmetry between Republican and Democratic leaders.[ABSTRACT-END].
@@ -350,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function() {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -370,11 +373,11 @@ document.addEventListener('DOMContentLoaded', function() {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -456,7 +459,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -531,7 +534,7 @@ document.addEventListener('DOMContentLoaded', function() {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -559,7 +562,7 @@ document.addEventListener('DOMContentLoaded', function() {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -583,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function() {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -623,7 +626,7 @@ document.addEventListener('DOMContentLoaded', function() {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -750,7 +753,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="nav-footer-left">
 <a href="https://github.com/bshor">Boris Shor</a> ©
 <script>document.write(new Date().getFullYear())</script>
-</div>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     </div>
@@ -759,9 +762,9 @@ document.addEventListener('DOMContentLoaded', function() {
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/bshor" target="_blank">
       <i class="bi bi-github" role="img">
-</i>
+</i> 
     </a>
-  </li>
+  </li>  
 </ul>
     </div>
   </div>
