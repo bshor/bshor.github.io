@@ -13,3 +13,8 @@ All of my publicly available data and replication data and code for published ar
 ### Individual Level State Legislator Ideology Data, 1993-2022
 * **Total Downloads:** Over 11,000 since 2012
 * **Last Update:** [January 2025](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SGOQ7G)
+
+### Party Switchers in American Politics, 1974-2025
+* **Coverage:** 551 party switches, mostly by state legislators
+* **Article:** ["Out of Step, Out of Party: Party Switching in American State Legislatures"](https://doi.org/10.1111/lsq.70085), *Legislative Studies Quarterly*, 2026
+* **Status:** In preparation for public release
