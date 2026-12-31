@@ -2,18 +2,20 @@
 title: "Data"
 ---
 
-All of my publicly available data and replication data and code for published articles can be found on my [Harvard Dataverse page](https://dataverse.harvard.edu/dataverse/bshor).
+My current state legislative ideology data are available at [americanlegislatures.com/data](https://americanlegislatures.com/data/). Earlier versions, along with replication data and code for published articles, are on my [Harvard Dataverse page](https://dataverse.harvard.edu/dataverse/bshor).
 
 ---
 
 ### Aggregate State Legislative Ideology Data, 1993-2024
 * **Total Dataverse Downloads:** Over 18,000 since 2012
-* **Last Update:** [December 2026](https://americanlegislatures.com/data/)
+* **Download:** [americanlegislatures.com/data](https://americanlegislatures.com/data/)
+* **Last Update:** December 2026
 * **Earlier Version, 1993-2022:** [Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/T53FFK)
 
 ### Individual Level State Legislator Ideology Data, 1993-2024
 * **Total Dataverse Downloads:** Over 11,000 since 2012
-* **Last Update:** [December 2026](https://americanlegislatures.com/data/)
+* **Download:** [americanlegislatures.com/data](https://americanlegislatures.com/data/)
+* **Last Update:** December 2026
 * **Earlier Version, 1993-2022:** [Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SGOQ7G)
 
 ### Party Switchers in American Politics, 1974-2025
